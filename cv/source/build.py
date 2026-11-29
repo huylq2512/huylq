@@ -88,21 +88,18 @@ VI = dict(
    '<b>Documents:</b> In hồ sơ lô sản xuất, mã vạch SKU/LOT, dashboard vận hành.']),
   ('Corp - Bán hàng B2B và tích hợp Salesforce','Bắc Hà · Team Lead · Odoo, Python, Salesforce API',[
    '<b>B2B Sales:</b> Tùy chỉnh quy trình báo giá, đơn bán và chính sách giá cho khách hàng doanh nghiệp.',
-   '<b>Salesforce Integration:</b> API đồng bộ dữ liệu Odoo – Salesforce: ánh xạ dữ liệu, ghi nhận lỗi.']),
-  ('ERP Tân Phát','Mate JSC · Team Lead · 11 tháng · 6 thành viên · Odoo, Python',[
-   '<b>ERP:</b> Triển khai Mua hàng, Bán hàng, Loyalty, Website, CRM; nhận yêu cầu từ PM, phân công và review mã nguồn.']),
-  ('Hợp đồng điện tử E-Contract','Mate JSC · 10 tháng · 9 thành viên · Odoo, OWL, Python',[
-   '<b>E-Signing:</b> Quản lý và ký số hợp đồng PDF, DOCX, XML, USB Token; OWL kéo-thả đặt vị trí ký; Plugin USB Token.']),
-  ('Hồ sơ bệnh án điện tử và quản lý bệnh viện','Freelancer · 03/2025 - 07/2025 · 6 thành viên · Odoo',[
-   '<b>Hospital Management:</b> Phân tích quy trình khám chữa bệnh; quản lý giường bệnh, điều trị nội trú, phân quyền hồ sơ.']),
-  ('Nâng cấp sản phẩm Viindoo','11/2022 - 07/2023 · 21 thành viên',[
-   '<b>Upgrade:</b> Nâng cấp Odoo 14 lên 15, tối ưu hiệu năng; triển khai Staging / Production, cập nhật tài liệu kỹ thuật.'])],
+   '<b>Salesforce Integration:</b> API đồng bộ dữ liệu Odoo – Salesforce: ánh xạ dữ liệu, ghi nhận lỗi.'])],
  skills=[('Backend', 'Python, FastAPI, Odoo (module, ORM, OWL), REST API, JSON-RPC, Webhook, HMAC, Salesforce API'), ('SQL &amp; Database', 'SQL, PostgreSQL, pgvector, SQLAlchemy, Alembic, Redis'), ('AI', 'LLM API (Gemini), RAG, AI Agent / Function Calling, MCP Server'), ('Data &amp; Automation', 'Pandas, OpenPyXL, Regex, Schedule, Telegram API'), ('Công cụ', 'Git, Docker, Docker Compose, Linux (Cronjob), Redmine, JavaScript')],
  h_other="Dự án khác",
  other=[
   ("AVB - Quản lý bán hàng và kế toán","Bắc Hà · Team Lead"),
   ("Quỹ Trò Nghèo Vùng Cao","Mate JSC · 4 tháng · 5 thành viên (1 PM, 1 BA, 1 QA, 2 Dev)"),
-  ("E-learning","Mate JSC · 4 tháng · 9 thành viên (1 PM, 2 BA, 2 QA, 4 Dev)")],
+  ("E-learning","Mate JSC · 4 tháng · 9 thành viên (1 PM, 2 BA, 2 QA, 4 Dev)"),
+  ("ERP Tân Phát","Mate JSC · Team Lead · 11 tháng · 6 thành viên · Odoo, Python"),
+  ("Hợp đồng điện tử E-Contract","Mate JSC · 10 tháng · 9 thành viên · Odoo, OWL, Python"),
+  ("Hồ sơ bệnh án điện tử và quản lý bệnh viện","Freelancer · 03/2025 - 07/2025 · 6 thành viên · Odoo"),
+  ("Nâng cấp sản phẩm Viindoo","11/2022 - 07/2023 · 21 thành viên · Odoo 14 lên 15"),
+],
  edu=[("Chuyên ngành Công nghệ thông tin","Trường Đại học Mở Hà Nội","GPA 3.5")],
  out="LuuQuangHuy_CV_VI.pdf")
 
@@ -149,21 +146,18 @@ EN = dict(
    '<b>Documents:</b> Batch-record printing, SKU/LOT barcodes, operations dashboard.']),
   ('Corp - B2B Sales &amp; Salesforce Integration','Bac Ha · Team Lead · Odoo, Python, Salesforce API',[
    '<b>B2B Sales:</b> Customized quotation, sales order and pricing flows for business customers.',
-   '<b>Salesforce Integration:</b> Odoo – Salesforce sync API with data mapping and error logging.']),
-  ('Tan Phat ERP','Mate JSC · Team Lead · 11 months · 6 members · Odoo, Python',[
-   '<b>ERP:</b> Delivered Purchase, Sales, Loyalty, Website and CRM; took requirements from the PM, assigned tasks and reviewed code.']),
-  ('E-Contract','Mate JSC · 10 months · 9 members · Odoo, OWL, Python',[
-   '<b>E-Signing:</b> Contract management and signing for PDF, DOCX, XML and USB Token; drag-and-drop OWL signature placement; USB Token plugin.']),
-  ('Electronic Medical Records &amp; Hospital Management','Freelancer · 03/2025 - 07/2025 · 6 members · Odoo',[
-   '<b>Hospital Management:</b> Analyzed the treatment process; built bed management, inpatient treatment and record access control.']),
-  ('Viindoo Product Upgrade','11/2022 - 07/2023 · 21 members',[
-   '<b>Upgrade:</b> Upgraded Odoo 14 to 15, improved performance; Staging / Production deployment and technical documentation.'])],
+   '<b>Salesforce Integration:</b> Odoo – Salesforce sync API with data mapping and error logging.'])],
  skills=[('Backend', 'Python, FastAPI, Odoo (module, ORM, OWL), REST API, JSON-RPC, Webhook, HMAC, Salesforce API'), ('SQL &amp; Database', 'SQL, PostgreSQL, pgvector, SQLAlchemy, Alembic, Redis'), ('AI', 'LLM API (Gemini), RAG, AI Agent / Function Calling, MCP Server'), ('Data &amp; Automation', 'Pandas, OpenPyXL, Regex, Schedule, Telegram API'), ('Tools', 'Git, Docker, Docker Compose, Linux (Cronjob), Redmine, JavaScript')],
  h_other="Other Projects",
  other=[
   ("AVB - Sales &amp; Accounting Management","Bac Ha · Team Lead"),
   ("Quy Tro Ngheo Vung Cao (charity fund)","Mate JSC · 4 months · 5 members (1 PM, 1 BA, 1 QA, 2 Dev)"),
-  ("E-learning","Mate JSC · 4 months · 9 members (1 PM, 2 BA, 2 QA, 4 Dev)")],
+  ("E-learning","Mate JSC · 4 months · 9 members (1 PM, 2 BA, 2 QA, 4 Dev)"),
+  ("Tan Phat ERP","Mate JSC · Team Lead · 11 months · 6 members · Odoo, Python"),
+  ("E-Contract","Mate JSC · 10 months · 9 members · Odoo, OWL, Python"),
+  ("Electronic Medical Records &amp; Hospital Management","Freelancer · 03/2025 - 07/2025 · 6 members · Odoo"),
+  ("Viindoo Product Upgrade","11/2022 - 07/2023 · 21 members · Odoo 14 to 15"),
+],
  edu=[("Major: Information Technology","Hanoi Open University","GPA 3.5")],
  out="LuuQuangHuy_CV_EN.pdf")
 
