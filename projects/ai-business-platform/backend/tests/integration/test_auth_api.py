@@ -1,4 +1,4 @@
-from datetime import UTC, datetime, timedelta
+﻿from datetime import UTC, datetime, timedelta
 
 import pytest
 from sqlalchemy import select
@@ -138,8 +138,8 @@ async def test_me_returns_profile_with_roles_and_permissions(api_client):
     body = response.json()
     assert body["email"] == "alice@example.com"
     assert body["roles"] == ["employee"]
-    assert "customer:read" in body["permissions"]
-    assert "customer:update" not in body["permissions"]
+    assert "document:read" in body["permissions"]
+    assert "document:upload" not in body["permissions"]
 
 
 async def test_me_without_token_is_401(api_client):

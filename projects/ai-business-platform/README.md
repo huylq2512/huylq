@@ -1,92 +1,88 @@
 ﻿# AI Business Management Platform
 
-Modular monolith: FastAPI + PostgreSQL/pgvector + Redis, with an AI orchestration layer planned
-(extraction, RAG, agent, MCP). React frontend arrives in Phase 2.
+An AI layer for **Odoo 18**: invoice extraction, a permission-aware knowledge base (RAG), a tool-using sales/inventory
+agent with human approval, and an MCP server. **Odoo is the source of truth**; this platform owns the AI side
+(FastAPI + PostgreSQL/pgvector + Redis) and never touches Odoo's database.
 
-**Status: Phase 1 (foundation) complete.** Working: authentication (JWT, logout/revocation), RBAC,
-user and role administration, structured logging, uniform error responses, Docker Compose, CI.
-Next: Phase 2 (customers, products, inventory, orders). Design: [docs/01-phase1-architecture.md](docs/01-phase1-architecture.md).
+```
+ Odoo 18 + addon  <--signed HTTPS-->  FastAPI  --> PostgreSQL + pgvector (documents, chunks, AI logs)
+ (ACL, workflows,                        |  \--> Redis (revocation, rate limits)
+  accounting, stock)  <--JSON-RPC as the user--  Business Gateway   Gemini / OpenAI (optional)
+                                         \--> MCP server (/mcp) for Claude Desktop, Cursor, ...
+```
 
-## Run everything in Docker (recommended)
+## What works (all verified by running it; see docs/05)
+| Capability | Where |
+|---|---|
+| Auth (JWT, Argon2id, logout revocation), RBAC, user/role admin | `backend/app/modules` |
+| Document upload/download with validation, per-user/role/company visibility | `modules/documents` |
+| **Business Gateway** + Odoo JSON-RPC client (timeouts, retries, typed errors, per-user credentials, integration log) | `app/integrations` |
+| **Invoice extraction**: AI -> validated draft -> human review -> confirm (never auto-posts) | `app/ai/extraction`, Odoo wizard |
+| **RAG**: chunking, pgvector, rerank, citations, "no evidence = no model call", Odoo-delegated permissions | `app/ai/rag` |
+| **Agent**: function calling, multi-step tools, memory, approvals bound to the exact action | `app/ai/agents`, `app/ai/tools` |
+| **MCP server** (9 tools, 4 resources) over streamable HTTP with bearer auth | `app/mcp` |
+| AI usage/cost tracking, rate limits, token budgets | `app/ai/monitoring`, `/api/v1/ai/usage` |
+| **Odoo addon** `ai_business_integration` (extract button, review wizard, sync outbox, price API, audit log) | `odoo-addons/` |
 
-Prerequisites: Docker Desktop.
+AI providers: **Gemini** (`AI_PROVIDER=gemini`, default; `GEMINI_API_KEY`), **Claude** (`AI_PROVIDER=claude`; `ANTHROPIC_API_KEY`, optional `ANTHROPIC_BASE_URL`; Claude has no embeddings so search still uses Gemini/OpenAI embeddings), OpenAI (`AI_PROVIDER=openai`) or an offline demo provider (`fake`). Without a key everything except the AI calls themselves keeps working (they answer 503).
 
+## Quick start (Windows PowerShell; Linux: see docs/04-deployment.md)
+Prerequisites: Docker Desktop, Python 3.12 (for local development/tests).
 ```powershell
-# 1. config: edit .env (set POSTGRES_PASSWORD, make DATABASE_URL match, set SECRET_KEY >= 32 chars)
-Copy-Item .env.example .env
+Copy-Item .env.example .env        # then fill secrets (docs/04-deployment.md shows how to generate them)
 
-# 2. start PostgreSQL + Redis + backend (migrations and RBAC seed run automatically on start)
+# 1. the platform: db + redis + backend (migrations and RBAC seed run on start)
 docker compose --env-file .env -f infrastructure/docker-compose.yml up -d --build
-
-# 3. create the first administrator (prompts for a password)
 docker compose --env-file .env -f infrastructure/docker-compose.yml exec backend `
   python -m app.modules.users.create_admin --email you@example.com --full-name "Your Name"
+
+# 2. Odoo 18 with the addon, demo data, on http://127.0.0.1:8069 (admin/admin, test only)
+powershell -ExecutionPolicy Bypass -File infrastructure\odoo\bootstrap.ps1
 ```
+API: http://127.0.0.1:8000 (Swagger at `/docs` unless `APP_ENV=production`). Then link your Odoo account:
+`PUT /api/v1/integrations/odoo/credentials {"login": "...", "secret": "<password or Odoo API key>"}`.
 
-Backend: http://127.0.0.1:8000 (Swagger UI at `/docs` unless `APP_ENV=production`).
-Logs: `docker compose --env-file .env -f infrastructure/docker-compose.yml logs -f backend`.
+Local development (backend on the host): see `backend/` — `py -3.12 -m venv .venv`, `pip install -r requirements-dev.txt`,
+`alembic upgrade head`, `python -m app.modules.auth.seed`, `uvicorn app.main:create_app --factory --reload`.
 
-## Develop locally (backend on the host, DB/Redis in Docker)
+## API overview
+| Area | Endpoints |
+|---|---|
+| Auth/users | `POST /api/v1/auth/{register,login,logout}`, `GET /users/me`, admin: `/users`, `/roles` |
+| Documents | `POST/GET /api/v1/documents`, `/{id}`, `/{id}/download`, `PATCH`, `DELETE` |
+| Extraction | `POST /api/v1/extractions` -> poll `GET /{id}` -> `PUT /{id}/confirm` (422 while errors remain) / `POST /{id}/reject` |
+| Knowledge | `POST /api/v1/knowledge/index/{doc}`, `/search`, `/ask` |
+| Agent | `POST /api/v1/agent/chat`, `POST /api/v1/agent/approvals/{id}/decision`, `GET /approvals`, `/conversations` |
+| Odoo link | `PUT/GET/DELETE /api/v1/integrations/odoo/credentials`, `GET /ping`, `GET /logs` |
+| Monitoring | `GET /api/v1/ai/usage`, `/ai/executions` |
+| From Odoo (HMAC-signed) | `/api/v1/odoo-integration/{ping,extractions,documents/sync}` — contract in `docs/03` |
+| MCP | `POST /mcp/` with `Authorization: Bearer <access token>` (JSON-RPC: `tools/list`, `tools/call`, `resources/read`) |
 
-Prerequisites: Python 3.12, Docker Desktop, Git.
+Errors are always `{"error": {"code", "message", "request_id", "details"}}`.
 
-```powershell
-docker compose --env-file .env -f infrastructure/docker-compose.yml up -d db redis   # 127.0.0.1:5433 / :6379
-
-cd backend
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-.\.venv\Scripts\alembic.exe upgrade head
-.\.venv\Scripts\python.exe -m app.modules.auth.seed          # roles + permissions (idempotent)
-.\.venv\Scripts\python.exe -m app.modules.users.create_admin --email you@example.com --full-name "Your Name"
-.\.venv\Scripts\python.exe -m uvicorn app.main:create_app --factory --reload
-```
-
-`create_admin` prompts for the password (or reads `ADMIN_PASSWORD`); if the user already exists it
-promotes them to admin and leaves their password unchanged.
-
-## API overview (Phase 1)
-
-| Method & path | Needs | Purpose |
-|---|---|---|
-| `GET /health`, `GET /health/ready` | - | liveness; readiness (database + Redis) |
-| `POST /api/v1/auth/register` | - | self-register; always gets the `employee` role |
-| `POST /api/v1/auth/login` | - | returns a Bearer token (default 30 min) |
-| `POST /api/v1/auth/logout` | token | revokes that token (Redis denylist) |
-| `GET /api/v1/users/me` | token | own profile, roles, permissions |
-| `GET /api/v1/users`, `GET /api/v1/users/{id}` | `user:read` | list (paginated) / read users |
-| `PUT /api/v1/users/{id}/roles` | `user:manage` | replace a user's roles |
-| `PATCH /api/v1/users/{id}` | `user:manage` | enable / disable a user |
-| `GET /api/v1/roles` | `user:read` | roles with their permissions |
-| `PUT /api/v1/roles/{id}/permissions` | `role:manage` | replace a role's permissions (not `admin`) |
-
-Errors always look like `{"error": {"code", "message", "request_id", "details"}}`; the same id is
-returned in the `X-Request-ID` header and appears in every log line of that request.
+### Using the MCP server
+Obtain a token with `POST /api/v1/auth/login`, then point an MCP client that supports streamable HTTP at
+`https://<host>/mcp/` with the header `Authorization: Bearer <token>`. Tools: `odoo_search_customers`, `odoo_get_customer`,
+`odoo_search_products`, `odoo_get_product_price`, `odoo_check_inventory`, `odoo_search_orders`, `odoo_get_order`,
+`odoo_create_draft_quotation` (only *proposes*: a human approves in the platform), `search_documents`. Every call runs with the
+caller's permissions and their own Odoo rights, is rate-limited and is logged. (Tested with raw JSON-RPC; Claude Desktop/Cursor themselves were not tested.)
 
 ## Tests
-
 ```powershell
 cd backend
-.\.venv\Scripts\python.exe -m pytest -m "not integration"   # unit, no services needed
-.\.venv\Scripts\python.exe -m pytest                        # everything; needs db + redis running
+python -m pytest                 # 350+ tests: unit + integration (needs `docker compose up -d db redis`)
+python -m pytest -m odoo         # gateway against a REAL Odoo 18 (needs the Odoo stack running)
+powershell infrastructure\odoo\run-tests.ps1   # the addon's 46 tests, throw-away database
+python scripts/perf_check.py --email ... --password ...    # latency/throughput snapshot
 ```
 
-Integration tests create a throw-away `<db>_test` database and run the real Alembic migrations in
-it, and use Redis logical DB 15, so your development data is never touched. CI
-(`.github/workflows/ci.yml`) runs the same suite against PostgreSQL+pgvector and Redis service containers.
+## Documentation
+`docs/01` architecture & original schema plan · `docs/02` Odoo integration decisions · `docs/03` Odoo<->FastAPI contract ·
+`docs/04` deployment · `docs/05` security controls, test map, performance, known limitations · `docs/odoo-addon.md` the addon.
 
-## Troubleshooting
-
-- Use `127.0.0.1` rather than `localhost` in URLs on Windows: `localhost` may resolve to IPv6 first,
-  which Docker does not publish, causing slow connections.
-- Host port 5433 (not 5432) is used for the container's PostgreSQL so it does not clash with a
-  locally installed PostgreSQL. Change `POSTGRES_PORT` and `DATABASE_URL` together if needed.
-- The app refuses to start if `DATABASE_URL`, `REDIS_URL` or `SECRET_KEY` (>= 32 chars) is missing.
-- Registration returns 500 "run the RBAC seed" if roles were never seeded (the Docker setup seeds on start).
-
-## Known limitations (planned for later phases)
-
-- No rate limiting / lockout on login attempts yet (Phase 6, AI guardrails and rate limiting).
-- No refresh tokens; access tokens last `ACCESS_TOKEN_EXPIRE_MINUTES`.
-- Registering an already used email returns 409, which reveals that the email exists.
-- Migrations run on container start: fine for one instance; run them as a separate job when scaling out.
+## Honest status
+- **Gemini was exercised live** (real key, `gemini-3.5-flash` + `gemini-embedding-001`) together with a real Odoo 18: document indexing, Vietnamese RAG answers with citations, invoice extraction, agent lookups and multi-step stock questions, a quotation created as an Odoo draft after approval, MCP calls. The OpenAI and Claude adapters are tested against stubbed SDK clients only (no live call: no valid key was available).
+- **Free-tier quota:** a free Gemini key allows only ~20 generation requests per model per day (HTTP 429 `RESOURCE_EXHAUSTED`). That is enough for a demo but not for real use: enable billing on the Google project. The agent retries transient errors and still reports an already-executed approval truthfully when the model is rate-limited afterwards.
+- The final live run after the last fix could not be repeated because the daily quota was exhausted; that fix is covered by integration tests (including a simulated quota error).
+- Odoo's review wizard was verified through tests and module install, not clicked through in a browser.
+- Full list of limitations: `docs/05-security-and-quality.md`.

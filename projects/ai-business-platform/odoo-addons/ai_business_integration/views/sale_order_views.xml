@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_ai" model="ir.ui.view">
+        <field name="name">sale.order.form.ai.integration</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="ai_generated" invisible="not ai_generated"/>
+                <field name="ai_request_ref" invisible="not ai_request_ref"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

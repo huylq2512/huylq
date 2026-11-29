@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_ai" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.ai.integration</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="AI Integration" string="AI Integration" name="ai_business_integration"
+                     groups="base.group_system">
+                    <block title="AI service" name="ai_service_block">
+                        <setting string="Connection" help="Address and shared secret of the AI service (FastAPI). Use HTTPS in production.">
+                            <div class="content-group">
+                                <div class="row mt8">
+                                    <label for="ai_api_base_url" class="col-lg-4 o_light_label"/>
+                                    <field name="ai_api_base_url" placeholder="http://host.docker.internal:8000"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="ai_shared_secret" class="col-lg-4 o_light_label"/>
+                                    <field name="ai_shared_secret" password="True"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="ai_callback_base_url" class="col-lg-4 o_light_label"/>
+                                    <field name="ai_callback_base_url" placeholder="http://host.docker.internal:8069"/>
+                                </div>
+                                <div class="mt8">
+                                    <button name="action_ai_test_connection" type="object" string="Test connection" class="btn-link"
+                                            icon="oi-arrow-right"/>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting string="Document synchronisation"
+                                 help="Attachments of these models are sent to the AI knowledge base (comma separated, empty = none).">
+                            <field name="ai_sync_models" placeholder="account.move,sale.order"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -89,15 +89,34 @@ async def api_client(
     await seed_rbac(session)
     app = create_app(
         get_settings().model_copy(
-            update={"database_url": test_database_url, "redis_url": test_redis_url}
+            update={
+                "database_url": test_database_url,
+                "redis_url": test_redis_url,
+                "mcp_allowed_hosts": ["test"],  # httpx's ASGI test client sends Host: test
+            }
         )
     )
-    async with app.router.lifespan_context(app):
+    # Run the lifespan in ONE dedicated task: the MCP session manager uses anyio task groups,
+    # which must be entered and exited by the same task (a pytest fixture's setup and teardown
+    # may run in different tasks).
+    started, stop = asyncio.Event(), asyncio.Event()
+
+    async def run_lifespan() -> None:
+        async with app.router.lifespan_context(app):
+            started.set()
+            await stop.wait()
+
+    lifespan_task = asyncio.create_task(run_lifespan())
+    await started.wait()
+    try:
         async with httpx.AsyncClient(
             transport=httpx.ASGITransport(app=app), base_url="http://test"
         ) as client:
             client.app = app  # exposed for tests that need app.state / settings
             yield client
+    finally:
+        stop.set()
+        await lifespan_task
 
 
 @pytest_asyncio.fixture

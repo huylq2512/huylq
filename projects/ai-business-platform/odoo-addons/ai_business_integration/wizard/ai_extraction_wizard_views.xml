@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ai_extraction_wizard_view_form" model="ir.ui.view">
+        <field name="name">ai.extraction.wizard.form</field>
+        <field name="model">ai.extraction.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Review AI extraction">
+                <field name="move_id" invisible="1"/>
+                <field name="company_id" invisible="1"/>
+                <field name="currency_code" invisible="1"/>
+                <div class="alert alert-warning" role="alert" invisible="not attention_text">
+                    <strong>Needs attention (uncertain or missing values):</strong>
+                    <field name="attention_text" nolabel="1"/>
+                </div>
+                <div class="alert alert-info" role="alert" invisible="not issues_text">
+                    <strong>Reported by the AI service:</strong>
+                    <field name="issues_text" nolabel="1"/>
+                </div>
+                <div class="alert alert-danger" role="alert" invisible="not validation_errors">
+                    <field name="validation_errors" nolabel="1"/>
+                </div>
+                <div class="alert alert-warning" role="alert" invisible="not validation_warnings">
+                    <field name="validation_warnings" nolabel="1"/>
+                </div>
+                <group>
+                    <group string="Invoice">
+                        <field name="invoice_number"/>
+                        <field name="invoice_date"/>
+                        <field name="due_date"/>
+                        <field name="currency_id"/>
+                    </group>
+                    <group string="Vendor">
+                        <field name="vendor_name"/>
+                        <field name="vendor_tax_code"/>
+                        <field name="partner_id" options="{'no_create': True}"/>
+                        <field name="partner_match"/>
+                        <field name="create_partner" invisible="partner_id"/>
+                        <field name="customer_name"/>
+                    </group>
+                </group>
+                <group string="Totals">
+                    <group>
+                        <field name="subtotal"/>
+                        <field name="tax_amount"/>
+                        <field name="total_amount"/>
+                    </group>
+                    <group>
+                        <field name="line_mode"/>
+                        <field name="allow_duplicate" invisible="not duplicate_move_ids"/>
+                        <field name="duplicate_move_ids" widget="many2many_tags" invisible="not duplicate_move_ids"/>
+                    </group>
+                </group>
+                <field name="line_ids">
+                    <list editable="bottom" create="0"
+                          decoration-warning="status == 'uncertain'" decoration-danger="status == 'missing'">
+                        <field name="sequence" widget="handle"/>
+                        <field name="description"/>
+                        <field name="product_code"/>
+                        <field name="product_id" options="{'no_create': True}"/>
+                        <field name="quantity"/>
+                        <field name="unit_price"/>
+                        <field name="tax_rate"/>
+                        <field name="tax_id" options="{'no_create': True}"/>
+                        <field name="line_total"/>
+                        <field name="status" widget="badge" decoration-warning="status == 'uncertain'" decoration-danger="status == 'missing'" decoration-success="status == 'extracted'"/>
+                        <field name="confidence"/>
+                        <field name="note"/>
+                    </list>
+                </field>
+                <group>
+                    <field name="confirmed"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Apply to draft bill" class="btn-primary"
+                            invisible="not confirmed"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

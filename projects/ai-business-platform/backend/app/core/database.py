@@ -24,6 +24,11 @@ class Base(DeclarativeBase):
 class TimestampMixin:
     """created_at / updated_at maintained by the database clock (timezone-aware)."""
 
+    # Fetch server-generated values (updated_at after an UPDATE) in the same statement via
+    # RETURNING. Otherwise reading them later would trigger an implicit lazy load, which
+    # cannot work in async code (MissingGreenlet).
+    __mapper_args__ = {"eager_defaults": True}
+
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )

@@ -1,4 +1,4 @@
-import pytest
+﻿import pytest
 from sqlalchemy import func, select, text
 from sqlalchemy.exc import IntegrityError
 
@@ -52,16 +52,16 @@ async def test_default_matrix_is_applied(session):
 
     assert admin == {c.value for c in PermissionCode}
     assert PermissionCode.ROLE_MANAGE not in manager
-    assert PermissionCode.CUSTOMER_UPDATE in manager
-    assert PermissionCode.CUSTOMER_UPDATE not in employee
-    assert PermissionCode.CUSTOMER_READ in employee
+    assert PermissionCode.DOCUMENT_UPLOAD in manager
+    assert PermissionCode.DOCUMENT_UPLOAD not in employee
+    assert PermissionCode.DOCUMENT_READ in employee
 
 
 async def test_reseed_keeps_permissions_added_at_runtime(session):
     await seed_rbac(session)
     employee = await _role(session, ROLE_EMPLOYEE)
     extra = (
-        await session.execute(select(Permission).where(Permission.code == PermissionCode.ORDER_READ))
+        await session.execute(select(Permission).where(Permission.code == PermissionCode.AI_EXTRACT))
     ).scalar_one()
     employee.permissions.append(extra)
     await session.commit()
@@ -70,7 +70,7 @@ async def test_reseed_keeps_permissions_added_at_runtime(session):
 
     session.expire_all()
     codes = {p.code for p in (await _role(session, ROLE_EMPLOYEE)).permissions}
-    assert PermissionCode.ORDER_READ in codes
+    assert PermissionCode.AI_EXTRACT in codes
 
 
 async def test_email_is_unique_case_insensitively(session):

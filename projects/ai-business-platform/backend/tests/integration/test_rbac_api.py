@@ -1,4 +1,4 @@
-import asyncio
+﻿import asyncio
 import uuid
 
 import pytest
@@ -109,7 +109,7 @@ async def test_get_user_by_id(api_client, admin, employee):
 
 async def test_admin_assigns_role_and_it_applies_immediately(api_client, admin, employee):
     before = await api_client.get(f"{USERS}/me", headers=employee[1])
-    assert "customer:update" not in before.json()["permissions"]
+    assert "document:upload" not in before.json()["permissions"]
 
     response = await api_client.put(
         f"{USERS}/{employee[0].id}/roles", json={"roles": ["sales"]}, headers=admin[1]
@@ -119,7 +119,7 @@ async def test_admin_assigns_role_and_it_applies_immediately(api_client, admin, 
     assert response.json()["roles"] == ["sales"]
     # Same token, no re-login: permissions are read from the DB on every request.
     after = await api_client.get(f"{USERS}/me", headers=employee[1])
-    assert "customer:update" in after.json()["permissions"]
+    assert "document:upload" in after.json()["permissions"]
 
 
 async def test_unknown_role_is_rejected(api_client, admin, employee):
@@ -235,7 +235,7 @@ async def test_list_roles_with_permissions(api_client, admin):
 
     roles = {r["name"]: r for r in response.json()}
     assert set(roles) == {"admin", "manager", "sales", "warehouse", "employee"}
-    assert "customer:read" in roles["employee"]["permissions"]
+    assert "document:read" in roles["employee"]["permissions"]
     assert "role:manage" in roles["admin"]["permissions"]
 
 
@@ -244,14 +244,14 @@ async def test_admin_edits_role_permissions_and_it_applies_immediately(api_clien
 
     response = await api_client.put(
         f"{ROLES}/{employee_role.id}/permissions",
-        json={"permissions": ["customer:read", "order:read"]},
+        json={"permissions": ["ai:extract", "document:read"]},
         headers=admin[1],
     )
 
     assert response.status_code == 200
-    assert response.json()["permissions"] == ["customer:read", "order:read"]
+    assert response.json()["permissions"] == ["ai:extract", "document:read"]
     me = await api_client.get(f"{USERS}/me", headers=employee[1])
-    assert me.json()["permissions"] == ["customer:read", "order:read"]
+    assert me.json()["permissions"] == ["ai:extract", "document:read"]
 
 
 async def test_unknown_permission_code_is_rejected(api_client, session, admin):

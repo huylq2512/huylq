@@ -1,0 +1,55 @@
+# Odoo 18 test/deploy stack for the AI Business Management Platform.
+# Separate from the main stack (docker-compose.yml): own project name, own PostgreSQL.
+#
+#   docker compose -f infrastructure/docker-compose.odoo.yml up -d
+#
+# TEST ENVIRONMENT ONLY. The default passwords below are for local testing.
+# In production set strong ODOO_DB_PASSWORD / ODOO_MASTER_PASSWORD, use HTTPS,
+# never keep admin/admin, and use per-user API keys instead of passwords.
+name: ai-odoo
+
+services:
+  odoo-db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${ODOO_DB_PASSWORD:-odoo_test_pw}
+    volumes:
+      - odoo-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  odoo:
+    image: odoo:18.0
+    restart: unless-stopped
+    depends_on:
+      odoo-db:
+        condition: service_healthy
+    environment:
+      HOST: odoo-db
+      USER: odoo
+      PASSWORD: ${ODOO_DB_PASSWORD:-odoo_test_pw}
+      ODOO_DB: ${ODOO_DB:-odoo_ai}
+      ODOO_MASTER_PASSWORD: ${ODOO_MASTER_PASSWORD:-master_test_pw}
+      # Optional: when set, bootstrap stores it as ai_business_integration.shared_secret.
+      ODOO_INTEGRATION_SHARED_SECRET: ${ODOO_INTEGRATION_SHARED_SECRET:-}
+    entrypoint: ["/bin/bash", "/opt/ai-odoo/start.sh"]
+    ports:
+      - "127.0.0.1:8069:8069"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ../odoo-addons:/mnt/extra-addons
+      - ./odoo/odoo.conf:/etc/odoo/odoo.conf:ro
+      - ./odoo/init-db.sh:/opt/ai-odoo/init-db.sh:ro
+      - ./odoo/start.sh:/opt/ai-odoo/start.sh:ro
+      - odoo-web-data:/var/lib/odoo
+
+volumes:
+  odoo-db-data:
+  odoo-web-data:

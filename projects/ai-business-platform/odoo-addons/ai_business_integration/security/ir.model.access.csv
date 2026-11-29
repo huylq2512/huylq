@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ai_execution_user,ai.execution user,model_ai_execution,group_ai_user,1,0,0,0
+access_ai_execution_manager,ai.execution manager,model_ai_execution,account.group_account_manager,1,0,0,0
+access_ai_sync_queue_manager,ai.sync.queue manager,model_ai_sync_queue,account.group_account_manager,1,1,0,0
+access_ai_extraction_wizard_user,ai.extraction.wizard user,model_ai_extraction_wizard,group_ai_user,1,1,1,1
+access_ai_extraction_wizard_line_user,ai.extraction.wizard.line user,model_ai_extraction_wizard_line,group_ai_user,1,1,1,1

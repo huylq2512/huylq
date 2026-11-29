@@ -53,6 +53,44 @@ class ConflictError(AppError):
     code = "conflict"
 
 
+class TooManyRequestsError(AppError):
+    status_code = 429
+    code = "rate_limited"
+
+    def __init__(self, message: str, *, retry_after: int = 60, details: Any = None) -> None:
+        super().__init__(message, details=details)
+        self.headers = {"Retry-After": str(retry_after)}
+
+
+class ValidationFailedError(AppError):
+    """Business validation failed; `details` lists the problems."""
+
+    status_code = 422
+    code = "validation_failed"
+
+
+class PayloadTooLargeError(AppError):
+    status_code = 413
+    code = "payload_too_large"
+
+
+class UnsupportedMediaTypeError(AppError):
+    status_code = 415
+    code = "unsupported_media_type"
+
+
+class BadGatewayError(AppError):
+    """An upstream system (Odoo, an AI provider) answered with an error."""
+
+    status_code = 502
+    code = "bad_gateway"
+
+
+class GatewayTimeoutError(AppError):
+    status_code = 504
+    code = "gateway_timeout"
+
+
 class ServiceUnavailableError(AppError):
     """A required dependency (Redis, an external API...) is down."""
 

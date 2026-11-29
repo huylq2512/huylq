@@ -8,6 +8,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 # Run as an unprivileged user: a compromised app process then cannot modify the image.
 RUN useradd --create-home --uid 10001 app
 WORKDIR /app
+# Uploaded files live here (a volume in compose); it must be writable by the app user.
+RUN mkdir -p /app/storage && chown app:app /app/storage
 
 # Dependencies first: this layer is rebuilt only when requirements.txt changes.
 COPY requirements.txt .
