@@ -47,7 +47,7 @@ def projs(items):
 VI = dict(
  lang="vi", contact_loc="Ngã Ba Kim - Mù Cang Chải - Lào Cai", title="Software Engineer",
  h_sum="Tóm tắt", h_skill="Kỹ năng", h_exp="Kinh nghiệm làm việc", h_proj="Dự án tiêu biểu", h_edu="Học vấn",
- summary="Lập trình viên Odoo và Python với hơn 4 năm kinh nghiệm phát triển, tùy chỉnh hệ thống ERP trên các phiên bản 15.0–19.0. Có kinh nghiệm xây dựng công cụ tự động hóa bằng Python: xử lý dữ liệu và xuất báo cáo, bot giám sát hệ thống và cảnh báo công việc, chương trình kiểm thử cho các công ty sản xuất. Có kinh nghiệm làm việc với nhiều nghiệp vụ như CRM, Bán hàng, Kế toán, Nhân sự, Sản xuất, Kho, Mua hàng, Kiểm soát chất lượng và Thương mại điện tử. Bên cạnh chuyên môn lập trình hiện đã và đang đảm nhiệm vai trò Team Lead, phối hợp cùng các thành viên và điều phối công việc để đáp ứng yêu cầu dự án.",
+ summary="Lập trình viên Odoo và Python với hơn 4 năm kinh nghiệm phát triển, tùy chỉnh hệ thống ERP trên các phiên bản 15.0–19.0. Có kinh nghiệm xây dựng công cụ tự động hóa bằng Python: xử lý dữ liệu và xuất báo cáo, bot giám sát hệ thống và cảnh báo công việc, chương trình kiểm thử cho các công ty sản xuất; gần đây xây dựng nền tảng AI (LLM, RAG, MCP) tích hợp Odoo. Có kinh nghiệm làm việc với nhiều nghiệp vụ như CRM, Bán hàng, Kế toán, Nhân sự, Sản xuất, Kho, Mua hàng, Kiểm soát chất lượng và Thương mại điện tử. Bên cạnh chuyên môn lập trình hiện đã và đang đảm nhiệm vai trò Team Lead, phối hợp cùng các thành viên và điều phối công việc để đáp ứng yêu cầu dự án.",
  exp=[
   ("Odoo &amp; Python Development · Team Lead","03/2026 - Hiện tại","Công ty Bắc Hà",[
    "Tham gia dự án AVB về bán hàng, kế toán và dự án Corp về bán hàng B2B, tích hợp Salesforce.",
@@ -66,6 +66,11 @@ VI = dict(
    "Tham gia triển khai Staging / Production; cập nhật tài liệu kỹ thuật và lịch sử thay đổi."])],
  role="Vai trò: Python Developer tại các dự án công cụ và tự động hóa; Odoo Development, Team Lead tại Corp và ERP Tân Phát.",
  proj=[
+  ("Nền tảng AI tích hợp Odoo 18 (AI Business Management Platform)","Bắc Hà · Python, FastAPI, PostgreSQL/pgvector, Odoo 18, Docker",[
+   "Xây dựng nền tảng AI cho Odoo 18: Odoo là hệ thống nghiệp vụ gốc, FastAPI xử lý phần AI và chỉ gọi Odoo qua JSON-RPC bằng tài khoản của chính người dùng nên giữ nguyên ACL và record rule.",
+   "Phát triển addon Odoo (nút AI Extract, wizard duyệt, phát hiện hóa đơn trùng, đồng bộ tài liệu); trích xuất hóa đơn bằng Gemini, kiểm tra số học và ngày tháng bằng code, chỉ tạo bản nháp, không tự ghi sổ.",
+   "RAG với pgvector lọc quyền ngay trong truy vấn SQL, có trích dẫn nguồn; AI Agent gọi hàm tra cứu khách hàng, tồn kho và tạo báo giá nháp, mọi thay đổi cần người dùng phê duyệt đúng hành động.",
+   "MCP server cho ứng dụng AI bên ngoài (JWT, giới hạn tốc độ, theo dõi chi phí); Docker Compose; 399 test tự động và 46 test cho addon."]),
   ("Chương trình kiểm thử bo mạch điện tử (ECB-100)","6 tháng · Python, Excel",[
    "Xây dựng từ xa chương trình kiểm thử cho model bo mạch điện tử (ECB-100) bằng Python, từ Test Specification đến xác nhận PVT; kiểm chứng bằng thiết bị và board mô phỏng.",
    "Phân tích Test Specification, xác định 8 Test Item, Test Point và tiêu chuẩn PASS/FAIL (giới hạn LSL/USL, hỗ trợ giới hạn một phía) lưu trong file cấu hình dùng chung.",
@@ -136,6 +141,11 @@ EN = dict(
    "Helped deploy to Staging / Production; updated technical documents and change logs."])],
  role="Role: Python Developer on tooling and automation projects; Odoo Development, Team Lead on Corp and Tan Phat ERP.",
  proj=[
+  ("AI Platform Integrated with Odoo 18 (AI Business Management Platform)","Bac Ha · Python, FastAPI, PostgreSQL/pgvector, Odoo 18, Docker",[
+   "Built an AI platform for Odoo 18: Odoo is the system of record; FastAPI calls it only as the real user, keeping Odoo ACLs.",
+   "Odoo addon (AI Extract button, review wizard, duplicate check, document sync); Gemini invoice extraction, drafts only.",
+   "RAG on pgvector with SQL-level permissions and cited sources; an AI agent (function calling) that looks up customers and stock and drafts quotations, each change approved by the user.",
+   "MCP server for external AI apps (JWT, rate limits, cost tracking); Docker Compose; 399 automated tests."]),
   ("Electronic Control Board Test Program (ECB-100)","6 months · Python, Excel",[
    "Built a test program remotely for a new electronic control board (ECB-100) in Python, from Test Specification to PVT. Tested it with simulated equipment and boards.",
    "Read the Test Specification and defined 8 Test Items, Test Points and PASS/FAIL limits (LSL/USL, one-sided limits supported) in a shared config file.",
@@ -189,7 +199,7 @@ def render(d):
 <div class="contact"><span>✉ huylq25122000@gmail.com</span><span>☎ 0983.840.617</span><span>⌖ {d['contact_loc']}</span></div>
 <div class="head"><img src="photo.jpg" alt=""><div class="t"><h1>Lưu Quang Huy</h1><div>{d['title']}</div></div></div><div class="page">
 <h2>{d['h_sum']}</h2><div>{d['summary']}</div>
-<h2>{d['h_skill']}</h2><div>Python · SQL · JavaScript · Git · Docker · Linux · API &amp; Webhook · REST API · Pandas · OpenPyXL</div>
+<h2>{d['h_skill']}</h2><div>Python · SQL · JavaScript · Git · Docker · Linux · API &amp; Webhook · REST API · FastAPI · LLM API · RAG · Pandas · OpenPyXL</div>
 <h2>{d['h_exp']}</h2>{jobs(d['exp'])}
 <h2>{d['h_proj']}</h2><div class="role">{d['role']}</div>{projs(d['proj'])}
 <h2>{d['h_other']}</h2>{"".join(f'<div class="oth">{t} <span>· {m}</span></div>' for t, m in d['other'])}
