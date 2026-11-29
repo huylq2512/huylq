@@ -66,56 +66,59 @@ VI = dict(
    "Tham gia triển khai Staging / Production; cập nhật tài liệu kỹ thuật và lịch sử thay đổi."])],
  role="Vai trò: Python Developer tại các dự án công cụ và tự động hóa; Odoo Development, Team Lead tại Corp và ERP Tân Phát.",
  proj=[
-  ("Nền tảng AI tích hợp Odoo 18 (AI Business Management Platform)","Bắc Hà · Python, FastAPI, PostgreSQL/pgvector, Odoo 18, Docker",[
-   "Kế toán từng phải gõ tay hóa đơn mua hàng: tôi làm chức năng đọc hóa đơn tự động trong Odoo, đánh dấu chỗ không chắc, kiểm tra cộng trừ, báo hóa đơn trùng. Kế toán xác nhận mới tạo bản nháp, không tự ghi sổ.",
-   "Nhân viên kinh doanh gõ một câu như \"báo giá công ty ABC 10 sản phẩm X\": hệ thống tự tìm khách, xem tồn kho, soạn báo giá nháp. Giá do Odoo tính; người dùng xác nhận mới tạo, bấm lặp không sinh trùng.",
-   "Đảm bảo AI không làm lộ dữ liệu: ai không có quyền xem tài liệu nào thì AI cũng không trả lời từ tài liệu đó; mỗi câu trả lời ghi rõ nguồn.",
-   "Thiết kế trao đổi dữ liệu hai chiều an toàn giữa Odoo và hệ thống AI (xác thực, gửi lại khi lỗi không bị trùng); mở cho công cụ AI ngoài qua MCP; đóng gói Docker Compose."]),
-  ("Chương trình kiểm thử bo mạch điện tử (ECB-100)","6 tháng · Python, Excel",[
-   "Xây dựng từ xa chương trình kiểm thử cho model bo mạch điện tử (ECB-100) bằng Python, từ Test Specification đến xác nhận PVT; kiểm chứng bằng thiết bị và board mô phỏng.",
-   "Phân tích Test Specification, xác định 8 Test Item, Test Point và tiêu chuẩn PASS/FAIL (giới hạn LSL/USL, hỗ trợ giới hạn một phía) lưu trong file cấu hình dùng chung.",
-   "Xây dựng Test Station: lớp driver cho DMM, bộ đếm tần số, oscilloscope và Test Fixture/Jig (kiểm tra tiếp xúc, mô phỏng sai số kẹp); thiết kế sẵn giao diện để thay bằng thiết bị thật.",
-   "Xây dựng Test Sequence với Test Limits và Test Parameters; tự thử lại khi tiếp xúc xấu hoặc thiết bị lỗi, ghi log debug phục vụ Troubleshooting.",
-   "Dùng Python và openpyxl xử lý dữ liệu test, phân tích Test Failure bằng Pareto và tự động xuất báo cáo Excel (Summary, Cpk, Pareto, GR&R, dữ liệu gốc).",
-   "Xây dựng công cụ tính GR&R (ANOVA, 10 board × 3 người đo × 3 lần đo) để đánh giá độ lặp lại và độ tái lập; phát hiện hạng mục ripple 3V3 ở mức GR&R có điều kiện và đề xuất cải tiến phép đo.",
-   "Theo dõi CPK, FPY và UPH theo tiêu chí PVT (FPY ≥ 95%, Cpk ≥ 1.33, UPH ≥ 90); viết unit test cho logic kiểm thử và thống kê."]),
-  ("Công cụ tự động xử lý dữ liệu &amp; xuất báo cáo (Internal CLI Tool)","Python Developer · Python, Pandas, OpenPyXL, Regex, Schedule",[
-   "Tự động hóa quy trình tổng hợp và đối soát số liệu cuối ngày từ 15–20 file rời rạc (Excel, CSV, JSON) của các bộ phận vận hành, thay thế thao tác lọc và copy-paste thủ công.",
-   "Xây dựng công cụ dòng lệnh (CLI) quét và gom dữ liệu đa nguồn; dùng Pandas, Regex để chuẩn hóa ngày tháng, số điện thoại, mã giao dịch, loại bản ghi trùng và tách các dòng dữ liệu lỗi.",
-   "Phát triển module đối soát chéo giữa các nguồn để phát hiện sai lệch số liệu và tính các chỉ số tổng hợp theo nhóm.",
-   "Dùng OpenPyXL xuất báo cáo theo biểu mẫu chuẩn của công ty, tự động tô màu các dòng bất thường; tích hợp Schedule để chạy định kỳ cuối ngày.",
-   "Kết quả: rút ngắn thời gian xử lý báo cáo hằng ngày từ hơn 1 tiếng xuống còn khoảng 10 phút, loại bỏ sai sót do thao tác thủ công."]),
-  ("Bot tự động giám sát hệ thống &amp; cảnh báo công việc","Python Developer · Python, Requests, REST API, Webhooks, Telegram API, Linux Cronjob",[
-   "Giải quyết việc kiểm tra log lỗi và theo dõi tiến độ công việc của team phân tán trên nhiều nền tảng, tránh phát hiện sự cố chậm.",
-   "Phát triển dịch vụ chạy ngầm định kỳ trên server Linux (Cronjob): quét log hệ thống, kiểm tra trạng thái dịch vụ/API nội bộ và thu thập trạng thái công việc từ Redmine.",
-   "Xây dựng bộ lọc phân loại mức ưu tiên để nhận diện lỗi bất thường, tiến độ review code đình trệ và đầu việc sắp quá hạn.",
-   "Tích hợp Webhooks và Telegram API để đẩy cảnh báo tức thời kèm báo cáo tóm tắt cuối ngày về nhóm chat của team.",
-   "Kết quả: đội kỹ thuật phát hiện và xử lý sự cố sớm hơn 50%, tiết kiệm thời gian kiểm tra thủ công mỗi ngày."]),
-  ("Quản lý sản xuất và kho cho công ty dược","Bắc Hà · Odoo 19 Enterprise · Python, PostgreSQL, OWL",[
-   "Thực hiện quy trình sản xuất thực phẩm bảo vệ sức khỏe trên Odoo 19: từ nghiên cứu phát triển mẫu (R&amp;D), tính giá thành và báo giá, đến lệnh sản xuất, kho, mua hàng và kiểm soát chất lượng.",
-   "Thực hiện phiếu tính giá thành (Costing Sheet): nhập nguyên liệu, vật tư tiêu hao, bao bì cấp 1 và 2 theo từng quy cách đóng gói, chi phí sản xuất chung, lợi nhuận và VAT; duyệt nhiều cấp (chuyên môn, kinh doanh, người duyệt cuối) rồi tạo báo giá và xuất Excel.",
-   "Thực hiện luồng R&amp;D: quản lý các vòng làm mẫu, mẫu thử và tài liệu, liên kết với phiếu tính giá thành.",
-   "Thực hiện luồng sản xuất và kho: tách lệnh sản xuất vẫn giữ lô; chuyển nguyên liệu từ các kho theo nhóm về kho nguyên liệu sản xuất; gom đơn mua nguyên liệu, bao bì theo nhà cung cấp từ các lệnh sản xuất cùng một đơn bán.",
-   "Thực hiện luồng chất lượng: bắt buộc COA và hạn sử dụng theo lô khi nhập kho, lưu phiếu kiểm nghiệm ở bước QC, tự chuyển hàng dễ cháy về vị trí kho an toàn sau khi QC đạt.",
-   "Thực hiện in hồ sơ lô sản xuất (4 tài liệu Word, tải ZIP nhiều lệnh), mã vạch lô theo SKU/LOT và dashboard vận hành; nghiệm thu theo yêu cầu nghiệp vụ và sửa lỗi."]),
-  ("Corp - Bán hàng B2B và tích hợp Salesforce","Bắc Hà · Team Lead",[
-   "Phát triển hệ thống bán hàng B2B trên Odoo, tích hợp Salesforce để đồng bộ dữ liệu khách hàng và hoạt động kinh doanh.",
-   "Tùy chỉnh quy trình báo giá, đơn bán và chính sách giá cho khách hàng doanh nghiệp.",
-   "Phát triển API tích hợp Odoo – Salesforce, xử lý ánh xạ, đồng bộ dữ liệu và ghi nhận lỗi."]),
-  ("ERP Tân Phát","Mate JSC · Team Lead · 11 tháng · 6 thành viên (1 PM, 1 Team Lead, 3 Dev, 1 BA)",[
-   "Triển khai ERP cho Công ty Tân Phát (bán hàng, thương mại điện tử): Mua hàng, Bán hàng, Loyalty, Website, CRM.",
-   "Nhận yêu cầu từ PM, lập kế hoạch, phân công nhiệm vụ và review giải pháp, mã nguồn."]),
-  ("Hợp đồng điện tử E-Contract","Mate JSC · 10 tháng · 9 thành viên (1 PM, 2 BA, 2 QA, 4 Dev)",[
-   "Xây dựng giải pháp quản lý và ký số hợp đồng trên Odoo, hỗ trợ PDF, DOCX, XML và ký qua USB Token.",
-   "Phát triển OWL Components giao diện kéo-thả để cấu hình vị trí ký; quản lý vòng đời tài liệu đến khi ký xong.",
-   "Phát triển Plugin kết nối USB Token, ký số XML bằng chứng thư số; tham gia Code Review."])],
+  ('Nền tảng AI tích hợp Odoo 18 (AI Business Management Platform)','Bắc Hà · Python, FastAPI, PostgreSQL, pgvector, Odoo 18, Docker',[
+   '<b>AI-powered Accounting Automation:</b> Phát triển quy trình xử lý hóa đơn đầu vào, tích hợp AI để tự động trích xuất thông tin, đối chiếu dữ liệu với Odoo, phát hiện hóa đơn trùng lặp và kiểm tra tính hợp lệ trước khi tạo bút toán nháp.',
+   '<b>Natural Language Business Operations:</b> Xây dựng AI Agent cho phép nhân viên kinh doanh truy vấn khách hàng, kiểm tra tồn kho và lập báo giá bằng ngôn ngữ tự nhiên; tích hợp với Odoo để truy xuất dữ liệu thực tế và tạo báo giá nháp, hỗ trợ kiểm soát giá bán và hàng hóa giữ chỗ.',
+   '<b>AI Guardrails &amp; Data Security:</b> Thiết kế cơ chế kiểm soát quyền truy cập dữ liệu cho AI, thực thi truy vấn theo danh tính người dùng Odoo; triển khai RAG với pgvector, kiểm soát nguồn dữ liệu và truy xuất tài liệu phù hợp với quyền hạn người dùng.',
+   '<b>System Integration &amp; Deployment:</b> Thiết kế cơ chế giao tiếp hai chiều giữa Odoo và FastAPI, triển khai xác thực HMAC, xử lý lỗi và cơ chế retry an toàn; xây dựng MCP Server để mở rộng khả năng tích hợp công cụ AI bên ngoài và đóng gói hệ thống bằng Docker Compose.']),
+  ('Chương trình kiểm thử bo mạch điện tử (ECB-100)','6 tháng · Python, Excel, DMM, Frequency Counter, Oscilloscope, Test Fixture/Jig',[
+   '<b>Test Engineering &amp; Specification Analysis:</b> Phân tích Test Specification, xác định 8 Test Items, Test Points và xây dựng tiêu chuẩn PASS/FAIL dựa trên LSL/USL, bao gồm giới hạn một phía và hai phía.',
+   '<b>Automated Test Station Development:</b> Phát triển chương trình kiểm thử tự động bằng Python cho model bo mạch ECB-100, xây dựng lớp giao tiếp thiết bị đo DMM, Frequency Counter và Oscilloscope; thiết kế Test Fixture/Jig để kiểm tra tiếp xúc và mô phỏng sai số kẹp.',
+   '<b>Test Sequence &amp; Troubleshooting:</b> Xây dựng Test Sequence với Test Limits và Test Parameters; triển khai cơ chế tự động thử lại khi xảy ra lỗi tiếp xúc hoặc thiết bị, ghi log và debug để phục vụ phân tích nguyên nhân Test Failure.',
+   '<b>Test Data Analysis &amp; Reporting:</b> Sử dụng Python và OpenPyXL xử lý dữ liệu kiểm thử, phân tích lỗi bằng Pareto và tự động xuất báo cáo Excel gồm Summary, CPK, Pareto, GR&amp;R và dữ liệu gốc.',
+   '<b>Measurement System Analysis (GR&amp;R):</b> Xây dựng công cụ tính GR&amp;R theo phương pháp ANOVA với mô hình 10 boards × 3 operators × 3 trials; đánh giá độ lặp lại, độ tái lập và phát hiện các hạng mục không đạt yêu cầu.',
+   '<b>Production Performance Monitoring:</b> Theo dõi và phân tích CPK, FPY và UPH theo tiêu chí PVT (FPY ≥ 95%, CPK ≥ 1.33, UPH ≥ 90); xây dựng unit test cho logic kiểm thử và thống kê dữ liệu.']),
+  ('Công cụ tự động xử lý dữ liệu &amp; xuất báo cáo (Internal CLI Tool)','Python Developer · Python, Pandas, OpenPyXL, Regex, Schedule',[
+   '<b>Data Processing Automation:</b> Phát triển công cụ CLI tự động tổng hợp và đối soát dữ liệu cuối ngày từ 15–20 file Excel, CSV và JSON của nhiều bộ phận vận hành, thay thế quy trình thao tác thủ công và copy-paste.',
+   '<b>Data Normalization &amp; Validation:</b> Xây dựng pipeline xử lý dữ liệu đa nguồn bằng Pandas và Regex, chuẩn hóa định dạng ngày tháng, số điện thoại, mã giao dịch và loại bỏ bản ghi trùng lặp hoặc dữ liệu không hợp lệ.',
+   '<b>Reconciliation &amp; Exception Detection:</b> Phát triển module đối soát chéo giữa các nguồn dữ liệu, phát hiện sai lệch số liệu và tính toán các chỉ số tổng hợp theo từng nhóm nghiệp vụ.',
+   '<b>Automated Reporting:</b> Sử dụng OpenPyXL tự động tạo báo cáo Excel theo biểu mẫu chuẩn của công ty, định dạng và đánh dấu các dòng dữ liệu bất thường; tích hợp Schedule để thực thi tác vụ định kỳ cuối ngày.',
+   '<b>Performance Improvement:</b> Tối ưu quy trình tổng hợp và xuất báo cáo, rút ngắn thời gian xử lý từ hơn 1 giờ xuống còn khoảng 10 phút, giảm sai sót do thao tác thủ công.']),
+  ('Bot tự động giám sát hệ thống &amp; cảnh báo công việc','Python Developer · Python, Requests, REST API, Webhooks, Telegram API, Linux Cronjob, Redmine',[
+   '<b>System Monitoring Automation:</b> Phát triển dịch vụ chạy ngầm định kỳ trên server Linux bằng Cronjob, quét log hệ thống, kiểm tra trạng thái dịch vụ và API nội bộ, thay thế việc kiểm tra thủ công trên nhiều nền tảng.',
+   '<b>Task Tracking Integration:</b> Tích hợp Redmine qua REST API để thu thập trạng thái công việc của team phân tán.',
+   '<b>Alert Prioritization:</b> Xây dựng bộ lọc phân loại mức ưu tiên để nhận diện lỗi bất thường, tiến độ review code đình trệ và đầu việc sắp quá hạn.',
+   '<b>Real-time Notification:</b> Tích hợp Webhooks và Telegram API để đẩy cảnh báo tức thời và báo cáo tóm tắt cuối ngày về nhóm chat của team.',
+   '<b>Performance Improvement:</b> Giúp đội kỹ thuật phát hiện và xử lý sự cố sớm hơn 50%, giảm thời gian kiểm tra thủ công mỗi ngày.']),
+  ('Quản lý sản xuất và kho cho công ty dược','Bắc Hà · Odoo 19 Enterprise, Python, PostgreSQL, OWL',[
+   '<b>Costing &amp; Quotation Management:</b> Xây dựng Costing Sheet gồm nguyên liệu, vật tư tiêu hao, bao bì cấp 1 và cấp 2 theo từng quy cách đóng gói, chi phí sản xuất chung, lợi nhuận và VAT; thiết kế quy trình duyệt nhiều cấp (chuyên môn, kinh doanh, người duyệt cuối), tạo báo giá và xuất Excel.',
+   '<b>R&amp;D Sample Management:</b> Phát triển luồng nghiên cứu phát triển mẫu, quản lý các vòng làm mẫu, mẫu thử và tài liệu, liên kết với Costing Sheet.',
+   '<b>Manufacturing &amp; Inventory Customization:</b> Tùy chỉnh tách lệnh sản xuất vẫn giữ thông tin lô, chuyển nguyên liệu từ các kho theo nhóm về kho nguyên liệu sản xuất, gom đơn mua nguyên liệu và bao bì theo nhà cung cấp từ các lệnh sản xuất thuộc cùng một đơn bán.',
+   '<b>Quality Control Rules:</b> Thiết lập quy tắc bắt buộc COA và hạn sử dụng theo lô khi nhập kho, lưu phiếu kiểm nghiệm ở bước QC, tự động chuyển hàng dễ cháy về vị trí kho an toàn sau khi QC đạt.',
+   '<b>Documents &amp; Dashboard:</b> Phát triển in hồ sơ lô sản xuất (4 tài liệu Word, tải ZIP nhiều lệnh), mã vạch lô theo SKU/LOT và dashboard vận hành; nghiệm thu theo yêu cầu nghiệp vụ và sửa lỗi.']),
+  ('Corp - Bán hàng B2B và tích hợp Salesforce','Bắc Hà · Team Lead · Odoo, Python, Salesforce API',[
+   '<b>B2B Sales Process:</b> Phát triển hệ thống bán hàng B2B trên Odoo, tùy chỉnh quy trình báo giá, đơn bán và chính sách giá cho khách hàng doanh nghiệp.',
+   '<b>Salesforce Integration:</b> Phát triển API tích hợp Odoo và Salesforce để đồng bộ dữ liệu khách hàng và hoạt động kinh doanh, xử lý ánh xạ dữ liệu và ghi nhận lỗi.',
+   '<b>Team Leadership:</b> Điều phối công việc và phối hợp với các thành viên trong nhóm để đáp ứng yêu cầu dự án.']),
+  ('ERP Tân Phát','Mate JSC · Team Lead · 11 tháng · 6 thành viên (1 PM, 1 Team Lead, 3 Dev, 1 BA) · Odoo, Python',[
+   '<b>ERP Implementation:</b> Triển khai ERP cho công ty bán hàng và thương mại điện tử, gồm các phân hệ Mua hàng, Bán hàng, Loyalty, Website và CRM.',
+   '<b>Team Leadership:</b> Tiếp nhận yêu cầu từ PM, lập kế hoạch, phân công nhiệm vụ, review giải pháp và mã nguồn.']),
+  ('Hợp đồng điện tử E-Contract','Mate JSC · 10 tháng · 9 thành viên (1 PM, 2 BA, 2 QA, 4 Dev) · Odoo, OWL, Python',[
+   '<b>E-Signing Solution:</b> Xây dựng giải pháp quản lý và ký số hợp đồng trên Odoo, hỗ trợ PDF, DOCX, XML và ký qua USB Token.',
+   '<b>Signature Placement UI:</b> Phát triển OWL Components giao diện kéo-thả để cấu hình vị trí ký, quản lý vòng đời tài liệu đến khi ký xong.',
+   '<b>Digital Certificate Integration:</b> Phát triển Plugin kết nối USB Token và ký số XML bằng chứng thư số; tham gia Code Review.']),
+  ('Hồ sơ bệnh án điện tử và quản lý bệnh viện','Freelancer · 03/2025 - 07/2025 · 6 thành viên (1 PM, 5 Dev) · Odoo',[
+   '<b>Business Analysis:</b> Phân tích quy trình khám chữa bệnh.',
+   '<b>Hospital Management Development:</b> Phát triển quản lý giường bệnh, điều trị nội trú và phân quyền hồ sơ bệnh án điện tử.']),
+  ('Nâng cấp sản phẩm Viindoo','11/2022 - 07/2023 · 21 thành viên (2 PM, 8 QA, 11 Dev)',[
+   '<b>Version Upgrade:</b> Nâng cấp sản phẩm từ Odoo 14 lên 15, điều chỉnh tính năng theo yêu cầu nghiệp vụ.',
+   '<b>Performance Optimization:</b> Tối ưu hiệu năng sản phẩm.',
+   '<b>Deployment &amp; Documentation:</b> Tham gia triển khai Staging / Production; cập nhật tài liệu kỹ thuật và lịch sử thay đổi.'])],
  h_other="Dự án khác",
  other=[
   ("AVB - Quản lý bán hàng và kế toán","Bắc Hà · Team Lead"),
   ("Quỹ Trò Nghèo Vùng Cao","Mate JSC · 4 tháng · 5 thành viên (1 PM, 1 BA, 1 QA, 2 Dev)"),
-  ("E-learning","Mate JSC · 4 tháng · 9 thành viên (1 PM, 2 BA, 2 QA, 4 Dev)"),
-  ("Hồ sơ bệnh án điện tử và quản lý bệnh viện","Freelancer · 03/2025 - 07/2025 · 6 thành viên (1 PM, 5 Dev)"),
-  ("Nâng cấp sản phẩm Viindoo","11/2022 - 07/2023 · 21 thành viên (2 PM, 8 QA, 11 Dev)")],
+  ("E-learning","Mate JSC · 4 tháng · 9 thành viên (1 PM, 2 BA, 2 QA, 4 Dev)")],
  edu=[("Chuyên ngành Công nghệ thông tin","Trường Đại học Mở Hà Nội","GPA 3.5")],
  out="LuuQuangHuy_CV_VI.pdf")
 
@@ -141,56 +144,59 @@ EN = dict(
    "Helped deploy to Staging / Production; updated technical documents and change logs."])],
  role="Role: Python Developer on tooling and automation projects; Odoo Development, Team Lead on Corp and Tan Phat ERP.",
  proj=[
-  ("AI Platform Integrated with Odoo 18 (AI Business Management Platform)","Bac Ha · Python, FastAPI, PostgreSQL/pgvector, Odoo 18, Docker",[
-   "Accountants used to type vendor bills by hand: I built automatic bill reading in Odoo that flags uncertain fields, checks totals and reports duplicates. A draft is created only after the accountant confirms; nothing is posted automatically.",
-   "A salesperson types one sentence such as \"quote company ABC 10 of product X\": the system finds the customer, checks stock and drafts the quotation. Odoo sets the price; it is created only after the user confirms, never twice.",
-   "Made AI safe with company data: if a user cannot see a document, the AI cannot answer from it, and every answer names its source.",
-   "Designed secure two-way data exchange between Odoo and the AI system (authenticated, safe retries, no duplicates); opened it to outside AI tools via MCP; packaged with Docker Compose."]),
-  ("Electronic Control Board Test Program (ECB-100)","6 months · Python, Excel",[
-   "Built a test program remotely for a new electronic control board (ECB-100) in Python, from Test Specification to PVT. Tested it with simulated equipment and boards.",
-   "Read the Test Specification and defined 8 Test Items, Test Points and PASS/FAIL limits (LSL/USL, one-sided limits supported) in a shared config file.",
-   "Built the Test Station: drivers for DMM, frequency counter, oscilloscope and Test Fixture/Jig (contact check, clamping error); the interfaces can be replaced with real equipment.",
-   "Built the Test Sequence with Test Limits and Test Parameters; it retries automatically on bad contact or instrument errors and writes debug logs.",
-   "Used Python and openpyxl to process test data, analyze Test Failures with a Pareto chart and create Excel reports (Summary, Cpk, Pareto, GR&amp;R, raw data).",
-   "Built a GR&amp;R calculation tool (ANOVA, 10 boards × 3 operators × 3 repeats) to check repeatability and reproducibility; found the 3V3 ripple item at conditional GR&amp;R level and suggested how to improve the measurement.",
-   "Tracked CPK, FPY and UPH against PVT criteria (FPY ≥ 95%, Cpk ≥ 1.33, UPH ≥ 90); wrote unit tests for the test and statistics code."]),
-  ("Data Processing &amp; Report Automation Tool (Internal CLI Tool)","Python Developer · Python, Pandas, OpenPyXL, Regex, Schedule",[
-   "Automated the end-of-day work of collecting and comparing data from 15–20 files (Excel, CSV, JSON) from operations teams, replacing manual filtering and copy-paste.",
-   "Built a command-line (CLI) tool that reads and merges data from many sources; used Pandas and Regex to clean dates, phone numbers and transaction IDs, remove duplicates and separate bad rows.",
-   "Built a module that compares data across sources to find differences and calculates summary numbers by group.",
-   "Used OpenPyXL to export reports in the company's template and highlight unusual rows; used Schedule to run it every day.",
-   "Result: daily report time dropped from over 1 hour to about 10 minutes, with no more manual-entry errors."]),
-  ("System Monitoring &amp; Task Alert Bot","Python Developer · Python, Requests, Webhooks, Telegram API, Linux Cronjob",[
-   "Problem: incidents were found slowly because logs and task progress were checked on several separate platforms.",
-   "Built a background service on a Linux server (Cronjob) that scans system logs, checks internal services/APIs and gets task status from Redmine.",
-   "Built a priority filter to flag unusual errors, stuck code reviews and tasks close to their deadline.",
-   "Used Webhooks and the Telegram API to send alerts and an end-of-day summary to the team chat.",
-   "Result: the team found and fixed incidents 50% sooner and saved time on daily manual checks."]),
-  ("Manufacturing &amp; Warehouse Management for a Pharmaceutical Company","Bac Ha · Odoo 19 Enterprise · Python, PostgreSQL, OWL",[
-   "Worked on the production process for health supplements on Odoo 19: from R&amp;D samples, costing and quotation, to manufacturing orders, inventory, purchasing and quality control.",
-   "Worked on the Costing Sheet: raw materials, consumables, primary and secondary packaging for each pack size, general manufacturing cost, profit and VAT; multi-level approval (technical, sales, final approver), then creating the quotation and exporting to Excel.",
-   "Worked on the R&amp;D flow: managing sample rounds, test samples and documents, linked to the Costing Sheet.",
-   "Worked on the manufacturing and inventory flow: splitting manufacturing orders while keeping lots; moving materials from category warehouses to the manufacturing material warehouse; consolidating purchase orders for materials and packaging per vendor from manufacturing orders of the same sales order.",
-   "Worked on the quality flow: required COA and expiry date per lot at goods receipt, stored the inspection report at the QC step, and automatically moved flammable goods to a fire-safe location after QC pass.",
-   "Worked on batch record printing (4 Word documents, ZIP download for many orders), lot barcodes by SKU/LOT and an operations dashboard; handled acceptance against business requirements and fixes."]),
-  ("Corp - B2B Sales &amp; Salesforce Integration","Bac Ha · Team Lead",[
-   "Built a B2B sales management system on Odoo integrated with Salesforce to sync customer and business data.",
-   "Customized quotation, sales order and pricing flows for business customers.",
-   "Built the Odoo – Salesforce API for data mapping, syncing and error logging."]),
-  ("Tan Phat ERP","Mate JSC · Team Lead · 11 months · 6 members (1 PM, 1 Team Lead, 3 Dev, 1 BA)",[
-   "Delivered an ERP for Tan Phat Company (sales and e-commerce): Purchase, Sales, Loyalty, Website and CRM.",
-   "Got requirements from the PM, planned and assigned tasks, and reviewed solutions and code."]),
-  ("E-Contract","Mate JSC · 10 months · 9 members (1 PM, 2 BA, 2 QA, 4 Dev)",[
-   "Built a contract management and e-signing solution on Odoo supporting PDF, DOCX, XML and USB Token signing.",
-   "Built OWL components with drag-and-drop to set signature positions; managed documents from creation until signing is done.",
-   "Built the USB Token plugin and XML signing with digital certificates; joined code reviews."])],
+  ('AI Platform Integrated with Odoo 18 (AI Business Management Platform)','Bac Ha · Python, FastAPI, PostgreSQL, pgvector, Odoo 18, Docker',[
+   '<b>AI-powered Accounting Automation:</b> Built a vendor-bill process that uses AI to extract data automatically, check it against Odoo, detect duplicate bills and validate them before a draft entry is created.',
+   '<b>Natural Language Business Operations:</b> Built an AI Agent that lets salespeople look up customers, check stock and create quotations in plain language; it reads real data from Odoo and creates draft quotations, with control over selling prices and reserved stock.',
+   '<b>AI Guardrails &amp; Data Security:</b> Designed access control for AI that runs every query as the Odoo user; implemented RAG with pgvector that controls data sources and only retrieves documents the user is allowed to see.',
+   '<b>System Integration &amp; Deployment:</b> Designed two-way communication between Odoo and FastAPI with HMAC authentication, error handling and safe retries; built an MCP Server so outside AI tools can connect, and packaged the system with Docker Compose.']),
+  ('Electronic Control Board Test Program (ECB-100)','6 months · Python, Excel, DMM, Frequency Counter, Oscilloscope, Test Fixture/Jig',[
+   '<b>Test Engineering &amp; Specification Analysis:</b> Analyzed the Test Specification, defined 8 Test Items and Test Points, and set PASS/FAIL criteria from LSL/USL, including one-sided and two-sided limits.',
+   '<b>Automated Test Station Development:</b> Built an automated Python test program for the ECB-100 board with a communication layer for DMM, Frequency Counter and Oscilloscope; designed the Test Fixture/Jig to check contact and simulate clamping error.',
+   '<b>Test Sequence &amp; Troubleshooting:</b> Built the Test Sequence with Test Limits and Test Parameters; added automatic retry on contact or instrument errors, plus logging and debugging to find the cause of Test Failures.',
+   '<b>Test Data Analysis &amp; Reporting:</b> Used Python and OpenPyXL to process test data, analyze failures with Pareto charts and export Excel reports (Summary, CPK, Pareto, GR&amp;R, raw data).',
+   '<b>Measurement System Analysis (GR&amp;R):</b> Built a GR&amp;R tool using ANOVA (10 boards × 3 operators × 3 trials) to evaluate repeatability and reproducibility and find items that do not meet requirements.',
+   '<b>Production Performance Monitoring:</b> Tracked and analyzed CPK, FPY and UPH against PVT criteria (FPY ≥ 95%, CPK ≥ 1.33, UPH ≥ 90); wrote unit tests for the test and statistics logic.']),
+  ('Data Processing &amp; Report Automation Tool (Internal CLI Tool)','Python Developer · Python, Pandas, OpenPyXL, Regex, Schedule',[
+   '<b>Data Processing Automation:</b> Built a CLI tool that automatically merges and reconciles end-of-day data from 15–20 Excel, CSV and JSON files from several operations teams, replacing manual work and copy-paste.',
+   '<b>Data Normalization &amp; Validation:</b> Built a multi-source pipeline with Pandas and Regex that standardizes dates, phone numbers and transaction IDs and removes duplicate or invalid records.',
+   '<b>Reconciliation &amp; Exception Detection:</b> Built a cross-source reconciliation module that finds data differences and calculates summary figures for each business group.',
+   '<b>Automated Reporting:</b> Used OpenPyXL to create Excel reports in the company template, highlighting unusual rows; used Schedule to run the job every day.',
+   '<b>Performance Improvement:</b> Optimized the reporting process, cutting processing time from over 1 hour to about 10 minutes and reducing manual errors.']),
+  ('System Monitoring &amp; Task Alert Bot','Python Developer · Python, Requests, REST API, Webhooks, Telegram API, Linux Cronjob, Redmine',[
+   '<b>System Monitoring Automation:</b> Built a background service on a Linux server (Cronjob) that scans system logs and checks internal services and APIs, replacing manual checks across several platforms.',
+   '<b>Task Tracking Integration:</b> Integrated Redmine through its REST API to collect task status for a distributed team.',
+   '<b>Alert Prioritization:</b> Built a priority filter to flag unusual errors, stuck code reviews and tasks close to their deadline.',
+   '<b>Real-time Notification:</b> Used Webhooks and the Telegram API to send instant alerts and an end-of-day summary to the team chat.',
+   '<b>Performance Improvement:</b> Helped the engineering team find and fix incidents 50% sooner and cut daily manual checking time.']),
+  ('Manufacturing &amp; Warehouse Management for a Pharmaceutical Company','Bac Ha · Odoo 19 Enterprise, Python, PostgreSQL, OWL',[
+   '<b>Costing &amp; Quotation Management:</b> Built the Costing Sheet (materials, consumables, primary and secondary packaging per pack size, general manufacturing cost, profit and VAT) with multi-level approval (technical, sales, final approver), quotation creation and Excel export.',
+   '<b>R&amp;D Sample Management:</b> Built the R&amp;D flow that manages sample rounds, test samples and documents, linked to the Costing Sheet.',
+   '<b>Manufacturing &amp; Inventory Customization:</b> Customized manufacturing orders to split while keeping lot information, to move materials from category warehouses to the production material warehouse, and to consolidate purchase orders per vendor across manufacturing orders of one sales order.',
+   '<b>Quality Control Rules:</b> Set rules that require COA and expiry date per lot at receipt, store the inspection report at the QC step, and automatically move flammable goods to a safe location after QC passes.',
+   '<b>Documents &amp; Dashboard:</b> Built batch-record printing (4 Word documents, ZIP download for many orders), SKU/LOT lot barcodes and an operations dashboard; handled acceptance against business requirements and fixes.']),
+  ('Corp - B2B Sales &amp; Salesforce Integration','Bac Ha · Team Lead · Odoo, Python, Salesforce API',[
+   '<b>B2B Sales Process:</b> Built a B2B sales system on Odoo, customizing quotation, sales order and pricing flows for business customers.',
+   '<b>Salesforce Integration:</b> Built the Odoo – Salesforce API to sync customer and business data, with data mapping and error logging.',
+   '<b>Team Leadership:</b> Coordinated work and collaborated with team members to meet project requirements.']),
+  ('Tan Phat ERP','Mate JSC · Team Lead · 11 months · 6 members (1 PM, 1 Team Lead, 3 Dev, 1 BA) · Odoo, Python',[
+   '<b>ERP Implementation:</b> Delivered an ERP for a sales and e-commerce company, covering Purchase, Sales, Loyalty, Website and CRM.',
+   '<b>Team Leadership:</b> Took requirements from the PM, planned and assigned tasks, and reviewed solutions and code.']),
+  ('E-Contract','Mate JSC · 10 months · 9 members (1 PM, 2 BA, 2 QA, 4 Dev) · Odoo, OWL, Python',[
+   '<b>E-Signing Solution:</b> Built a contract management and e-signing solution on Odoo supporting PDF, DOCX, XML and USB Token signing.',
+   '<b>Signature Placement UI:</b> Built drag-and-drop OWL components to set signature positions and managed the document lifecycle until signing is complete.',
+   '<b>Digital Certificate Integration:</b> Built the USB Token plugin and XML signing with digital certificates; took part in code reviews.']),
+  ('Electronic Medical Records &amp; Hospital Management','Freelancer · 03/2025 - 07/2025 · 6 members (1 PM, 5 Dev) · Odoo',[
+   '<b>Business Analysis:</b> Analyzed the medical examination and treatment process.',
+   '<b>Hospital Management Development:</b> Built bed management, inpatient treatment and role-based access to electronic medical records.']),
+  ('Viindoo Product Upgrade','11/2022 - 07/2023 · 21 members (2 PM, 8 QA, 11 Dev)',[
+   '<b>Version Upgrade:</b> Upgraded the product from Odoo 14 to 15 and adjusted features to business requirements.',
+   '<b>Performance Optimization:</b> Optimized product performance.',
+   '<b>Deployment &amp; Documentation:</b> Took part in Staging / Production deployments; kept technical documents and change logs up to date.'])],
  h_other="Other Projects",
  other=[
   ("AVB - Sales &amp; Accounting Management","Bac Ha · Team Lead"),
   ("Quy Tro Ngheo Vung Cao (charity fund)","Mate JSC · 4 months · 5 members (1 PM, 1 BA, 1 QA, 2 Dev)"),
-  ("E-learning","Mate JSC · 4 months · 9 members (1 PM, 2 BA, 2 QA, 4 Dev)"),
-  ("Electronic Medical Records &amp; Hospital Management","Freelancer · 03/2025 - 07/2025 · 6 members (1 PM, 5 Dev)"),
-  ("Viindoo Product Upgrade","11/2022 - 07/2023 · 21 members (2 PM, 8 QA, 11 Dev)")],
+  ("E-learning","Mate JSC · 4 months · 9 members (1 PM, 2 BA, 2 QA, 4 Dev)")],
  edu=[("Major: Information Technology","Hanoi Open University","GPA 3.5")],
  out="LuuQuangHuy_CV_EN.pdf")
 
