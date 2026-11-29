@@ -67,10 +67,10 @@ VI = dict(
  role="Vai trò: Python Developer tại các dự án công cụ và tự động hóa; Odoo Development, Team Lead tại Corp và ERP Tân Phát.",
  proj=[
   ("Nền tảng AI tích hợp Odoo 18 (AI Business Management Platform)","Bắc Hà · Python, FastAPI, PostgreSQL/pgvector, Odoo 18, Docker",[
-   "Giải bài toán nhập hóa đơn mua hàng thủ công: trích xuất hóa đơn bằng AI trong Odoo, đánh dấu trường không chắc, kiểm tra số học, phát hiện trùng; kế toán duyệt rồi mới tạo bản nháp, không tự ghi sổ.",
-   "Giải bài toán hỏi tồn kho và lập báo giá bằng ngôn ngữ tự nhiên: lập trình AI Agent gọi hàm vào Odoo, tách tồn thực tế/đã giữ/khả dụng/dự báo; Odoo tính giá, người dùng phê duyệt đúng hành động, gọi lại không tạo trùng.",
-   "Giải bài toán an toàn dữ liệu khi dùng AI: gọi Odoo bằng tài khoản người dùng nên giữ nguyên phân quyền; RAG (pgvector) lọc quyền ngay trong SQL, tài liệu Odoo kiểm tra lại quyền theo người hỏi, có trích dẫn nguồn.",
-   "Thiết kế tích hợp hai chiều Odoo – FastAPI (ký HMAC, đồng bộ, thử lại an toàn); xây dựng MCP server, đóng gói Docker Compose."]),
+   "Kế toán từng phải gõ tay hóa đơn mua hàng: tôi làm chức năng đọc hóa đơn tự động trong Odoo, đánh dấu chỗ không chắc, kiểm tra cộng trừ, báo hóa đơn trùng. Kế toán xác nhận mới tạo bản nháp, không tự ghi sổ.",
+   "Nhân viên kinh doanh gõ một câu như \"báo giá công ty ABC 10 sản phẩm X\": hệ thống tự tìm khách, xem tồn kho, soạn báo giá nháp. Giá do Odoo tính; người dùng xác nhận mới tạo, bấm lặp không sinh trùng.",
+   "Đảm bảo AI không làm lộ dữ liệu: ai không có quyền xem tài liệu nào thì AI cũng không trả lời từ tài liệu đó; mỗi câu trả lời ghi rõ nguồn.",
+   "Thiết kế trao đổi dữ liệu hai chiều an toàn giữa Odoo và hệ thống AI (xác thực, gửi lại khi lỗi không bị trùng); mở cho công cụ AI ngoài qua MCP; đóng gói Docker Compose."]),
   ("Chương trình kiểm thử bo mạch điện tử (ECB-100)","6 tháng · Python, Excel",[
    "Xây dựng từ xa chương trình kiểm thử cho model bo mạch điện tử (ECB-100) bằng Python, từ Test Specification đến xác nhận PVT; kiểm chứng bằng thiết bị và board mô phỏng.",
    "Phân tích Test Specification, xác định 8 Test Item, Test Point và tiêu chuẩn PASS/FAIL (giới hạn LSL/USL, hỗ trợ giới hạn một phía) lưu trong file cấu hình dùng chung.",
@@ -142,10 +142,10 @@ EN = dict(
  role="Role: Python Developer on tooling and automation projects; Odoo Development, Team Lead on Corp and Tan Phat ERP.",
  proj=[
   ("AI Platform Integrated with Odoo 18 (AI Business Management Platform)","Bac Ha · Python, FastAPI, PostgreSQL/pgvector, Odoo 18, Docker",[
-   "Solved manual vendor-bill entry: AI invoice extraction inside Odoo that flags uncertain or missing fields, checks arithmetic and detects duplicate bills; the accountant reviews, and only a draft is created, never posted.",
-   "Solved stock lookups and quoting in plain language: an AI agent calling Odoo that keeps on-hand, reserved, free and forecast apart; Odoo computes the price, the user approves the exact action, a replay creates no duplicate.",
-   "Solved data safety with AI: calls Odoo as the real user so permissions are kept; RAG (pgvector) filters permissions in SQL, re-checks Odoo documents for the asker and cites sources.",
-   "Designed the two-way Odoo–FastAPI integration (HMAC signing, sync, safe retries); built an MCP server and Docker Compose packaging."]),
+   "Accountants used to type vendor bills by hand: I built automatic bill reading in Odoo that flags uncertain fields, checks totals and reports duplicates. A draft is created only after the accountant confirms; nothing is posted automatically.",
+   "A salesperson types one sentence such as \"quote company ABC 10 of product X\": the system finds the customer, checks stock and drafts the quotation. Odoo sets the price; it is created only after the user confirms, never twice.",
+   "Made AI safe with company data: if a user cannot see a document, the AI cannot answer from it, and every answer names its source.",
+   "Designed secure two-way data exchange between Odoo and the AI system (authenticated, safe retries, no duplicates); opened it to outside AI tools via MCP; packaged with Docker Compose."]),
   ("Electronic Control Board Test Program (ECB-100)","6 months · Python, Excel",[
    "Built a test program remotely for a new electronic control board (ECB-100) in Python, from Test Specification to PVT. Tested it with simulated equipment and boards.",
    "Read the Test Specification and defined 8 Test Items, Test Points and PASS/FAIL limits (LSL/USL, one-sided limits supported) in a shared config file.",
