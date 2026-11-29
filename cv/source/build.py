@@ -8,7 +8,7 @@ CSS = """
 @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap');
 @page{size:A4;margin:26px 0 20px}@page :first{margin:0}
 *{box-sizing:border-box}
-body{margin:0;font-family:'Source Sans 3','Segoe UI',sans-serif;font-size:9.4pt;line-height:1.34;color:#1a1a1a}
+body{margin:0;font-family:'Source Sans 3','Segoe UI',sans-serif;font-size:9.4pt;line-height:1.30;color:#1a1a1a}
 .contact{background:#f4f7fb;text-align:center;font-size:8.2pt;padding:7px 0;color:#333;border-bottom:1px solid #e0e6ee}
 .contact span{margin:0 12px}
 .head{background:#f4f7fb;text-align:center;padding:14px 0 10px;border-bottom:2px solid #1f3a5f;position:relative;min-height:112px}
@@ -47,7 +47,7 @@ def projs(items):
 VI = dict(
  lang="vi", contact_loc="Ngã Ba Kim - Mù Cang Chải - Lào Cai", title="Software Engineer",
  h_sum="Tóm tắt", h_skill="Kỹ năng", h_exp="Kinh nghiệm làm việc", h_proj="Dự án tiêu biểu", h_edu="Học vấn",
- summary="Lập trình viên Odoo và Python với hơn 4 năm kinh nghiệm phát triển, tùy chỉnh hệ thống ERP trên các phiên bản 15.0–19.0. Có kinh nghiệm xây dựng công cụ tự động hóa bằng Python: xử lý dữ liệu và xuất báo cáo, bot giám sát hệ thống và cảnh báo công việc, chương trình kiểm thử cho các công ty sản xuất; gần đây xây dựng nền tảng AI (LLM, RAG, MCP) tích hợp Odoo. Có kinh nghiệm làm việc với nhiều nghiệp vụ như CRM, Bán hàng, Kế toán, Nhân sự, Sản xuất, Kho, Mua hàng, Kiểm soát chất lượng và Thương mại điện tử. Bên cạnh chuyên môn lập trình hiện đã và đang đảm nhiệm vai trò Team Lead, phối hợp cùng các thành viên và điều phối công việc để đáp ứng yêu cầu dự án.",
+ summary="Lập trình viên Odoo và Python với hơn 4 năm kinh nghiệm phát triển, tùy chỉnh hệ thống ERP trên các phiên bản 15.0–19.0. Có kinh nghiệm xây dựng công cụ tự động hóa bằng Python: xử lý dữ liệu và xuất báo cáo, bot giám sát hệ thống và cảnh báo công việc, chương trình kiểm thử cho các công ty sản xuất. Có kinh nghiệm làm việc với nhiều nghiệp vụ như CRM, Bán hàng, Kế toán, Nhân sự, Sản xuất, Kho, Mua hàng, Kiểm soát chất lượng và Thương mại điện tử. Bên cạnh chuyên môn lập trình hiện đã và đang đảm nhiệm vai trò Team Lead, phối hợp cùng các thành viên và điều phối công việc để đáp ứng yêu cầu dự án.",
  exp=[
   ("Odoo &amp; Python Development · Team Lead","03/2026 - Hiện tại","Công ty Bắc Hà",[
    "Tham gia dự án AVB về bán hàng, kế toán và dự án Corp về bán hàng B2B, tích hợp Salesforce.",
@@ -67,10 +67,10 @@ VI = dict(
  role="Vai trò: Python Developer tại các dự án công cụ và tự động hóa; Odoo Development, Team Lead tại Corp và ERP Tân Phát.",
  proj=[
   ("Nền tảng AI tích hợp Odoo 18 (AI Business Management Platform)","Bắc Hà · Python, FastAPI, PostgreSQL/pgvector, Odoo 18, Docker",[
-   "Xây dựng nền tảng AI cho Odoo 18: Odoo là hệ thống nghiệp vụ gốc, FastAPI xử lý phần AI và chỉ gọi Odoo qua JSON-RPC bằng tài khoản của chính người dùng nên giữ nguyên ACL và record rule.",
-   "Phát triển addon Odoo (nút AI Extract, wizard duyệt, phát hiện hóa đơn trùng, đồng bộ tài liệu); trích xuất hóa đơn bằng Gemini, kiểm tra số học và ngày tháng bằng code, chỉ tạo bản nháp, không tự ghi sổ.",
-   "RAG với pgvector lọc quyền ngay trong truy vấn SQL, có trích dẫn nguồn; AI Agent gọi hàm tra cứu khách hàng, tồn kho và tạo báo giá nháp, mọi thay đổi cần người dùng phê duyệt đúng hành động.",
-   "MCP server cho ứng dụng AI bên ngoài (JWT, giới hạn tốc độ, theo dõi chi phí); Docker Compose; 399 test tự động và 46 test cho addon."]),
+   "Giải bài toán nhập hóa đơn mua hàng thủ công: trích xuất hóa đơn bằng AI trong Odoo, đánh dấu trường không chắc, kiểm tra số học, phát hiện trùng; kế toán duyệt rồi mới tạo bản nháp, không tự ghi sổ.",
+   "Giải bài toán hỏi tồn kho và lập báo giá bằng ngôn ngữ tự nhiên: lập trình AI Agent gọi hàm vào Odoo, tách tồn thực tế/đã giữ/khả dụng/dự báo; Odoo tính giá, người dùng phê duyệt đúng hành động, gọi lại không tạo trùng.",
+   "Giải bài toán an toàn dữ liệu khi dùng AI: gọi Odoo bằng tài khoản người dùng nên giữ nguyên phân quyền; RAG (pgvector) lọc quyền ngay trong SQL, tài liệu Odoo kiểm tra lại quyền theo người hỏi, có trích dẫn nguồn.",
+   "Thiết kế tích hợp hai chiều Odoo – FastAPI (ký HMAC, đồng bộ, thử lại an toàn); xây dựng MCP server, đóng gói Docker Compose."]),
   ("Chương trình kiểm thử bo mạch điện tử (ECB-100)","6 tháng · Python, Excel",[
    "Xây dựng từ xa chương trình kiểm thử cho model bo mạch điện tử (ECB-100) bằng Python, từ Test Specification đến xác nhận PVT; kiểm chứng bằng thiết bị và board mô phỏng.",
    "Phân tích Test Specification, xác định 8 Test Item, Test Point và tiêu chuẩn PASS/FAIL (giới hạn LSL/USL, hỗ trợ giới hạn một phía) lưu trong file cấu hình dùng chung.",
@@ -142,10 +142,10 @@ EN = dict(
  role="Role: Python Developer on tooling and automation projects; Odoo Development, Team Lead on Corp and Tan Phat ERP.",
  proj=[
   ("AI Platform Integrated with Odoo 18 (AI Business Management Platform)","Bac Ha · Python, FastAPI, PostgreSQL/pgvector, Odoo 18, Docker",[
-   "Built an AI platform for Odoo 18: Odoo is the system of record; FastAPI calls it only as the real user, keeping Odoo ACLs.",
-   "Odoo addon (AI Extract button, review wizard, duplicate check, document sync); Gemini invoice extraction, drafts only.",
-   "RAG on pgvector with SQL-level permissions and cited sources; an AI agent (function calling) that looks up customers and stock and drafts quotations, each change approved by the user.",
-   "MCP server for external AI apps (JWT, rate limits, cost tracking); Docker Compose; 399 automated tests."]),
+   "Solved manual vendor-bill entry: AI invoice extraction inside Odoo that flags uncertain or missing fields, checks arithmetic and detects duplicate bills; the accountant reviews, and only a draft is created, never posted.",
+   "Solved stock lookups and quoting in plain language: an AI agent calling Odoo that keeps on-hand, reserved, free and forecast apart; Odoo computes the price, the user approves the exact action, a replay creates no duplicate.",
+   "Solved data safety with AI: calls Odoo as the real user so permissions are kept; RAG (pgvector) filters permissions in SQL, re-checks Odoo documents for the asker and cites sources.",
+   "Designed the two-way Odoo–FastAPI integration (HMAC signing, sync, safe retries); built an MCP server and Docker Compose packaging."]),
   ("Electronic Control Board Test Program (ECB-100)","6 months · Python, Excel",[
    "Built a test program remotely for a new electronic control board (ECB-100) in Python, from Test Specification to PVT. Tested it with simulated equipment and boards.",
    "Read the Test Specification and defined 8 Test Items, Test Points and PASS/FAIL limits (LSL/USL, one-sided limits supported) in a shared config file.",
