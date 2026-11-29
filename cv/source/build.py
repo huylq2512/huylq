@@ -54,7 +54,7 @@ VI = dict(
    "Đảm nhiệm vai trò Team Lead cho hai dự án AVB và Corp.",
    "Thực hiện dự án quản lý sản xuất và kho cho công ty dược (Odoo 19 Enterprise), trong đó có phiếu tính giá thành (Costing Sheet).",
    "Xây dựng từ xa chương trình kiểm thử cho khách hàng sản xuất bo mạch điện tử: phân tích Test Specification, cấu hình Test Station và Test Sequence, thực hiện GR&R và xây dựng công cụ tính GR&R, theo dõi CPK/FPY/UPH, xác nhận PVT.",
-   "Xây dựng công cụ CLI bằng Python (Pandas, OpenPyXL, Schedule) tự động gom, chuẩn hóa và đối soát số liệu từ 15–20 file, xuất báo cáo Excel; rút thời gian xử lý hằng ngày từ hơn 1 tiếng xuống dưới 30 giây.",
+   "Xây dựng công cụ CLI bằng Python (Pandas, OpenPyXL, Schedule) tự động gom, chuẩn hóa và đối soát số liệu từ 15–20 file, xuất báo cáo Excel; rút thời gian xử lý hằng ngày từ hơn 1 tiếng xuống còn khoảng 10 phút.",
    "Xây dựng bot Python (Redmine, Telegram) giám sát log, dịch vụ và tiến độ công việc, gửi cảnh báo tức thời; giúp phát hiện sự cố sớm hơn 50%."]),
   ("Odoo Development","08/2023 - 03/2026","Công ty Cổ phần Công nghệ Mate JSC",[
    "Phát triển các dự án ERP Tân Phát, E-Contract, Quỹ Trò Nghèo Vùng Cao và E-learning.",
@@ -84,7 +84,7 @@ VI = dict(
    "Xây dựng công cụ dòng lệnh (CLI) quét và gom dữ liệu đa nguồn; dùng Pandas, Regex để chuẩn hóa ngày tháng, số điện thoại, mã giao dịch, loại bản ghi trùng và tách các dòng dữ liệu lỗi.",
    "Phát triển module đối soát chéo giữa các nguồn để phát hiện sai lệch số liệu và tính các chỉ số tổng hợp theo nhóm.",
    "Dùng OpenPyXL xuất báo cáo theo biểu mẫu chuẩn của công ty, tự động tô màu các dòng bất thường; tích hợp Schedule để chạy định kỳ cuối ngày.",
-   "Kết quả: rút ngắn thời gian xử lý báo cáo hằng ngày từ hơn 1 tiếng xuống dưới 30 giây, loại bỏ sai sót do thao tác thủ công."]),
+   "Kết quả: rút ngắn thời gian xử lý báo cáo hằng ngày từ hơn 1 tiếng xuống còn khoảng 10 phút, loại bỏ sai sót do thao tác thủ công."]),
   ("Bot tự động giám sát hệ thống &amp; cảnh báo công việc","Python Developer · Python, Requests, REST API, Webhooks, Telegram API, Linux Cronjob",[
    "Giải quyết việc kiểm tra log lỗi và theo dõi tiến độ công việc của team phân tán trên nhiều nền tảng, tránh phát hiện sự cố chậm.",
    "Phát triển dịch vụ chạy ngầm định kỳ trên server Linux (Cronjob): quét log hệ thống, kiểm tra trạng thái dịch vụ/API nội bộ và thu thập trạng thái công việc từ Redmine.",
@@ -129,7 +129,7 @@ EN = dict(
    "Served as Team Lead for both AVB and Corp.",
    "Worked on a manufacturing and warehouse project for a pharmaceutical company (Odoo 19 Enterprise), including the Costing Sheet.",
    "Built a test program remotely for a client that makes electronic control boards: read the Test Specification, set up the Test Station and Test Sequence, did GR&amp;R and built a GR&amp;R calculation tool, tracked CPK/FPY/UPH and checked PVT.",
-   "Built a Python CLI tool (Pandas, OpenPyXL, Schedule) that collects, cleans and compares data from 15–20 files and exports Excel reports; cut daily work from over 1 hour to under 30 seconds.",
+   "Built a Python CLI tool (Pandas, OpenPyXL, Schedule) that collects, cleans and compares data from 15–20 files and exports Excel reports; cut daily work from over 1 hour to about 10 minutes.",
    "Built a Python bot (Redmine, Telegram) that checks logs, services and task progress and sends alerts right away; the team found problems 50% sooner."]),
   ("Odoo Development","08/2023 - 03/2026","Mate Technology JSC",[
    "Developed the Tan Phat ERP, E-Contract, Quy Tro Ngheo Vung Cao (charity fund) and E-learning projects.",
@@ -159,7 +159,7 @@ EN = dict(
    "Built a command-line (CLI) tool that reads and merges data from many sources; used Pandas and Regex to clean dates, phone numbers and transaction IDs, remove duplicates and separate bad rows.",
    "Built a module that compares data across sources to find differences and calculates summary numbers by group.",
    "Used OpenPyXL to export reports in the company's template and highlight unusual rows; used Schedule to run it every day.",
-   "Result: daily report time dropped from over 1 hour to under 30 seconds, with no more manual-entry errors."]),
+   "Result: daily report time dropped from over 1 hour to about 10 minutes, with no more manual-entry errors."]),
   ("System Monitoring &amp; Task Alert Bot","Python Developer · Python, Requests, Webhooks, Telegram API, Linux Cronjob",[
    "Problem: incidents were found slowly because logs and task progress were checked on several separate platforms.",
    "Built a background service on a Linux server (Cronjob) that scans system logs, checks internal services/APIs and gets task status from Redmine.",
