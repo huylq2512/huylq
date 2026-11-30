@@ -68,7 +68,7 @@ VI = dict(
    '<b>Integration:</b> Giao tiếp hai chiều Odoo – FastAPI (HMAC, retry an toàn); MCP Server.']),
   ('Tích hợp máy chấm công sinh trắc học ZKTeco với Odoo 18','Mate JSC · Odoo 18 · Python, pyzk, PostgreSQL',[
    '<b>Device Integration:</b> Module kết nối máy chấm công ZKTeco (vân tay, khuôn mặt) với phân hệ Chấm công Odoo 18 qua địa chỉ IP và cổng mạng bằng thư viện pyzk.',
-   '<b>Device Management:</b> Cấu hình thiết bị (IP, cổng, địa chỉ làm việc); kiểm tra kết nối, đồng bộ múi giờ, xóa log, khởi động lại thiết bị.',
+   '<b>Device Management:</b> Cấu hình thiết bị; kiểm tra kết nối, đồng bộ múi giờ, xóa log, khởi động lại thiết bị.',
    '<b>Attendance Sync:</b> Cron tự động tải bản ghi chấm công, đổi sang UTC, loại bản ghi trùng, tạo check-in / check-out; ánh xạ nhân viên theo mã thiết bị và tự tạo nhân viên mới khi chưa có.',
    '<b>Data &amp; Reporting:</b> Lưu log theo phương thức (vân tay, khuôn mặt, mật khẩu, thẻ) và loại bấm; báo cáo chấm công hằng ngày bằng SQL view; unit test.']),
   ('Công cụ tự động xử lý dữ liệu &amp; xuất báo cáo (Internal CLI Tool)','Python Developer · Python, Pandas, OpenPyXL, Regex, Schedule',[
@@ -124,7 +124,7 @@ EN = dict(
    '<b>Integration:</b> Two-way link between Odoo and FastAPI (HMAC, safe retries); MCP Server.']),
   ('ZKTeco Attendance Machine (Fingerprint, Face) Integration with Odoo 18','Mate JSC · Odoo 18 · Python, pyzk, PostgreSQL',[
    '<b>Device Integration:</b> Module that connects ZKTeco attendance machines (fingerprint, face) to the Odoo 18 Attendance app by IP address and port, using the pyzk library.',
-   '<b>Device Management:</b> Device settings (IP, port, working address); test connection, set time zone, clear logs, restart the device.',
+   '<b>Device Management:</b> Device settings; test connection, set time zone, clear logs, restart the device.',
    '<b>Attendance Sync:</b> Scheduled job that downloads attendance records, changes time to UTC, removes duplicates and creates check-in / check-out; matches employees by device ID and creates a new employee if none exists.',
    '<b>Data &amp; Reporting:</b> Saves logs by method (fingerprint, face, password, card) and punch type; daily attendance report using a SQL view; unit tests.']),
   ('Data Processing &amp; Report Automation Tool (Internal CLI Tool)','Python Developer · Python, Pandas, OpenPyXL, Regex, Schedule',[
