@@ -104,46 +104,46 @@ VI = dict(
 EN = dict(
  lang="en", contact_loc="Nga Ba Kim - Mu Cang Chai - Lao Cai", title="Software Engineer",
  h_sum="Summary", h_skill="Skills", h_exp="Work Experience", h_proj="Key Projects", h_edu="Education",
- summary="Odoo and Python developer with over 4 years of experience building and customizing ERP systems on Odoo 15.0–19.0. Built Python tools for data processing and reports, a bot that monitors systems and tasks, and an Odoo module that integrates attendance devices. Worked on many business areas: CRM, Sales, Accounting, HR, Manufacturing, Inventory, Purchase, Quality Control and E-commerce. Also works as a Team Lead, working with team members and organizing tasks to meet project needs.",
+ summary="Odoo and Python developer with over 4 years of experience building and customizing ERP systems on Odoo 15.0–19.0. Built Python tools for data processing and reports, a bot that monitors systems and tasks, and an Odoo module that connects attendance machines. Worked on many business areas: CRM, Sales, Accounting, HR, Manufacturing, Inventory, Purchase, Quality Control and E-commerce. Has also worked as a Team Lead and still does: works with team members and organizes tasks to meet project needs.",
  exp=[
   ('Odoo &amp; Python Development · Team Lead','03/2026 - Present','Bac Ha Company',[
    'Team Lead of AVB (sales, accounting) and Corp (B2B sales, Salesforce integration).',
-   'Built an AI platform integrated with Odoo 18 and a production and warehouse system for a pharmaceutical company (Odoo 19).',
-   'Built Python tools: data reconciliation, monitoring bot.']),
+   'Built an AI platform for Odoo 18 and a manufacturing and warehouse system for a pharmaceutical company (Odoo 19).',
+   'Built Python tools: data comparison and a monitoring bot.']),
   ('Odoo Development','08/2023 - 03/2026','Mate Technology JSC',[
-   'Developed Tan Phat ERP, E-Contract, Quy Tro Ngheo Vung Cao and E-learning: module customization, OWL screens, API integration; worked with BAs, QA and PMs.',
-   'Built a module that connects ZKTeco attendance devices with the Odoo 18 Attendance app.']),
+   'Developed Tan Phat ERP, E-Contract, Quy Tro Ngheo Vung Cao and E-learning: customized modules, OWL screens, API integration; worked with BA, QA and PM.',
+   'Developed a module that connects ZKTeco attendance machines to the Odoo 18 Attendance app.']),
   ('Odoo Development','11/2022 - 07/2023','Viindoo Technology JSC',[
-   'Upgraded the product from Odoo 14 to 15 and improved performance; took part in Staging / Production deployments.'])],
- role="Role: Python Developer on tooling and automation projects; Odoo Development, Team Lead on Corp and Tan Phat ERP.",
+   'Upgraded the product from Odoo 14 to 15 and improved performance; helped deploy to Staging / Production.'])],
+ role="Role: Python Developer on tool and automation projects; Odoo Development, Team Lead on Corp and Tan Phat ERP.",
  proj=[
-  ('AI Platform Integrated with Odoo 18 (AI Business Management Platform)','Bac Ha · Python, FastAPI, PostgreSQL, pgvector, Odoo 18, Docker',[
-   '<b>Accounting Automation:</b> AI extracts vendor-bill data, checks it against Odoo, detects duplicates and validates before a draft entry is created.',
-   '<b>Natural Language Operations:</b> AI Agent lets salespeople look up customers, check stock and create draft quotations in plain language.',
-   '<b>AI Guardrails:</b> Queries run as the Odoo user; RAG on pgvector returns only documents the user may see.',
-   '<b>Integration &amp; Deployment:</b> Two-way Odoo – FastAPI communication (HMAC, safe retries); MCP Server; Docker Compose packaging.']),
-  ('Biometric Attendance Device (ZKTeco) Integration with Odoo 18','Mate JSC · Odoo 18 · Python, pyzk, PostgreSQL',[
-   '<b>Device Integration:</b> Module that connects ZKTeco attendance devices (fingerprint, face) with the Odoo 18 Attendance app over the device IP and port, using the pyzk library.',
-   '<b>Device Management:</b> Device configuration (IP, port, working address); test connection, set time zone, clear logs, restart device.',
-   '<b>Attendance Sync:</b> Cron job that downloads attendance records, converts to UTC, removes duplicates and creates check-in / check-out; maps employees by device ID and creates a new employee when missing.',
-   '<b>Data &amp; Reporting:</b> Logs by method (fingerprint, face, password, card) and punch type; daily attendance report with a SQL view; unit tests.']),
+  ('AI Platform for Odoo 18 (AI Business Management Platform)','Bac Ha · Python, FastAPI, PostgreSQL, pgvector, Odoo 18, Docker',[
+   '<b>Accounting Automation:</b> AI reads vendor bills, checks them against Odoo, finds duplicates and checks they are valid before creating a draft accounting entry.',
+   '<b>Natural Language Operations:</b> AI Agent helps salespeople look up customers, check stock and make draft quotations in plain language.',
+   '<b>AI Guardrails:</b> Queries follow the permissions of the Odoo user; RAG on pgvector returns only documents the user is allowed to see.',
+   '<b>Integration &amp; Deployment:</b> Two-way link between Odoo and FastAPI (HMAC, safe retries); MCP Server; packaged with Docker Compose.']),
+  ('ZKTeco Attendance Machine (Fingerprint, Face) Integration with Odoo 18','Mate JSC · Odoo 18 · Python, pyzk, PostgreSQL',[
+   '<b>Device Integration:</b> Module that connects ZKTeco attendance machines (fingerprint, face) to the Odoo 18 Attendance app by IP address and port, using the pyzk library.',
+   '<b>Device Management:</b> Device settings (IP, port, working address); test connection, set time zone, clear logs, restart the device.',
+   '<b>Attendance Sync:</b> Scheduled job that downloads attendance records, changes time to UTC, removes duplicates and creates check-in / check-out; matches employees by device ID and creates a new employee if none exists.',
+   '<b>Data &amp; Reporting:</b> Saves logs by method (fingerprint, face, password, card) and punch type; daily attendance report using a SQL view; unit tests.']),
   ('Data Processing &amp; Report Automation Tool (Internal CLI Tool)','Python Developer · Python, Pandas, OpenPyXL, Regex, Schedule',[
-   '<b>Data Processing:</b> CLI that merges, cleans and reconciles data from 15–20 Excel, CSV and JSON files; removes duplicate and invalid records.',
-   '<b>Reporting:</b> Exports Excel reports in the company template, highlights unusual rows, runs on a daily schedule.',
-   '<b>Result:</b> Cut processing time from over 1 hour to about 10 minutes and reduced manual errors.']),
+   '<b>Data Processing:</b> CLI tool that collects, cleans and compares data from 15–20 Excel, CSV and JSON files; removes duplicate and bad records.',
+   '<b>Reporting:</b> Creates Excel reports in the company template, marks unusual rows, runs on a schedule at the end of each day.',
+   '<b>Result:</b> Cut processing time from over 1 hour to about 10 minutes and made fewer manual errors.']),
   ('System Monitoring &amp; Task Alert Bot','Python Developer · Python, REST API, Webhooks, Telegram API, Linux Cronjob, Redmine',[
-   '<b>Monitoring:</b> Background service (Cronjob) that scans logs, checks internal services and APIs and reads task status from Redmine.',
-   '<b>Alerting:</b> Priority filter (unusual errors, stuck reviews, near deadlines); alerts and an end-of-day summary via Telegram.',
-   '<b>Result:</b> Incidents found and fixed 50% sooner.']),
+   '<b>Monitoring:</b> Background service (Cronjob) that checks logs, internal services and APIs, and gets task status from Redmine.',
+   '<b>Alerting:</b> Sets priority levels (unusual errors, stuck reviews, near deadlines); sends alerts and an end-of-day report on Telegram.',
+   '<b>Result:</b> Found and fixed problems 50% sooner.']),
   ('Manufacturing &amp; Warehouse Management for a Pharmaceutical Company','Bac Ha · Odoo 19 Enterprise, Python, PostgreSQL, OWL',[
-   '<b>Costing &amp; Quotation:</b> Costing Sheet (materials, packaging, overhead, profit, VAT) with multi-level approval, quotation creation and Excel export.',
-   '<b>R&amp;D:</b> Managed sample rounds, test samples and documents, linked to the Costing Sheet.',
-   '<b>Manufacturing &amp; Inventory:</b> Split manufacturing orders while keeping lots; moved materials to the production warehouse; consolidated purchase orders per vendor.',
-   '<b>Quality Control:</b> Required COA and expiry date per lot; stored inspection reports; moved flammable goods to a safe location automatically.',
-   '<b>Documents:</b> Batch-record printing, SKU/LOT barcodes, operations dashboard.']),
+   '<b>Costing &amp; Quotation:</b> Costing Sheet (materials, packaging, general costs, profit, VAT) with approval in several levels; creates quotations and exports to Excel.',
+   '<b>R&amp;D:</b> Manages sample rounds, test samples and documents, linked to the Costing Sheet.',
+   '<b>Manufacturing &amp; Inventory:</b> Splits manufacturing orders and keeps lot information; moves materials to the production warehouse; groups purchase orders by vendor.',
+   '<b>Quality Control:</b> Requires COA and expiry date for each lot; saves inspection reports; moves flammable goods to a safe place automatically.',
+   '<b>Documents:</b> Prints batch records; SKU/LOT barcodes; operations dashboard.']),
   ('Corp - B2B Sales &amp; Salesforce Integration','Bac Ha · Team Lead · Odoo, Python, Salesforce API',[
-   '<b>B2B Sales:</b> Customized quotation, sales order and pricing flows for business customers.',
-   '<b>Salesforce Integration:</b> Odoo – Salesforce sync API with data mapping and error logging.'])],
+   '<b>B2B Sales:</b> Customizes quotation, sales order and pricing flows for business customers.',
+   '<b>Salesforce Integration:</b> API that syncs data between Odoo and Salesforce, with data mapping and error logging.'])],
  skills=[('Backend', 'Python, FastAPI, Odoo (module, ORM, OWL), REST API, JSON-RPC, Webhook, HMAC, Salesforce API'), ('Database', 'PostgreSQL'), ('AI', 'LLM API (Gemini), RAG, AI Agent / Function Calling, MCP Server'), ('Tools', 'Git, Docker, Docker Compose, Linux (Cronjob), Redmine, JavaScript')],
  h_other="Other Projects",
  other=[
