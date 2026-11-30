@@ -48,12 +48,12 @@ def projs(items):
 VI = dict(
  lang="vi", contact_loc="Ngã Ba Kim - Mù Cang Chải - Lào Cai", title="Software Engineer",
  h_sum="Tóm tắt", h_skill="Kỹ năng", h_exp="Kinh nghiệm làm việc", h_proj="Dự án tiêu biểu", h_edu="Học vấn",
- summary="Lập trình viên Odoo và Python với hơn 4 năm kinh nghiệm phát triển, tùy chỉnh hệ thống ERP trên các phiên bản 15.0–19.0. Có kinh nghiệm xây dựng công cụ tự động hóa bằng Python: xử lý dữ liệu và xuất báo cáo, bot giám sát hệ thống và cảnh báo công việc, chương trình kiểm thử cho các công ty sản xuất. Có kinh nghiệm làm việc với nhiều nghiệp vụ như CRM, Bán hàng, Kế toán, Nhân sự, Sản xuất, Kho, Mua hàng, Kiểm soát chất lượng và Thương mại điện tử. Bên cạnh chuyên môn lập trình hiện đã và đang đảm nhiệm vai trò Team Lead, phối hợp cùng các thành viên và điều phối công việc để đáp ứng yêu cầu dự án.",
+ summary="Lập trình viên Odoo và Python với hơn 4 năm kinh nghiệm phát triển, tùy chỉnh hệ thống ERP trên các phiên bản 15.0–19.0. Có kinh nghiệm xây dựng công cụ tự động hóa bằng Python: xử lý dữ liệu và xuất báo cáo, bot giám sát hệ thống và cảnh báo công việc, module tích hợp máy chấm công. Có kinh nghiệm làm việc với nhiều nghiệp vụ như CRM, Bán hàng, Kế toán, Nhân sự, Sản xuất, Kho, Mua hàng, Kiểm soát chất lượng và Thương mại điện tử. Bên cạnh chuyên môn lập trình hiện đã và đang đảm nhiệm vai trò Team Lead, phối hợp cùng các thành viên và điều phối công việc để đáp ứng yêu cầu dự án.",
  exp=[
   ('Odoo &amp; Python Development · Team Lead','03/2026 - Hiện tại','Công ty Bắc Hà',[
    'Team Lead dự án AVB (bán hàng, kế toán) và Corp (bán hàng B2B, tích hợp Salesforce).',
    'Xây dựng nền tảng AI tích hợp Odoo 18 và hệ thống sản xuất, kho cho công ty dược (Odoo 19).',
-   'Phát triển công cụ Python: đối soát dữ liệu, bot giám sát, chương trình kiểm thử bo mạch điện tử.']),
+   'Phát triển công cụ Python: đối soát dữ liệu, bot giám sát, module tích hợp máy chấm công.']),
   ('Odoo Development','08/2023 - 03/2026','Công ty Cổ phần Công nghệ Mate JSC',[
    'Phát triển ERP Tân Phát, E-Contract, Quỹ Trò Nghèo Vùng Cao, E-learning: tùy chỉnh module, giao diện OWL, tích hợp API; phối hợp BA, QA, PM.']),
   ('Odoo Development · Freelancer','03/2025 - 07/2025','Dự án hồ sơ bệnh án điện tử, quản lý bệnh viện',[
@@ -67,11 +67,11 @@ VI = dict(
    '<b>Natural Language Operations:</b> AI Agent giúp nhân viên kinh doanh tra khách hàng, tồn kho và lập báo giá nháp bằng ngôn ngữ tự nhiên.',
    '<b>AI Guardrails:</b> Truy vấn theo quyền người dùng Odoo; RAG với pgvector chỉ trả về tài liệu người dùng được phép xem.',
    '<b>Integration &amp; Deployment:</b> Giao tiếp hai chiều Odoo – FastAPI (HMAC, retry an toàn); MCP Server; đóng gói Docker Compose.']),
-  ('Chương trình kiểm thử bo mạch điện tử (ECB-100)','6 tháng · Python, Excel, DMM, Frequency Counter, Oscilloscope, Test Fixture/Jig',[
-   '<b>Specification:</b> Phân tích Test Specification, xác định 8 Test Items và tiêu chuẩn PASS/FAIL theo LSL/USL.',
-   '<b>Test Station:</b> Chương trình kiểm thử tự động bằng Python; lớp giao tiếp DMM, Frequency Counter, Oscilloscope; Test Fixture/Jig.',
-   '<b>Test Sequence:</b> Test Limits, Test Parameters, tự động thử lại khi lỗi tiếp xúc hoặc thiết bị, ghi log để phân tích Test Failure.',
-   '<b>Analysis &amp; Reporting:</b> Báo cáo Excel tự động (Summary, CPK, Pareto, GR&amp;R); công cụ GR&amp;R theo ANOVA; theo dõi CPK, FPY, UPH theo tiêu chí PVT.']),
+  ('Tích hợp máy chấm công sinh trắc học ZKTeco với Odoo 18','Odoo 18 · Python, pyzk, PostgreSQL',[
+   '<b>Device Integration:</b> Module kết nối máy chấm công ZKTeco (vân tay, khuôn mặt) với phân hệ Chấm công Odoo 18 qua địa chỉ IP và cổng mạng bằng thư viện pyzk.',
+   '<b>Device Management:</b> Cấu hình thiết bị (IP, cổng, địa chỉ làm việc); kiểm tra kết nối, đồng bộ múi giờ, xóa log, khởi động lại thiết bị.',
+   '<b>Attendance Sync:</b> Cron tự động tải bản ghi chấm công, đổi sang UTC, loại bản ghi trùng, tạo check-in / check-out; ánh xạ nhân viên theo mã thiết bị và tự tạo nhân viên mới khi chưa có.',
+   '<b>Data &amp; Reporting:</b> Lưu log theo phương thức (vân tay, khuôn mặt, mật khẩu, thẻ) và loại bấm; báo cáo chấm công hằng ngày bằng SQL view; unit test.']),
   ('Công cụ tự động xử lý dữ liệu &amp; xuất báo cáo (Internal CLI Tool)','Python Developer · Python, Pandas, OpenPyXL, Regex, Schedule',[
    '<b>Data Processing:</b> CLI tổng hợp, chuẩn hóa và đối soát dữ liệu từ 15–20 file Excel, CSV, JSON; loại bản ghi trùng và dữ liệu lỗi.',
    '<b>Reporting:</b> Tự động xuất báo cáo Excel theo biểu mẫu công ty, đánh dấu dòng bất thường, chạy định kỳ cuối ngày.',
@@ -106,12 +106,12 @@ VI = dict(
 EN = dict(
  lang="en", contact_loc="Nga Ba Kim - Mu Cang Chai - Lao Cai", title="Software Engineer",
  h_sum="Summary", h_skill="Skills", h_exp="Work Experience", h_proj="Key Projects", h_edu="Education",
- summary="Odoo and Python developer with over 4 years of experience building and customizing ERP systems on Odoo 15.0–19.0. Built Python tools for data processing and reports, a bot that monitors systems and tasks, and test programs for manufacturing companies. Worked on many business areas: CRM, Sales, Accounting, HR, Manufacturing, Inventory, Purchase, Quality Control and E-commerce. Also works as a Team Lead, working with team members and organizing tasks to meet project needs.",
+ summary="Odoo and Python developer with over 4 years of experience building and customizing ERP systems on Odoo 15.0–19.0. Built Python tools for data processing and reports, a bot that monitors systems and tasks, and an Odoo module that integrates attendance devices. Worked on many business areas: CRM, Sales, Accounting, HR, Manufacturing, Inventory, Purchase, Quality Control and E-commerce. Also works as a Team Lead, working with team members and organizing tasks to meet project needs.",
  exp=[
   ('Odoo &amp; Python Development · Team Lead','03/2026 - Present','Bac Ha Company',[
    'Team Lead of AVB (sales, accounting) and Corp (B2B sales, Salesforce integration).',
    'Built an AI platform integrated with Odoo 18 and a production and warehouse system for a pharmaceutical company (Odoo 19).',
-   'Built Python tools: data reconciliation, monitoring bot, electronic board test program.']),
+   'Built Python tools: data reconciliation, monitoring bot, attendance device integration module.']),
   ('Odoo Development','08/2023 - 03/2026','Mate Technology JSC',[
    'Developed Tan Phat ERP, E-Contract, Quy Tro Ngheo Vung Cao and E-learning: module customization, OWL screens, API integration; worked with BAs, QA and PMs.']),
   ('Odoo Development · Freelancer','03/2025 - 07/2025','Electronic medical records and hospital management project',[
@@ -125,11 +125,11 @@ EN = dict(
    '<b>Natural Language Operations:</b> AI Agent lets salespeople look up customers, check stock and create draft quotations in plain language.',
    '<b>AI Guardrails:</b> Queries run as the Odoo user; RAG on pgvector returns only documents the user may see.',
    '<b>Integration &amp; Deployment:</b> Two-way Odoo – FastAPI communication (HMAC, safe retries); MCP Server; Docker Compose packaging.']),
-  ('Electronic Control Board Test Program (ECB-100)','6 months · Python, Excel, DMM, Frequency Counter, Oscilloscope, Test Fixture/Jig',[
-   '<b>Specification:</b> Analyzed the Test Specification; defined 8 Test Items and PASS/FAIL criteria from LSL/USL.',
-   '<b>Test Station:</b> Automated Python test program; drivers for DMM, Frequency Counter and Oscilloscope; Test Fixture/Jig.',
-   '<b>Test Sequence:</b> Test Limits and Parameters; automatic retry on contact or instrument errors; logging for Test Failure analysis.',
-   '<b>Analysis &amp; Reporting:</b> Automatic Excel reports (Summary, CPK, Pareto, GR&amp;R); ANOVA GR&amp;R tool; CPK, FPY, UPH tracking against PVT criteria.']),
+  ('Biometric Attendance Device (ZKTeco) Integration with Odoo 18','Odoo 18 · Python, pyzk, PostgreSQL',[
+   '<b>Device Integration:</b> Module that connects ZKTeco attendance devices (fingerprint, face) with the Odoo 18 Attendance app over the device IP and port, using the pyzk library.',
+   '<b>Device Management:</b> Device configuration (IP, port, working address); test connection, set time zone, clear logs, restart device.',
+   '<b>Attendance Sync:</b> Cron job that downloads attendance records, converts to UTC, removes duplicates and creates check-in / check-out; maps employees by device ID and creates a new employee when missing.',
+   '<b>Data &amp; Reporting:</b> Logs by method (fingerprint, face, password, card) and punch type; daily attendance report with a SQL view; unit tests.']),
   ('Data Processing &amp; Report Automation Tool (Internal CLI Tool)','Python Developer · Python, Pandas, OpenPyXL, Regex, Schedule',[
    '<b>Data Processing:</b> CLI that merges, cleans and reconciles data from 15–20 Excel, CSV and JSON files; removes duplicate and invalid records.',
    '<b>Reporting:</b> Exports Excel reports in the company template, highlights unusual rows, runs on a daily schedule.',
