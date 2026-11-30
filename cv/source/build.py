@@ -88,7 +88,7 @@ VI = dict(
   ('Corp - Bán hàng B2B và tích hợp Salesforce','Bắc Hà · Team Lead · Odoo, Python, Salesforce API',[
    '<b>B2B Sales:</b> Tùy chỉnh quy trình báo giá, đơn bán và chính sách giá cho khách hàng doanh nghiệp.',
    '<b>Salesforce Integration:</b> API đồng bộ dữ liệu Odoo – Salesforce: ánh xạ dữ liệu, ghi nhận lỗi.'])],
- skills=[('Backend', 'Python, FastAPI, Odoo (module, ORM, OWL), REST API, JSON-RPC, Webhook, HMAC, Salesforce API'), ('Database', 'PostgreSQL'), ('AI', 'LLM API, RAG, AI Agent / Function Calling, MCP Server'), ('Công cụ', 'Git, Docker, Docker Compose, Linux (Cronjob), Redmine, JavaScript')],
+ skills=[('Backend', 'Python, FastAPI, Odoo, REST API, JSON-RPC, Webhook, HMAC, Salesforce API'), ('Database', 'PostgreSQL'), ('AI', 'LLM API, RAG, AI Agent / Function Calling, MCP Server'), ('Công cụ', 'Git, Docker, Docker Compose, Linux (Cronjob), Redmine, JavaScript')],
  h_other="Dự án khác",
  other=[
   ("AVB - Quản lý bán hàng và kế toán","Bắc Hà · Team Lead"),
@@ -96,7 +96,7 @@ VI = dict(
   ("E-learning","Mate JSC · 4 tháng · 9 thành viên"),
   ("ERP Tân Phát","Mate JSC · Team Lead · 11 tháng · 6 thành viên · Odoo, Python"),
   ("Hợp đồng điện tử E-Contract","Mate JSC · 10 tháng · 9 thành viên · Odoo, OWL, Python"),
-  ("Nâng cấp sản phẩm Viindoo","11/2022 - 07/2023 · 21 thành viên · Odoo 14 lên 15"),
+  ("Nâng cấp sản phẩm Viindoo","21 thành viên · Odoo 14 lên 15"),
 ],
  edu=[("Chuyên ngành Công nghệ thông tin","Trường Đại học Mở Hà Nội","GPA 3.5")],
  out="LuuQuangHuy_CV_VI.pdf")
@@ -144,7 +144,7 @@ EN = dict(
   ('Corp - B2B Sales &amp; Salesforce Integration','Bac Ha · Team Lead · Odoo, Python, Salesforce API',[
    '<b>B2B Sales:</b> Customizes quotation, sales order and pricing flows for business customers.',
    '<b>Salesforce Integration:</b> API that syncs data between Odoo and Salesforce, with data mapping and error logging.'])],
- skills=[('Backend', 'Python, FastAPI, Odoo (module, ORM, OWL), REST API, JSON-RPC, Webhook, HMAC, Salesforce API'), ('Database', 'PostgreSQL'), ('AI', 'LLM API, RAG, AI Agent / Function Calling, MCP Server'), ('Tools', 'Git, Docker, Docker Compose, Linux (Cronjob), Redmine, JavaScript')],
+ skills=[('Backend', 'Python, FastAPI, Odoo, REST API, JSON-RPC, Webhook, HMAC, Salesforce API'), ('Database', 'PostgreSQL'), ('AI', 'LLM API, RAG, AI Agent / Function Calling, MCP Server'), ('Tools', 'Git, Docker, Docker Compose, Linux (Cronjob), Redmine, JavaScript')],
  h_other="Other Projects",
  other=[
   ("AVB - Sales &amp; Accounting Management","Bac Ha · Team Lead"),
@@ -152,7 +152,7 @@ EN = dict(
   ("E-learning","Mate JSC · 4 months · 9 members"),
   ("Tan Phat ERP","Mate JSC · Team Lead · 11 months · 6 members · Odoo, Python"),
   ("E-Contract","Mate JSC · 10 months · 9 members · Odoo, OWL, Python"),
-  ("Viindoo Product Upgrade","11/2022 - 07/2023 · 21 members · Odoo 14 to 15"),
+  ("Viindoo Product Upgrade","21 members · Odoo 14 to 15"),
 ],
  edu=[("Major: Information Technology","Hanoi Open University","GPA 3.5")],
  out="LuuQuangHuy_CV_EN.pdf")
