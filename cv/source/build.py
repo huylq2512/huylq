@@ -88,7 +88,7 @@ VI = dict(
   ('Corp - Bán hàng B2B và tích hợp Salesforce','Bắc Hà · Team Lead · Odoo, Python, Salesforce API',[
    '<b>B2B Sales:</b> Tùy chỉnh quy trình báo giá, đơn bán và chính sách giá cho khách hàng doanh nghiệp.',
    '<b>Salesforce Integration:</b> API đồng bộ dữ liệu Odoo – Salesforce: ánh xạ dữ liệu, ghi nhận lỗi.'])],
- skills=[('Backend', 'Python, FastAPI, Odoo (module, ORM, OWL), REST API, JSON-RPC, Webhook, HMAC, Salesforce API'), ('Database', 'PostgreSQL'), ('AI', 'LLM API (Gemini), RAG, AI Agent / Function Calling, MCP Server'), ('Công cụ', 'Git, Docker, Docker Compose, Linux (Cronjob), Redmine, JavaScript')],
+ skills=[('Backend', 'Python, FastAPI, Odoo (module, ORM, OWL), REST API, JSON-RPC, Webhook, HMAC, Salesforce API'), ('Database', 'PostgreSQL'), ('AI', 'LLM API, RAG, AI Agent / Function Calling, MCP Server'), ('Công cụ', 'Git, Docker, Docker Compose, Linux (Cronjob), Redmine, JavaScript')],
  h_other="Dự án khác",
  other=[
   ("AVB - Quản lý bán hàng và kế toán","Bắc Hà · Team Lead"),
@@ -144,7 +144,7 @@ EN = dict(
   ('Corp - B2B Sales &amp; Salesforce Integration','Bac Ha · Team Lead · Odoo, Python, Salesforce API',[
    '<b>B2B Sales:</b> Customizes quotation, sales order and pricing flows for business customers.',
    '<b>Salesforce Integration:</b> API that syncs data between Odoo and Salesforce, with data mapping and error logging.'])],
- skills=[('Backend', 'Python, FastAPI, Odoo (module, ORM, OWL), REST API, JSON-RPC, Webhook, HMAC, Salesforce API'), ('Database', 'PostgreSQL'), ('AI', 'LLM API (Gemini), RAG, AI Agent / Function Calling, MCP Server'), ('Tools', 'Git, Docker, Docker Compose, Linux (Cronjob), Redmine, JavaScript')],
+ skills=[('Backend', 'Python, FastAPI, Odoo (module, ORM, OWL), REST API, JSON-RPC, Webhook, HMAC, Salesforce API'), ('Database', 'PostgreSQL'), ('AI', 'LLM API, RAG, AI Agent / Function Calling, MCP Server'), ('Tools', 'Git, Docker, Docker Compose, Linux (Cronjob), Redmine, JavaScript')],
  h_other="Other Projects",
  other=[
   ("AVB - Sales &amp; Accounting Management","Bac Ha · Team Lead"),
