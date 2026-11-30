@@ -65,7 +65,7 @@ VI = dict(
    '<b>Accounting Automation:</b> AI trích xuất hóa đơn đầu vào, đối chiếu Odoo, phát hiện trùng và kiểm tra hợp lệ trước khi tạo bút toán nháp.',
    '<b>Natural Language Operations:</b> AI Agent giúp nhân viên kinh doanh tra khách hàng, tồn kho và lập báo giá nháp bằng ngôn ngữ tự nhiên.',
    '<b>AI Guardrails:</b> Truy vấn theo quyền người dùng Odoo; RAG với pgvector chỉ trả về tài liệu người dùng được phép xem.',
-   '<b>Integration &amp; Deployment:</b> Giao tiếp hai chiều Odoo – FastAPI (HMAC, retry an toàn); MCP Server; đóng gói Docker Compose.']),
+   '<b>Integration:</b> Giao tiếp hai chiều Odoo – FastAPI (HMAC, retry an toàn); MCP Server.']),
   ('Tích hợp máy chấm công sinh trắc học ZKTeco với Odoo 18','Mate JSC · Odoo 18 · Python, pyzk, PostgreSQL',[
    '<b>Device Integration:</b> Module kết nối máy chấm công ZKTeco (vân tay, khuôn mặt) với phân hệ Chấm công Odoo 18 qua địa chỉ IP và cổng mạng bằng thư viện pyzk.',
    '<b>Device Management:</b> Cấu hình thiết bị (IP, cổng, địa chỉ làm việc); kiểm tra kết nối, đồng bộ múi giờ, xóa log, khởi động lại thiết bị.',
@@ -121,7 +121,7 @@ EN = dict(
    '<b>Accounting Automation:</b> AI reads vendor bills, checks them against Odoo, finds duplicates and checks they are valid before creating a draft accounting entry.',
    '<b>Natural Language Operations:</b> AI Agent helps salespeople look up customers, check stock and make draft quotations in plain language.',
    '<b>AI Guardrails:</b> Queries follow the permissions of the Odoo user; RAG on pgvector returns only documents the user is allowed to see.',
-   '<b>Integration &amp; Deployment:</b> Two-way link between Odoo and FastAPI (HMAC, safe retries); MCP Server; packaged with Docker Compose.']),
+   '<b>Integration:</b> Two-way link between Odoo and FastAPI (HMAC, safe retries); MCP Server.']),
   ('ZKTeco Attendance Machine (Fingerprint, Face) Integration with Odoo 18','Mate JSC · Odoo 18 · Python, pyzk, PostgreSQL',[
    '<b>Device Integration:</b> Module that connects ZKTeco attendance machines (fingerprint, face) to the Odoo 18 Attendance app by IP address and port, using the pyzk library.',
    '<b>Device Management:</b> Device settings (IP, port, working address); test connection, set time zone, clear logs, restart the device.',
