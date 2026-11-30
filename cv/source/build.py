@@ -92,8 +92,8 @@ VI = dict(
  h_other="Dự án khác",
  other=[
   ("AVB - Quản lý bán hàng và kế toán","Bắc Hà · Team Lead"),
-  ("Quỹ Trò Nghèo Vùng Cao","Mate JSC · 4 tháng · 5 thành viên (1 PM, 1 BA, 1 QA, 2 Dev)"),
-  ("E-learning","Mate JSC · 4 tháng · 9 thành viên (1 PM, 2 BA, 2 QA, 4 Dev)"),
+  ("Quỹ Trò Nghèo Vùng Cao","Mate JSC · 4 tháng · 5 thành viên"),
+  ("E-learning","Mate JSC · 4 tháng · 9 thành viên"),
   ("ERP Tân Phát","Mate JSC · Team Lead · 11 tháng · 6 thành viên · Odoo, Python"),
   ("Hợp đồng điện tử E-Contract","Mate JSC · 10 tháng · 9 thành viên · Odoo, OWL, Python"),
   ("Nâng cấp sản phẩm Viindoo","11/2022 - 07/2023 · 21 thành viên · Odoo 14 lên 15"),
@@ -148,8 +148,8 @@ EN = dict(
  h_other="Other Projects",
  other=[
   ("AVB - Sales &amp; Accounting Management","Bac Ha · Team Lead"),
-  ("Quy Tro Ngheo Vung Cao (charity fund)","Mate JSC · 4 months · 5 members (1 PM, 1 BA, 1 QA, 2 Dev)"),
-  ("E-learning","Mate JSC · 4 months · 9 members (1 PM, 2 BA, 2 QA, 4 Dev)"),
+  ("Quy Tro Ngheo Vung Cao (charity fund)","Mate JSC · 4 months · 5 members"),
+  ("E-learning","Mate JSC · 4 months · 9 members"),
   ("Tan Phat ERP","Mate JSC · Team Lead · 11 months · 6 members · Odoo, Python"),
   ("E-Contract","Mate JSC · 10 months · 9 members · Odoo, OWL, Python"),
   ("Viindoo Product Upgrade","11/2022 - 07/2023 · 21 members · Odoo 14 to 15"),
