@@ -53,11 +53,10 @@ VI = dict(
   ('Odoo &amp; Python Development · Team Lead','03/2026 - Hiện tại','Công ty Bắc Hà',[
    'Team Lead dự án AVB (bán hàng, kế toán) và Corp (bán hàng B2B, tích hợp Salesforce).',
    'Xây dựng nền tảng AI tích hợp Odoo 18 và hệ thống sản xuất, kho cho công ty dược (Odoo 19).',
-   'Phát triển công cụ Python: đối soát dữ liệu, bot giám sát, module tích hợp máy chấm công.']),
+   'Phát triển công cụ Python: đối soát dữ liệu, bot giám sát.']),
   ('Odoo Development','08/2023 - 03/2026','Công ty Cổ phần Công nghệ Mate JSC',[
-   'Phát triển ERP Tân Phát, E-Contract, Quỹ Trò Nghèo Vùng Cao, E-learning: tùy chỉnh module, giao diện OWL, tích hợp API; phối hợp BA, QA, PM.']),
-  ('Odoo Development · Freelancer','03/2025 - 07/2025','Dự án hồ sơ bệnh án điện tử, quản lý bệnh viện',[
-   'Phát triển quản lý giường bệnh, điều trị nội trú, phân quyền hồ sơ bệnh án.']),
+   'Phát triển ERP Tân Phát, E-Contract, Quỹ Trò Nghèo Vùng Cao, E-learning: tùy chỉnh module, giao diện OWL, tích hợp API; phối hợp BA, QA, PM.',
+   'Phát triển module tích hợp máy chấm công ZKTeco với phân hệ Chấm công của Odoo 18.']),
   ('Odoo Development','11/2022 - 07/2023','Công ty Cổ phần Công nghệ Viindoo',[
    'Nâng cấp sản phẩm từ Odoo 14 lên 15, tối ưu hiệu năng; tham gia triển khai Staging / Production.'])],
  role="Vai trò: Python Developer tại các dự án công cụ và tự động hóa; Odoo Development, Team Lead tại Corp và ERP Tân Phát.",
@@ -67,7 +66,7 @@ VI = dict(
    '<b>Natural Language Operations:</b> AI Agent giúp nhân viên kinh doanh tra khách hàng, tồn kho và lập báo giá nháp bằng ngôn ngữ tự nhiên.',
    '<b>AI Guardrails:</b> Truy vấn theo quyền người dùng Odoo; RAG với pgvector chỉ trả về tài liệu người dùng được phép xem.',
    '<b>Integration &amp; Deployment:</b> Giao tiếp hai chiều Odoo – FastAPI (HMAC, retry an toàn); MCP Server; đóng gói Docker Compose.']),
-  ('Tích hợp máy chấm công sinh trắc học ZKTeco với Odoo 18','Odoo 18 · Python, pyzk, PostgreSQL',[
+  ('Tích hợp máy chấm công sinh trắc học ZKTeco với Odoo 18','Mate JSC · Odoo 18 · Python, pyzk, PostgreSQL',[
    '<b>Device Integration:</b> Module kết nối máy chấm công ZKTeco (vân tay, khuôn mặt) với phân hệ Chấm công Odoo 18 qua địa chỉ IP và cổng mạng bằng thư viện pyzk.',
    '<b>Device Management:</b> Cấu hình thiết bị (IP, cổng, địa chỉ làm việc); kiểm tra kết nối, đồng bộ múi giờ, xóa log, khởi động lại thiết bị.',
    '<b>Attendance Sync:</b> Cron tự động tải bản ghi chấm công, đổi sang UTC, loại bản ghi trùng, tạo check-in / check-out; ánh xạ nhân viên theo mã thiết bị và tự tạo nhân viên mới khi chưa có.',
@@ -97,7 +96,6 @@ VI = dict(
   ("E-learning","Mate JSC · 4 tháng · 9 thành viên (1 PM, 2 BA, 2 QA, 4 Dev)"),
   ("ERP Tân Phát","Mate JSC · Team Lead · 11 tháng · 6 thành viên · Odoo, Python"),
   ("Hợp đồng điện tử E-Contract","Mate JSC · 10 tháng · 9 thành viên · Odoo, OWL, Python"),
-  ("Hồ sơ bệnh án điện tử và quản lý bệnh viện","Freelancer · 03/2025 - 07/2025 · 6 thành viên · Odoo"),
   ("Nâng cấp sản phẩm Viindoo","11/2022 - 07/2023 · 21 thành viên · Odoo 14 lên 15"),
 ],
  edu=[("Chuyên ngành Công nghệ thông tin","Trường Đại học Mở Hà Nội","GPA 3.5")],
@@ -111,11 +109,10 @@ EN = dict(
   ('Odoo &amp; Python Development · Team Lead','03/2026 - Present','Bac Ha Company',[
    'Team Lead of AVB (sales, accounting) and Corp (B2B sales, Salesforce integration).',
    'Built an AI platform integrated with Odoo 18 and a production and warehouse system for a pharmaceutical company (Odoo 19).',
-   'Built Python tools: data reconciliation, monitoring bot, attendance device integration module.']),
+   'Built Python tools: data reconciliation, monitoring bot.']),
   ('Odoo Development','08/2023 - 03/2026','Mate Technology JSC',[
-   'Developed Tan Phat ERP, E-Contract, Quy Tro Ngheo Vung Cao and E-learning: module customization, OWL screens, API integration; worked with BAs, QA and PMs.']),
-  ('Odoo Development · Freelancer','03/2025 - 07/2025','Electronic medical records and hospital management project',[
-   'Built bed management, inpatient treatment and access control for medical records.']),
+   'Developed Tan Phat ERP, E-Contract, Quy Tro Ngheo Vung Cao and E-learning: module customization, OWL screens, API integration; worked with BAs, QA and PMs.',
+   'Built a module that connects ZKTeco attendance devices with the Odoo 18 Attendance app.']),
   ('Odoo Development','11/2022 - 07/2023','Viindoo Technology JSC',[
    'Upgraded the product from Odoo 14 to 15 and improved performance; took part in Staging / Production deployments.'])],
  role="Role: Python Developer on tooling and automation projects; Odoo Development, Team Lead on Corp and Tan Phat ERP.",
@@ -125,7 +122,7 @@ EN = dict(
    '<b>Natural Language Operations:</b> AI Agent lets salespeople look up customers, check stock and create draft quotations in plain language.',
    '<b>AI Guardrails:</b> Queries run as the Odoo user; RAG on pgvector returns only documents the user may see.',
    '<b>Integration &amp; Deployment:</b> Two-way Odoo – FastAPI communication (HMAC, safe retries); MCP Server; Docker Compose packaging.']),
-  ('Biometric Attendance Device (ZKTeco) Integration with Odoo 18','Odoo 18 · Python, pyzk, PostgreSQL',[
+  ('Biometric Attendance Device (ZKTeco) Integration with Odoo 18','Mate JSC · Odoo 18 · Python, pyzk, PostgreSQL',[
    '<b>Device Integration:</b> Module that connects ZKTeco attendance devices (fingerprint, face) with the Odoo 18 Attendance app over the device IP and port, using the pyzk library.',
    '<b>Device Management:</b> Device configuration (IP, port, working address); test connection, set time zone, clear logs, restart device.',
    '<b>Attendance Sync:</b> Cron job that downloads attendance records, converts to UTC, removes duplicates and creates check-in / check-out; maps employees by device ID and creates a new employee when missing.',
@@ -155,7 +152,6 @@ EN = dict(
   ("E-learning","Mate JSC · 4 months · 9 members (1 PM, 2 BA, 2 QA, 4 Dev)"),
   ("Tan Phat ERP","Mate JSC · Team Lead · 11 months · 6 members · Odoo, Python"),
   ("E-Contract","Mate JSC · 10 months · 9 members · Odoo, OWL, Python"),
-  ("Electronic Medical Records &amp; Hospital Management","Freelancer · 03/2025 - 07/2025 · 6 members · Odoo"),
   ("Viindoo Product Upgrade","11/2022 - 07/2023 · 21 members · Odoo 14 to 15"),
 ],
  edu=[("Major: Information Technology","Hanoi Open University","GPA 3.5")],
