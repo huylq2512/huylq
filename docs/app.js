@@ -73,11 +73,14 @@
       sec.append(h);
       const grid = el('div', 'grid');
       words.forEach(w => {
-        const c = el('button', 'cell' + (known.has(w.key) ? ' known' : ''));
-        c.type = 'button';
+        const c = el('div', 'cell' + (known.has(w.key) ? ' known' : ''));
+        c.tabIndex = 0;
+        c.setAttribute('role', 'button');
         c.dataset.key = w.key;
-        c.title = w.meaning;
-        c.append(el('span', 'w', w.word), el('span', 'mean', w.meaning));
+        const eye = el('button', 'eye', 'nghĩa');
+        eye.type = 'button';
+        eye.title = 'Xem nghĩa của từ này';
+        c.append(el('span', 'w', w.word), el('span', 'mean', w.meaning), eye);
         grid.append(c);
       });
       sec.append(grid);
@@ -100,9 +103,7 @@
     });
   }
 
-  $('groups').addEventListener('click', e => {
-    const c = e.target.closest('.cell');
-    if (!c) return;
+  function toggleKnown(c) {
     const key = c.dataset.key;
     const nowKnown = !known.has(key);
     nowKnown ? known.add(key) : known.delete(key);
@@ -112,6 +113,20 @@
       updateStats();
     } else {
       renderGroups();
+    }
+  }
+
+  $('groups').addEventListener('click', e => {
+    const c = e.target.closest('.cell');
+    if (!c) return;
+    if (e.target.closest('.eye')) c.classList.toggle('show');
+    else toggleKnown(c);
+  });
+
+  $('groups').addEventListener('keydown', e => {
+    if (e.target.classList.contains('cell') && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      toggleKnown(e.target);
     }
   });
 

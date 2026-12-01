@@ -49,7 +49,13 @@ button:hover{background:var(--hover)}
 .cell.known{background:var(--on-bg);color:var(--on-ink)}
 .cell.known::after{content:'✓ nhớ';color:var(--on-ink);letter-spacing:.04em}
 .cell .mean{display:none;margin-top:6px;font-size:13px;line-height:1.35;opacity:.75;font-family:system-ui,sans-serif}
-.meaning .cell .mean{display:block}
+.meaning .cell .mean,.cell.show .mean{display:block;margin-bottom:18px}
+.cell{padding-bottom:26px}
+.cell:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.eye{position:absolute;right:8px;bottom:6px;padding:2px 6px;border:0;background:transparent;color:inherit;
+  font-family:ui-monospace,Menlo,monospace;font-size:11px;opacity:.45;cursor:pointer}
+.eye:hover{opacity:1;background:transparent;text-decoration:underline}
+.cell.show .eye{opacity:1}
 .empty{padding:40px 0;text-align:center;color:var(--muted)}
 
 @media (max-width:860px){.grid{grid-template-columns:repeat(3,1fr)}}
