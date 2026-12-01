@@ -29,6 +29,16 @@ button:hover{background:var(--hover)}
 .seg button.on{background:var(--on-bg);color:var(--on-ink);border-color:var(--on-bg)}
 .check{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);cursor:pointer}
 .actions{display:flex;gap:6px;margin-left:auto}
+.sync-status{align-self:center;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--muted);margin-right:4px}
+.sync-status.error{color:#b3261e}
+dialog{max-width:440px;width:calc(100% - 32px);padding:22px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+dialog h3{margin:0 0 10px;font-size:18px}
+dialog p{margin:0 0 10px;font-size:14px;line-height:1.5}
+dialog .hint{color:var(--muted);font-size:13px}
+dialog input{width:100%;padding:8px 10px;margin:4px 0 14px;font:inherit;font-size:14px;background:var(--bg);
+  color:var(--ink);border:1px solid var(--line)}
+.dlg-actions{display:flex;gap:8px;flex-wrap:wrap}
 .danger:hover{background:#b3261e;color:#fff;border-color:#b3261e}
 
 #tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}

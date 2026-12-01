@@ -40,6 +40,11 @@
     }
   }
 
+  function persist() {
+    save();
+    Sync.push([...known]);
+  }
+
   function visible(w) {
     const isKnown = known.has(w.key);
     if (filter === 'todo' && isKnown) return false;
@@ -107,7 +112,7 @@
     const key = c.dataset.key;
     const nowKnown = !known.has(key);
     nowKnown ? known.add(key) : known.delete(key);
-    save();
+    persist();
     if (filter === 'all') {
       c.classList.toggle('known', nowKnown);
       updateStats();
@@ -158,7 +163,7 @@
       const data = JSON.parse(await f.text());
       if (!Array.isArray(data)) throw new Error('bad format');
       known = new Set(data.filter(x => typeof x === 'string'));
-      save();
+      persist();
       renderGroups();
     } catch {
       alert('File không hợp lệ.');
@@ -167,10 +172,50 @@
   $('reset').onclick = () => {
     if (!confirm('Xóa toàn bộ tiến độ đã tích?')) return;
     known.clear();
-    save();
+    persist();
     renderGroups();
   };
 
+  const STATUS = {
+    local: 'Chỉ lưu trên máy này',
+    loading: 'Đang tải từ GitHub…',
+    pending: 'Chờ lưu…',
+    saving: 'Đang lưu lên GitHub…',
+    synced: '✓ Đã đồng bộ GitHub',
+    error: 'Lỗi đồng bộ',
+  };
+  Sync.onStatus((state, msg) => {
+    const s = $('sync-status');
+    s.textContent = STATUS[state] + (state === 'error' && msg ? ` (${msg})` : '');
+    s.classList.toggle('error', state === 'error');
+  });
+
+  const dialog = $('sync-dialog');
+  $('sync').onclick = () => { $('token-input').value = ''; dialog.showModal(); };
+  $('token-save').onclick = () => {
+    const t = $('token-input').value.trim();
+    if (!t) return;
+    Sync.setToken(t);
+    if (known.size) Sync.markDirty(); // first connect: merge this device's ticks instead of overwriting them
+    pullRemote();
+  };
+  $('token-clear').onclick = () => Sync.clearToken();
+
+  // Remote wins; if this device has unsynced ticks, keep them too and push the union.
+  async function pullRemote() {
+    const remote = await Sync.pull();
+    if (!remote) return;
+    if (Sync.isDirty()) {
+      remote.forEach(k => known.add(k));
+      persist();
+    } else {
+      known = new Set(remote);
+      save();
+    }
+    renderGroups();
+  }
+
   renderTabs();
   renderGroups();
+  pullRemote();
 })();

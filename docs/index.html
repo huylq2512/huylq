@@ -26,6 +26,8 @@
     </div>
     <label class="check"><input id="show-meaning" type="checkbox"> Hiện tất cả nghĩa</label>
     <div class="actions">
+      <span id="sync-status" class="sync-status"></span>
+      <button id="sync">Đồng bộ GitHub</button>
       <button id="export">Xuất</button>
       <button id="import">Nhập</button>
       <button id="reset" class="danger">Xóa hết</button>
@@ -37,6 +39,22 @@
   <section id="groups"></section>
 </main>
 
+<dialog id="sync-dialog">
+  <form method="dialog">
+    <h3>Đồng bộ tiến độ qua GitHub</h3>
+    <p>Tiến độ được lưu vào file <code>progress.json</code> (nhánh <code>progress</code>) nên mở trên thiết bị nào cũng thấy.
+       Mỗi thiết bị chỉ cần nhập token một lần.</p>
+    <p class="hint">Tạo token tại GitHub → Settings → Developer settings → Fine-grained tokens:
+       chỉ chọn repo <b>huylq2512/huylq</b>, quyền <b>Contents: Read and write</b>.</p>
+    <input id="token-input" type="password" placeholder="github_pat_…" autocomplete="off">
+    <div class="dlg-actions">
+      <button id="token-save" value="save">Lưu & đồng bộ</button>
+      <button id="token-clear" value="clear" class="danger">Ngắt kết nối</button>
+      <button value="close">Đóng</button>
+    </div>
+  </form>
+</dialog>
+
 <script src="data/01-intro-career.js"></script>
 <script src="data/02-software-backend.js"></script>
 <script src="data/03-odoo-erp-business.js"></script>
@@ -44,6 +62,7 @@
 <script src="data/05-project-team-lead.js"></script>
 <script src="data/06-achievements-numbers.js"></script>
 <script src="data/07-communication-phrases.js"></script>
+<script src="sync.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
