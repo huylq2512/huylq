@@ -45,5 +45,4 @@ consist (of)|Bao gồm
 convert|Chuyển đổi
 reliability|Sự có thể tin cậy được
 multi-task|Đa nhiệm
-`.trim().split('
-')});
+`.trim().split('\n')});

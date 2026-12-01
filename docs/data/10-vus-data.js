@@ -35,5 +35,4 @@ curve|Đường cong
 plotter|Thiết bị đánh dấu; máy vẽ
 tactile|Thuộc về xúc giác
 virtual|Ảo
-`.trim().split('
-')});
+`.trim().split('\n')});

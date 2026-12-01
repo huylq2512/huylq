@@ -11,5 +11,4 @@ enterprise|Tập đoàn, công ty
 trend|Xu hướng
 replace|Thay thế
 instruction|Chỉ dẫn, lệnh
-`.trim().split('
-')});
+`.trim().split('\n')});

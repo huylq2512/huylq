@@ -40,5 +40,4 @@ spin|Quay
 thermal|Nhiệt
 translucent|Trong mờ
 configuration|Cấu hình
-`.trim().split('
-')});
+`.trim().split('\n')});
