@@ -78,3 +78,4 @@ dialog input{width:100%;padding:8px 10px;margin:4px 0 14px;font:inherit;font-siz
   .cell{font-size:17px;padding:16px 12px 12px}
   .actions{margin-left:0}
 }
+.plan{margin-top:6px;font-size:13.5px;color:var(--muted)}

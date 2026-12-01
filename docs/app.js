@@ -12,6 +12,9 @@
   }));
   const total = groups.reduce((n, g) => n + g.words.length, 0);
 
+  const validKeys = new Set(groups.flatMap(g => g.words.map(w => w.key)));
+  const STUDY_DAYS = 48;
+
   let known = load();
   let filter = 'all';
   let query = '';
@@ -25,9 +28,14 @@
     return e;
   };
 
+  // Progress saved before the list was trimmed may name words that no longer exist.
+  function onlyValid(keys) {
+    return new Set(keys.filter(k => validKeys.has(k)));
+  }
+
   function load() {
     try {
-      return new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
+      return onlyValid(JSON.parse(localStorage.getItem(KEY) || '[]'));
     } catch {
       return new Set();
     }
@@ -103,6 +111,10 @@
     $('overall-total').textContent = total;
     $('overall-pct').textContent = `(${Math.round((k / total) * 100)}%)`;
     $('overall-bar').style.width = `${(k / total) * 100}%`;
+    const todo = total - k;
+    $('plan').textContent = todo
+      ? `Còn ${todo} từ cần học ≈ ${Math.ceil(todo / STUDY_DAYS)} từ/ngày (${STUDY_DAYS} ngày học)`
+      : 'Đã biết hết, chuyển sang ôn và luyện nói.';
     document.querySelectorAll('.group').forEach(sec => {
       const g = groups.find(x => x.id === sec.dataset.group);
       sec.querySelector('h2 small').textContent = `${count(g.words)} / ${g.words.length}`;
@@ -163,7 +175,7 @@
     try {
       const data = JSON.parse(await f.text());
       if (!Array.isArray(data)) throw new Error('bad format');
-      known = new Set(data.filter(x => typeof x === 'string'));
+      known = onlyValid(data);
       persist();
       renderGroups();
     } catch {
@@ -191,10 +203,10 @@
     const remote = await Sync.pull();
     if (!remote) return;
     if (Sync.isDirty()) {
-      remote.forEach(k => known.add(k));
+      onlyValid([...remote]).forEach(k => known.add(k));
       persist();
     } else {
-      known = new Set(remote);
+      known = onlyValid(remote);
       save();
     }
     renderGroups();
