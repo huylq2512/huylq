@@ -10,6 +10,8 @@
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:'Source Serif 4','Source Serif Pro',Georgia,'Times New Roman',serif}
 main{max-width:1040px;margin:0 auto;padding:32px 16px 80px}
+.pagenav{margin:0 0 10px;font-size:14px;color:var(--muted)}
+.pagenav a{color:var(--ink)}
 h1{font-size:28px;margin:0 0 6px;font-weight:600}
 .lead{margin:0 0 20px;color:var(--muted);font-size:15px}
 .overall{display:flex;align-items:center;gap:16px;margin-bottom:24px}

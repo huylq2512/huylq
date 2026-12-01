@@ -1,0 +1,47 @@
+(window.TENSES ||= []).push({
+  id: 'near-future',
+  name: 'Near Future',
+  vi: 'Thì tương lai gần (be going to)',
+  summary: 'Dùng với be going to cho dự định đã có từ trước khi nói, hoặc dự đoán có bằng chứng ngay trước mắt. Hợp để nói về kế hoạch nghề nghiệp của bạn.',
+  formula: [
+    ['Khẳng định', 'S + am/is/are + going to + V', 'I am (I\'m) going to learn Kubernetes.'],
+    ['Phủ định', 'S + am/is/are + not + going to + V', 'We are not (aren\'t) going to change the design.'],
+    ['Nghi vấn', 'Am/Is/Are + S + going to + V?', 'Are you going to attend the workshop?'],
+  ],
+  uses: [
+    { t: 'Dự định, kế hoạch đã quyết định trước khi nói', ex: 'I have decided. I am going to apply for the Team Lead position.' },
+    { t: 'Dự đoán dựa trên bằng chứng nhìn thấy ngay bây giờ', ex: 'Look at the logs! The server is going to crash.' },
+    { t: 'Việc sắp xảy ra trong tương lai gần', ex: 'We are going to deploy the new version tonight.' },
+  ],
+  signals: ['tomorrow', 'tonight', 'next month', 'soon', 'in two weeks', 'Look at…!', 'I have decided…'],
+  rules: [
+    'Dùng am / is / are tùy chủ ngữ (I am, he / she / it is, you / we / they are), sau going to là động từ nguyên mẫu.',
+    'Viết tắt: I\'m going to, she\'s going to, we\'re going to. Phủ định: I\'m not going to, he isn\'t going to.',
+    'will: quyết định tức thời, dự đoán theo ý kiến. be going to: kế hoạch đã có sẵn, dự đoán có bằng chứng.',
+    'Với động từ go và come, thường dùng dạng tiếp diễn thay vì going to go: I\'m going to Hanoi tomorrow.',
+  ],
+  mistakes: [
+    { wrong: 'I going to learn English.', right: 'I am going to learn English.' },
+    { wrong: 'I am going to learning English.', right: 'I am going to learn English.' },
+    { wrong: 'She is going to starts a project.', right: 'She is going to start a project.' },
+    { wrong: 'I will to go to the workshop.', right: 'I am going to go to the workshop. / I\'m going to the workshop.' },
+  ],
+  examples: [
+    ['I am going to study English every day for the next two months.', 'Tôi sẽ học tiếng Anh mỗi ngày trong hai tháng tới.'],
+    ['We are going to deploy the new version tonight.', 'Tối nay chúng tôi sẽ triển khai bản mới.'],
+    ['I\'m going to improve my leadership skills in the next two years.', 'Tôi dự định nâng cao kỹ năng lãnh đạo trong hai năm tới.'],
+    ['Look at the logs! The disk is going to be full.', 'Xem log kìa! Ổ đĩa sắp đầy rồi.'],
+  ],
+  exercises: [
+    { id: 'nf1', q: 'I ___ (learn) English every day from tomorrow. I\'ve decided.', a: ['am going to learn'], e: 'Đã quyết định từ trước → am going to + động từ nguyên mẫu.' },
+    { id: 'nf2', q: 'Look at the sky! It ___ (rain).', a: ['is going to rain', '\'s going to rain'], e: 'Có bằng chứng ngay trước mắt (nhìn bầu trời) → is going to rain.' },
+    { id: 'nf3', q: 'We ___ (not / change) the database design.', a: ['are not going to change'], e: 'Phủ định: are not (aren\'t) going to + động từ nguyên mẫu.' },
+    { id: 'nf4', q: '___ you going to attend the workshop next week?', a: ['Are'], e: 'Câu hỏi với you dùng Are + S + going to + V.' },
+    { id: 'nf5', q: 'She ___ (start) a new project next month.', a: ['is going to start', '\'s going to start'], e: 'Kế hoạch có sẵn, chủ ngữ she → is going to start.' },
+    { id: 'nf6', q: 'They ___ (deploy) the new version tonight. It\'s all planned.', a: ['are going to deploy'], e: '"It\'s all planned" → kế hoạch đã có → are going to deploy.' },
+    { id: 'nf7', q: 'I\'ve decided. I ___ apply for the Team Lead position.', o: ['am going to', 'will', 'apply', 'am apply'], a: 0, e: 'Đã quyết định trước khi nói → am going to.' },
+    { id: 'nf8', q: 'Look at the logs! The server ___ crash.', o: ['will', 'is going to', 'crashes', 'crashed'], a: 1, e: 'Dự đoán có bằng chứng (nhìn log) → is going to crash.' },
+    { id: 'nf9', q: 'Câu nào đúng?', o: ['I\'m going to learn.', 'I going to learn.', 'I\'m going to learning.', 'I\'m go to learn.'], a: 0, e: 'Cấu trúc đầy đủ: am + going to + động từ nguyên mẫu.' },
+    { id: 'nf10', q: 'Câu nào nói về kế hoạch đã có TRƯỚC khi nói?', o: ['I\'ll take it.', 'I\'m going to take a leave next week.', 'He will probably come.', 'I think it will be fine.'], a: 1, e: 'be going to diễn tả kế hoạch đã có sẵn. Các câu còn lại là quyết định tức thời hoặc dự đoán theo ý kiến.' },
+  ],
+});

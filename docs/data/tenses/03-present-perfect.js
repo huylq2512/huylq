@@ -1,0 +1,48 @@
+(window.TENSES ||= []).push({
+  id: 'present-perfect',
+  name: 'Present Perfect',
+  vi: 'Thì hiện tại hoàn thành',
+  summary: 'Nối quá khứ với hiện tại: nói về kinh nghiệm, việc kéo dài đến nay và kết quả hiện tại. Đây là thì quan trọng nhất khi nói về kinh nghiệm làm việc trong phỏng vấn.',
+  formula: [
+    ['Khẳng định', 'S + have/has + V3 (quá khứ phân từ)', 'I have (I\'ve) worked with Odoo for four years.'],
+    ['Phủ định', 'S + have/has + not + V3', 'She has not (hasn\'t) finished the report yet.'],
+    ['Nghi vấn', 'Have/Has + S + V3?', 'Have you ever used Salesforce?'],
+  ],
+  uses: [
+    { t: 'Kinh nghiệm, không nói rõ thời điểm', ex: 'I have built several Odoo modules.' },
+    { t: 'Việc bắt đầu trong quá khứ và kéo dài đến hiện tại (for / since)', ex: 'I have worked with Python since 2022.' },
+    { t: 'Việc vừa xảy ra, kết quả còn ở hiện tại (just, already, yet)', ex: 'We have already deployed the new version.' },
+    { t: 'Thành tích, thay đổi đến nay (so far, recently)', ex: 'I have reduced the processing time from one hour to ten minutes.' },
+  ],
+  signals: ['for + khoảng thời gian', 'since + mốc thời gian', 'already', 'yet', 'just', 'ever', 'never', 'so far', 'recently', 'up to now', 'How long…?'],
+  rules: [
+    'for + khoảng thời gian (for four years, for two months). since + mốc thời gian (since 2022, since March).',
+    'already thường đứng giữa have và V3 (hoặc cuối câu khẳng định). yet dùng cuối câu phủ định và nghi vấn.',
+    'Quá khứ phân từ (V3): động từ có quy tắc thêm -ed; bất quy tắc phải học thuộc: build → built, write → written, go → gone, do → done, see → seen, lead → led, take → taken, give → given.',
+    'Nếu câu có mốc thời gian quá khứ xác định (yesterday, last year, in 2023, two years ago) thì KHÔNG dùng Present Perfect, dùng Past Simple.',
+  ],
+  mistakes: [
+    { wrong: 'I have worked there in 2023.', right: 'I worked there in 2023. (mốc xác định → Past Simple)' },
+    { wrong: 'I have worked with Odoo since four years.', right: 'I have worked with Odoo for four years.' },
+    { wrong: 'I am working with Odoo for four years.', right: 'I have worked with Odoo for four years.' },
+    { wrong: 'She has finish the task.', right: 'She has finished the task.' },
+  ],
+  examples: [
+    ['I have worked with Odoo for over four years.', 'Tôi đã làm việc với Odoo hơn bốn năm.'],
+    ['I have led a team since March 2026.', 'Tôi dẫn dắt một nhóm từ tháng 3/2026.'],
+    ['I have built a module that connects attendance machines to Odoo.', 'Tôi đã xây dựng module kết nối máy chấm công với Odoo.'],
+    ['I have not used Kubernetes yet, but I am willing to learn.', 'Tôi chưa dùng Kubernetes, nhưng sẵn sàng học.'],
+  ],
+  exercises: [
+    { id: 'pp1', q: 'I ___ (work) with Odoo for four years.', a: ['have worked'], e: '"for four years": việc kéo dài đến nay → have + worked.' },
+    { id: 'pp2', q: 'She ___ (not / finish) the report yet.', a: ['has not finished'], e: 'Phủ định với she: has not (hasn\'t) + V3. "yet" đứng cuối câu phủ định.' },
+    { id: 'pp3', q: '___ you ever used Salesforce?', a: ['Have'], e: 'Câu hỏi với you dùng Have. "ever" hỏi về kinh nghiệm từ trước đến nay.' },
+    { id: 'pp4', q: 'We ___ (deploy) the new version already.', a: ['have deployed'], e: '"already" cho thấy việc vừa xong, kết quả còn ở hiện tại → have deployed.' },
+    { id: 'pp5', q: 'He ___ (live) in Hanoi since 2022.', a: ['has lived', '\'s lived'], e: '"since 2022" + chủ ngữ he → has lived.' },
+    { id: 'pp6', q: 'I ___ (reduce) the processing time from one hour to ten minutes.', a: ['have reduced'], e: 'Nói về thành tích và kết quả đến hiện tại, không có mốc thời gian cụ thể → have reduced.' },
+    { id: 'pp7', q: 'I have worked here ___ 2023.', o: ['since', 'for', 'ago', 'in'], a: 0, e: '2023 là một mốc thời gian nên dùng since.' },
+    { id: 'pp8', q: 'I have worked here ___ three years.', o: ['for', 'since', 'ago', 'at'], a: 0, e: '"three years" là khoảng thời gian nên dùng for.' },
+    { id: 'pp9', q: 'Câu nào đúng?', o: ['I have visited Da Nang last year.', 'I visited Da Nang last year.', 'I have visit Da Nang.', 'I am visited Da Nang last year.'], a: 1, e: '"last year" là mốc quá khứ xác định → dùng Past Simple, không dùng Present Perfect.' },
+    { id: 'pp10', q: 'Have you finished the task ___?', o: ['yet', 'ago', 'last week', 'yesterday'], a: 0, e: '"yet" dùng trong câu hỏi và phủ định của Present Perfect.' },
+  ],
+});

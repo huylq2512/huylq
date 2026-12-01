@@ -1,0 +1,48 @@
+(window.TENSES ||= []).push({
+  id: 'past-simple',
+  name: 'Past Simple',
+  vi: 'Thì quá khứ đơn',
+  summary: 'Dùng cho việc đã xảy ra và kết thúc tại một thời điểm xác định trong quá khứ. Bạn dùng thì này để kể quá trình làm việc: công ty cũ, dự án đã xong, việc bạn đã làm.',
+  formula: [
+    ['Khẳng định', 'S + V2 (V-ed hoặc bất quy tắc)', 'I joined Mate Technology in 2023.'],
+    ['Phủ định', 'S + did not + V (nguyên mẫu)', 'We did not (didn\'t) finish on time.'],
+    ['Nghi vấn', 'Did + S + V (nguyên mẫu)?', 'Did you build the module alone?'],
+  ],
+  uses: [
+    { t: 'Việc đã xong ở thời điểm xác định trong quá khứ', ex: 'I upgraded the system from Odoo 14 to 15 in 2023.' },
+    { t: 'Chuỗi hành động nối tiếp trong quá khứ', ex: 'I found the bug, fixed it and deployed the patch.' },
+    { t: 'Thói quen hoặc trạng thái trong quá khứ (nay không còn)', ex: 'I worked at Viindoo for nine months.' },
+    { t: 'Kể chuyện, trả lời câu hỏi theo mô hình STAR', ex: 'The deadline was tight, so I split the task into smaller parts.' },
+  ],
+  signals: ['yesterday', 'last week / month / year', 'two years ago', 'in 2023', 'when I was…', 'then', 'in the past'],
+  rules: [
+    'Động từ có quy tắc: thêm -ed (work → worked); tận cùng -e chỉ thêm -d (deploy → deployed; use → used).',
+    'Phụ âm + y → đổi y thành -ied (study → studied). Nguyên tắc gấp đôi phụ âm như V-ing (stop → stopped).',
+    'Bất quy tắc phải học thuộc: build → built, write → wrote, go → went, lead → led, do → did, make → made, take → took, give → gave, find → found, begin → began, choose → chose, send → sent, think → thought, teach → taught, know → knew, see → saw.',
+    'Phủ định và nghi vấn đã có did nên động từ chính về nguyên mẫu: did not build, Did you go?',
+  ],
+  mistakes: [
+    { wrong: 'I builded the module.', right: 'I built the module.' },
+    { wrong: 'Did you went to the meeting?', right: 'Did you go to the meeting?' },
+    { wrong: 'I didn\'t built it.', right: 'I didn\'t build it.' },
+    { wrong: 'I have joined Mate in 2023.', right: 'I joined Mate in 2023.' },
+  ],
+  examples: [
+    ['I joined Mate Technology in August 2023.', 'Tôi vào Mate Technology tháng 8/2023.'],
+    ['I built a module that connects attendance machines to Odoo.', 'Tôi đã xây dựng module kết nối máy chấm công với Odoo.'],
+    ['We upgraded the product from Odoo 14 to 15.', 'Chúng tôi nâng cấp sản phẩm từ Odoo 14 lên 15.'],
+    ['I did not (didn\'t) know Salesforce at first, so I read the API documents.', 'Ban đầu tôi chưa biết Salesforce nên đã đọc tài liệu API.'],
+  ],
+  exercises: [
+    { id: 'pa1', q: 'I ___ (join) Mate Technology in 2023.', a: ['joined'], e: '"in 2023" là mốc quá khứ xác định. Join có quy tắc → joined.' },
+    { id: 'pa2', q: 'She ___ (build) the attendance module last year.', a: ['built'], e: 'Build là động từ bất quy tắc: build → built.' },
+    { id: 'pa3', q: 'We ___ (not / finish) the project on time.', a: ['did not finish'], e: 'Phủ định: did not (didn\'t) + động từ nguyên mẫu → did not finish.' },
+    { id: 'pa4', q: '___ you go to the meeting yesterday?', a: ['Did'], e: 'Câu hỏi quá khứ dùng Did + động từ nguyên mẫu.' },
+    { id: 'pa5', q: 'He ___ (write) the user manual two weeks ago.', a: ['wrote'], e: 'Write → wrote. "two weeks ago" là mốc quá khứ xác định.' },
+    { id: 'pa6', q: 'They ___ (upgrade) the system from Odoo 14 to 15.', a: ['upgraded'], e: 'Upgrade tận cùng -e chỉ thêm -d: upgraded.' },
+    { id: 'pa7', q: 'Câu nào đúng?', o: ['Did you went to the office?', 'Did you go to the office?', 'Do you went to the office?', 'You did went to the office?'], a: 1, e: 'Sau Did, động từ về nguyên mẫu: Did you go.' },
+    { id: 'pa8', q: 'Quá khứ của "lead" là gì?', o: ['led', 'leaded', 'lead', 'leed'], a: 0, e: 'Lead → led (bất quy tắc).' },
+    { id: 'pa9', q: 'When ___ you start working at Bac Ha?', o: ['did', 'do', 'have', 'are'], a: 0, e: 'Hỏi về thời điểm trong quá khứ dùng Did.' },
+    { id: 'pa10', q: 'Cụm nào đi với Past Simple?', o: ['two years ago', 'since 2020', 'so far', 'yet'], a: 0, e: '"ago" chỉ mốc quá khứ xác định. since / so far / yet đi với Present Perfect.' },
+  ],
+});

@@ -1,0 +1,48 @@
+(window.TENSES ||= []).push({
+  id: 'simple-future',
+  name: 'Simple Future',
+  vi: 'Thì tương lai đơn',
+  summary: 'Dùng với will cho quyết định tức thời, dự đoán, lời hứa và đề nghị. Hay dùng ở cuối buổi phỏng vấn khi nói về những gì bạn sẽ đóng góp.',
+  formula: [
+    ['Khẳng định', 'S + will + V', 'I will (I\'ll) join the team in January.'],
+    ['Phủ định', 'S + will not (won\'t) + V', 'I will not (won\'t) forget to send the report.'],
+    ['Nghi vấn', 'Will + S + V?', 'Will you help me with this bug?'],
+  ],
+  uses: [
+    { t: 'Quyết định tức thời ngay lúc nói', ex: 'The phone is ringing. I\'ll answer it.' },
+    { t: 'Dự đoán dựa trên ý kiến, cảm nhận (I think, probably, maybe)', ex: 'I think the AI platform will save a lot of time.' },
+    { t: 'Lời hứa, lời đề nghị, lời mời', ex: 'I promise I will finish it by Friday.' },
+    { t: 'Sự việc chắc chắn sẽ xảy ra trong tương lai', ex: 'I will be 30 next year.' },
+  ],
+  signals: ['tomorrow', 'next week / month', 'soon', 'in 2027', 'I think', 'probably', 'perhaps', 'I promise'],
+  rules: [
+    'will đi với mọi chủ ngữ và sau will là động từ nguyên mẫu, không thêm to, -s hay -ing (will join, không phải will to join).',
+    'Viết tắt: I will = I\'ll, will not = won\'t.',
+    'will = quyết định tức thời hoặc dự đoán theo ý kiến. Kế hoạch đã có sẵn hoặc dự đoán có bằng chứng thì dùng be going to (bài sau).',
+    'Trong mệnh đề thời gian với when / if / as soon as, dùng hiện tại đơn, không dùng will: When I finish, I will call you.',
+  ],
+  mistakes: [
+    { wrong: 'I will to join the team.', right: 'I will join the team.' },
+    { wrong: 'I will joining the team.', right: 'I will join the team.' },
+    { wrong: 'She will joins us.', right: 'She will join us.' },
+    { wrong: 'If it will rain, we will stay.', right: 'If it rains, we will stay.' },
+  ],
+  examples: [
+    ['I will contribute my Odoo and Python experience to your team.', 'Tôi sẽ đóng góp kinh nghiệm Odoo và Python cho nhóm.'],
+    ['I think this tool will help the team find problems sooner.', 'Tôi nghĩ công cụ này sẽ giúp nhóm phát hiện sự cố sớm hơn.'],
+    ['I will not (won\'t) stop learning new technologies.', 'Tôi sẽ không ngừng học công nghệ mới.'],
+    ['Will I work on new projects in this role?', 'Ở vị trí này tôi có làm các dự án mới không?'],
+  ],
+  exercises: [
+    { id: 'sf1', q: 'I think the AI platform ___ (save) a lot of time.', a: ['will save'], e: '"I think" → dự đoán theo ý kiến, dùng will + động từ nguyên mẫu.' },
+    { id: 'sf2', q: 'I ___ (not / forget) to send the report.', a: ['will not forget'], e: 'Phủ định: will not (won\'t) + động từ nguyên mẫu.' },
+    { id: 'sf3', q: '___ you help me with this bug?', a: ['Will'], e: 'Lời nhờ vả, đề nghị dùng Will you…?' },
+    { id: 'sf4', q: 'Wait, I ___ (open) the door for you.', a: ['will open'], e: 'Quyết định tức thời ngay lúc nói → will open (I\'ll open).' },
+    { id: 'sf5', q: 'Don\'t worry. I ___ (call) the client for you.', a: ['will call'], e: 'Lời đề nghị giúp đỡ → will call.' },
+    { id: 'sf6', q: 'I\'m sure he ___ (pass) the interview.', a: ['will pass'], e: 'Dự đoán theo cảm nhận cá nhân → will pass.' },
+    { id: 'sf7', q: 'The phone is ringing. — I ___ answer it.', o: ['will', 'am going to', 'am answering', 'answer'], a: 0, e: 'Quyết định tức thời (vừa nghĩ ra lúc nói) dùng will.' },
+    { id: 'sf8', q: 'I promise I ___ finish it by Friday.', o: ['will', 'am finishing', 'finish', 'finished'], a: 0, e: 'Lời hứa dùng will.' },
+    { id: 'sf9', q: 'Câu nào đúng?', o: ['I will to join the team.', 'I will joining the team.', 'I will join the team.', 'I will joins the team.'], a: 2, e: 'Sau will là động từ nguyên mẫu không có to: will join.' },
+    { id: 'sf10', q: 'I think it ___ rain tomorrow.', o: ['will', 'is raining', 'rained', 'rains'], a: 0, e: '"I think" + dự đoán theo ý kiến → will rain.' },
+  ],
+});

@@ -1,5 +1,6 @@
 (() => {
   const KEY = 'interview-vocab-known-v1';
+  const Sync = createSync('progress.json', 'interview-vocab-dirty');
   const groups = window.VOCAB.map(g => ({
     id: g.id,
     name: g.name,
@@ -176,30 +177,14 @@
     renderGroups();
   };
 
-  const STATUS = {
-    local: 'Chỉ lưu trên máy này',
-    loading: 'Đang tải từ GitHub…',
-    pending: 'Chờ lưu…',
-    saving: 'Đang lưu lên GitHub…',
-    synced: '✓ Đã đồng bộ GitHub',
-    error: 'Lỗi đồng bộ',
-  };
-  Sync.onStatus((state, msg) => {
-    const s = $('sync-status');
-    s.textContent = STATUS[state] + (state === 'error' && msg ? ` (${msg})` : '');
-    s.classList.toggle('error', state === 'error');
+  mountSyncUi(Sync, {
+    statusEl: $('sync-status'),
+    buttonEl: $('sync'),
+    onConnect: () => {
+      if (known.size) Sync.markDirty(); // first connect: merge this device's ticks instead of overwriting them
+      pullRemote();
+    },
   });
-
-  const dialog = $('sync-dialog');
-  $('sync').onclick = () => { $('token-input').value = ''; dialog.showModal(); };
-  $('token-save').onclick = () => {
-    const t = $('token-input').value.trim();
-    if (!t) return;
-    Sync.setToken(t);
-    if (known.size) Sync.markDirty(); // first connect: merge this device's ticks instead of overwriting them
-    pullRemote();
-  };
-  $('token-clear').onclick = () => Sync.clearToken();
 
   // Remote wins; if this device has unsynced ticks, keep them too and push the union.
   async function pullRemote() {

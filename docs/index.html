@@ -9,6 +9,7 @@
 <body>
 <main>
   <header>
+    <p class="pagenav"><b>Từ vựng</b> · <a href="tenses.html">Ngữ pháp 6 thì →</a></p>
     <h1>Từ vựng phỏng vấn tiếng Anh</h1>
     <p class="lead">Bấm vào từ bạn đã nhớ. Tiến độ được lưu ngay trên trình duyệt này.</p>
     <div class="overall">
@@ -39,22 +40,6 @@
   <section id="groups"></section>
 </main>
 
-<dialog id="sync-dialog">
-  <form method="dialog">
-    <h3>Đồng bộ tiến độ qua GitHub</h3>
-    <p>Tiến độ được lưu vào file <code>progress.json</code> (nhánh <code>progress</code>) nên mở trên thiết bị nào cũng thấy.
-       Mỗi thiết bị chỉ cần nhập token một lần.</p>
-    <p class="hint">Tạo token tại GitHub → Settings → Developer settings → Fine-grained tokens:
-       chỉ chọn repo <b>huylq2512/huylq</b>, quyền <b>Contents: Read and write</b>.</p>
-    <input id="token-input" type="password" placeholder="github_pat_…" autocomplete="off">
-    <div class="dlg-actions">
-      <button id="token-save" value="save">Lưu & đồng bộ</button>
-      <button id="token-clear" value="clear" class="danger">Ngắt kết nối</button>
-      <button value="close">Đóng</button>
-    </div>
-  </form>
-</dialog>
-
 <script src="data/01-intro-career.js"></script>
 <script src="data/02-software-backend.js"></script>
 <script src="data/03-odoo-erp-business.js"></script>
@@ -63,6 +48,7 @@
 <script src="data/06-achievements-numbers.js"></script>
 <script src="data/07-communication-phrases.js"></script>
 <script src="sync.js"></script>
+<script src="sync-ui.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

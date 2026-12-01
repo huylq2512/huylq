@@ -1,10 +1,10 @@
-// Stores progress as progress.json on the `progress` branch via the GitHub Contents API.
+// Stores a page's progress as a JSON file on the `progress` branch via the GitHub Contents API.
 // The branch is separate from `main`, so saving never triggers a Pages rebuild.
-window.Sync = (() => {
-  const OWNER = 'huylq2512', REPO = 'huylq', BRANCH = 'progress', PATH = 'progress.json';
+// Each page passes its own file path and dirty flag; the access token is shared across pages.
+window.createSync = (PATH, DIRTY_KEY) => {
+  const OWNER = 'huylq2512', REPO = 'huylq', BRANCH = 'progress';
   const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}`;
   const TOKEN_KEY = 'interview-vocab-gh-token';
-  const DIRTY_KEY = 'interview-vocab-dirty';
   const DEBOUNCE_MS = 1500;
 
   let sha = null;
@@ -112,4 +112,4 @@ window.Sync = (() => {
       timer = setTimeout(flush, DEBOUNCE_MS);
     },
   };
-})();
+};

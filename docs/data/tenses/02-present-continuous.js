@@ -1,0 +1,48 @@
+(window.TENSES ||= []).push({
+  id: 'present-continuous',
+  name: 'Present Continuous',
+  vi: 'Thì hiện tại tiếp diễn',
+  summary: 'Dùng cho việc đang xảy ra ngay lúc nói, hoặc đang diễn ra trong giai đoạn hiện tại. Rất hữu ích khi nói về các dự án bạn đang làm.',
+  formula: [
+    ['Khẳng định', 'S + am/is/are + V-ing', 'I am (I\'m) building an AI platform.'],
+    ['Phủ định', 'S + am/is/are + not + V-ing', 'We are not (aren\'t) using the old version.'],
+    ['Nghi vấn', 'Am/Is/Are + S + V-ing?', 'Are you working on the Salesforce project?'],
+  ],
+  uses: [
+    { t: 'Việc đang xảy ra ngay lúc nói', ex: 'Be quiet, the team is giving a demo.' },
+    { t: 'Việc đang diễn ra trong giai đoạn hiện tại (chưa chắc ngay lúc nói)', ex: 'I am preparing for an interview these days.' },
+    { t: 'Kế hoạch đã sắp xếp chắc chắn trong tương lai gần', ex: 'We are meeting the client tomorrow morning.' },
+    { t: 'Phàn nàn về việc lặp lại gây khó chịu (đi với always)', ex: 'He is always changing the requirements!' },
+  ],
+  signals: ['now', 'right now', 'at the moment', 'currently', 'these days', 'this week', 'Look!', 'Listen!'],
+  rules: [
+    'Động từ tận cùng -e câm: bỏ e rồi thêm -ing (make → making, write → writing).',
+    'Động từ 1 âm tiết dạng phụ âm - nguyên âm - phụ âm: gấp đôi phụ âm cuối (run → running, stop → stopping).',
+    'Động từ tận cùng -ie: đổi ie thành y rồi thêm -ing (lie → lying).',
+    'Không dùng với động từ chỉ trạng thái: know, like, love, want, need, understand, believe, belong, have (sở hữu). Dùng Present Simple: I know the answer.',
+  ],
+  mistakes: [
+    { wrong: 'I am knowing the answer.', right: 'I know the answer.' },
+    { wrong: 'She working now.', right: 'She is working now.' },
+    { wrong: 'They are use the old system.', right: 'They are using the old system.' },
+    { wrong: 'I am wanting a new laptop.', right: 'I want a new laptop.' },
+  ],
+  examples: [
+    ['I am leading two projects right now.', 'Hiện tại tôi đang dẫn dắt hai dự án.'],
+    ['We are building a warehouse system for a pharmaceutical company.', 'Chúng tôi đang xây dựng hệ thống kho cho một công ty dược.'],
+    ['The server is running out of memory!', 'Máy chủ đang hết bộ nhớ!'],
+    ['I am learning English every day to prepare for the interview.', 'Tôi đang học tiếng Anh mỗi ngày để chuẩn bị phỏng vấn.'],
+  ],
+  exercises: [
+    { id: 'pc1', q: 'I ___ (build) an AI platform for Odoo at the moment.', a: ['am building'], e: '"at the moment" → hiện tại tiếp diễn: am + building.' },
+    { id: 'pc2', q: 'Look! The server ___ (run) out of memory.', a: ['is running out', '\'s running out'], e: '"Look!" báo hiệu việc đang xảy ra. Run → running (gấp đôi n).' },
+    { id: 'pc3', q: 'They ___ (not / use) the old version these days.', a: ['are not using'], e: 'Phủ định với they: are not (aren\'t) + V-ing.' },
+    { id: 'pc4', q: '___ you working on the Salesforce project this week?', a: ['Are'], e: 'Câu hỏi với you dùng Are.' },
+    { id: 'pc5', q: 'We ___ (meet) the client tomorrow morning. It\'s all arranged.', a: ['are meeting'], e: 'Kế hoạch đã sắp xếp chắc chắn cho tương lai gần dùng hiện tại tiếp diễn.' },
+    { id: 'pc6', q: 'He ___ (make) a report now.', a: ['is making', '\'s making'], e: 'Make bỏ e rồi thêm -ing: making.' },
+    { id: 'pc7', q: 'Động từ nào thường KHÔNG dùng ở thì tiếp diễn?', o: ['build', 'know', 'run', 'write'], a: 1, e: '"know" là động từ chỉ trạng thái, dùng Present Simple: I know.' },
+    { id: 'pc8', q: 'She ___ for the deadline right now.', o: ['prepare', 'is preparing', 'prepares', 'has prepare'], a: 1, e: '"right now" → is preparing.' },
+    { id: 'pc9', q: 'Dạng V-ing đúng của "stop" là gì?', o: ['stopping', 'stoping', 'stopeing', 'stoppping'], a: 0, e: 'Stop là phụ âm - nguyên âm - phụ âm nên gấp đôi p: stopping.' },
+    { id: 'pc10', q: 'I ___ English these days to prepare for an interview.', o: ['study', 'am studying', 'studied', 'will study'], a: 1, e: '"these days" chỉ giai đoạn hiện tại đang diễn ra → am studying.' },
+  ],
+});
