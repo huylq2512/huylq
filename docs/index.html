@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Từ vựng phỏng vấn</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Từ vựng phỏng vấn tiếng Anh</h1>
+    <p class="lead">Bấm vào từ bạn đã nhớ. Tiến độ được lưu ngay trên trình duyệt này.</p>
+    <div class="overall">
+      <div class="bar"><span id="overall-bar"></span></div>
+      <div class="count"><b id="overall-known">0</b> / <span id="overall-total">0</span> từ <span id="overall-pct">0%</span></div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Tìm từ hoặc nghĩa…" aria-label="Tìm từ">
+    <div class="seg" id="filter" role="group" aria-label="Lọc">
+      <button data-f="all" class="on">Tất cả</button>
+      <button data-f="todo">Chưa nhớ</button>
+      <button data-f="done">Đã nhớ</button>
+    </div>
+    <label class="check"><input id="show-meaning" type="checkbox"> Hiện nghĩa</label>
+    <div class="actions">
+      <button id="export">Xuất</button>
+      <button id="import">Nhập</button>
+      <button id="reset" class="danger">Xóa hết</button>
+      <input id="import-file" type="file" accept="application/json" hidden>
+    </div>
+  </div>
+
+  <nav id="tabs" aria-label="Nhóm từ vựng"></nav>
+  <section id="groups"></section>
+</main>
+
+<script src="data/01-intro-career.js"></script>
+<script src="data/02-software-backend.js"></script>
+<script src="data/03-odoo-erp-business.js"></script>
+<script src="data/04-ai-integration.js"></script>
+<script src="data/05-project-team-lead.js"></script>
+<script src="data/06-achievements-numbers.js"></script>
+<script src="data/07-communication-phrases.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
