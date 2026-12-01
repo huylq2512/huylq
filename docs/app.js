@@ -15,6 +15,7 @@
   const validKeys = new Set(groups.flatMap(g => g.words.map(w => w.key)));
   const STUDY_DAYS = 48;
 
+  document.getElementById('lead-total').textContent = total;
   let known = load();
   let filter = 'all';
   let query = '';
