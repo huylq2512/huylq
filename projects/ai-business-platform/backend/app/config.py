@@ -63,6 +63,11 @@ class Settings(BaseSettings):
     ai_embedding_dimensions: int = 1536  # the pgvector column is created with this size
     ai_timeout_seconds: float = Field(default=60.0, gt=0)
     ai_max_retries: int = Field(default=2, ge=0, le=5)
+    # Optional temporary override for Discuss only; extraction/RAG keep AI_PROVIDER.
+    odoo_chat_provider: Literal["inherit", "deepseek_gwai"] = "inherit"
+    odoo_chat_api_key: str | None = None
+    odoo_chat_base_url: str = "https://1gw.gwai.cloud"
+    odoo_chat_model: str = "deepseek-v4-pro"
     # JSON: {"model-name": {"input_per_1m": 2.5, "output_per_1m": 10.0}} in USD. Prices change, so
     # they are configuration; without an entry the cost of a call is stored as unknown (NULL).
     ai_model_prices: dict[str, dict[str, float]] = Field(default_factory=dict)

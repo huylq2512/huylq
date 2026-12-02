@@ -84,3 +84,19 @@ def build_provider(settings: Settings) -> AIProvider:
         )
         return CompositeProvider(claude, _embedder(settings))  # type: ignore[return-value]
     return _unavailable("AI features are disabled (AI_PROVIDER=none)")
+
+
+def build_odoo_chat_provider(settings: Settings, default: AIProvider) -> AIProvider:
+    """GWAI uses Anthropic Messages; reuse that adapter without changing other AI flows."""
+    if settings.odoo_chat_provider == "inherit":
+        return default
+    if not settings.odoo_chat_api_key:
+        return _unavailable("Odoo chat is not configured (ODOO_CHAT_API_KEY is not set)")
+    provider = ClaudeProvider(
+        settings.odoo_chat_api_key,
+        base_url=settings.odoo_chat_base_url,
+        model=settings.odoo_chat_model,
+        timeout=min(settings.ai_timeout_seconds, 25), max_retries=0,
+    )
+    provider.name = "deepseek-gwai"
+    return provider  # type: ignore[return-value]

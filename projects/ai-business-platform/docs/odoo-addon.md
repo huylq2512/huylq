@@ -34,9 +34,9 @@ question/answer pairs from the same user and company context.
 The message hook only enqueues an `ai.chat.request` and acknowledges the question.
 It triggers the native cron immediately; the one-minute schedule is a fallback.
 The worker calls the existing FastAPI provider through the HMAC-signed
-`POST /api/v1/odoo-integration/chat/turn`. The same AI provider setting used by
-the platform applies; there is no model API key in the browser and no extra
-platform login required for Discuss users.
+`POST /api/v1/odoo-integration/chat/turn`. By default Discuss inherits the platform
+provider. An optional override selects DeepSeek via GWAI for Discuss only;
+there is no model API key in the browser and no extra platform login required.
 
 The backend supplies read-only tool schemas from the existing registry. Odoo
 validates the allowlist again and executes lookups with `with_user(sender)` and
@@ -53,6 +53,36 @@ Five questions per minute per user and six model/tool steps per question bound
 the workload. Each model turn has a 25-second deadline; Discuss does not retry
 HTTP calls on top of the model SDK's retries. A permission/provider failure is
 posted as a visible reply, so an overloaded provider does not leave chat hanging.
+
+### Temporary DeepSeek override for Discuss
+
+Set these in the platform's local `.env` (keep Gemini's existing variables):
+
+```dotenv
+AI_PROVIDER=gemini
+ODOO_CHAT_PROVIDER=deepseek_gwai
+ODOO_CHAT_API_KEY=<key issued by GWAI>
+ODOO_CHAT_BASE_URL=https://1gw.gwai.cloud
+ODOO_CHAT_MODEL=deepseek-v4-pro
+```
+
+The gateway speaks Anthropic Messages (`/v1/messages`), so the existing Messages
+adapter handles tool calls and results. Usage records identify it as `deepseek-gwai`.
+Extraction, embeddings, RAG and the platform agent/MCP continue using `AI_PROVIDER`.
+An invalid/missing override key reports a failure; it does not silently fall back.
+
+Rebuild/recreate the backend after changing code/environment:
+
+```bash
+docker compose --env-file .env -f infrastructure/docker-compose.yml up -d --build backend
+```
+
+To return Discuss to Gemini, set `ODOO_CHAT_PROVIDER=inherit` and recreate the
+backend. No Odoo database migration or chat-history reset is needed.
+
+Verified on **2026-12-02 at 14:45 (UTC+07:00)**: a real Discuss question about
+Office Chair completed two GWAI turns with HTTP 200 and displayed two products
+and list prices in the native chat. Gemini configuration was retained.
 
 ### Connection settings
 

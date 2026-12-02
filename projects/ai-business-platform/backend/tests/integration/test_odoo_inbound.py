@@ -45,6 +45,8 @@ def stack(api_client):
     state.settings = state.settings.model_copy(update={"odoo_integration_shared_secret": SECRET})
     state.provider = provider
     state.monitor = AIMonitor(state.session_factory, "fake", {})
+    state.odoo_chat_provider = provider
+    state.odoo_chat_monitor = state.monitor
     http = httpx.AsyncClient(transport=httpx.MockTransport(recorder))
     state.extraction_service = ExtractionService(
         session_factory=state.session_factory, storage=state.storage, provider=provider, monitor=state.monitor,

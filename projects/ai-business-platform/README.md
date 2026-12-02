@@ -60,7 +60,11 @@ Backend chọn provider qua `.env`: `AI_PROVIDER`, khóa tương ứng và model
 - [Sơ đồ gọi AI theo từng action Odoo](docs/diagrams/README.md).
 - [Nhật ký công việc và bàn giao theo giờ Việt Nam](docs/worklogs/2026-12-02.md).
 
-## Trạng thái kiểm thử ngày 02/12/2026
+## Cập nhật provider lúc 14:45 ngày 02/12/2026 (UTC+07:00)
+
+Chat Discuss đã tạm chuyển sang **DeepSeek `deepseek-v4-pro` qua GWAI** và trả lời thành công câu hỏi về Office Chair trên giao diện Odoo. **Gemini vẫn giữ cho extraction, embeddings, RAG và agent/MCP**. Hai lượt gọi model đều HTTP 200; 30 test unit liên quan và 16 test inbound integration đã qua. Xem [cấu hình chuyển lại Gemini](docs/odoo-addon.md#temporary-deepseek-override-for-discuss).
+
+## Trạng thái kiểm thử trước khi chuyển provider ngày 02/12/2026
 
 Addon đã qua **56 test, 0 failed, 0 errors**. Backend đã qua **16 test integration inbound** và **4 test unit cho Discuss**, cùng bộ unit đã chạy trong phiên làm việc. Đã xác nhận Odoo AI riêng với OdooBot, nhận câu hỏi và hiển thị phản hồi lỗi trên giao diện native.
 

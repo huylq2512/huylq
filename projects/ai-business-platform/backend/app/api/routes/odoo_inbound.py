@@ -127,8 +127,8 @@ async def chat_turn(
     except ValidationError:
         raise BadRequestError("Invalid Discuss chat payload") from None
     started = time.perf_counter()
-    async with request.app.state.monitor.execution("odoo_chat", None, call.request_id) as run:
-        result, usage = await discuss_turn(request.app.state.provider, data.items)
+    async with request.app.state.odoo_chat_monitor.execution("odoo_chat", None, call.request_id) as run:
+        result, usage = await discuss_turn(request.app.state.odoo_chat_provider, data.items)
         await run.add_usage(usage)
     await _log(session, call, "POST chat/turn", started)
     return result

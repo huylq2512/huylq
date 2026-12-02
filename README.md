@@ -35,7 +35,11 @@ python3 hermes.py chat
 
 Hai dự án có cấu hình provider độc lập. Cấu hình DeepSeek trong Hermes không tự đổi provider của backend Odoo AI.
 
-## Trạng thái bàn giao ngày 02/12/2026
+## Cập nhật lúc 14:45 ngày 02/12/2026 (UTC+07:00)
+
+**Chat Odoo AI đã tạm dùng DeepSeek qua GWAI và trả lời thành công trên UI cổng 8069.** Gemini giữ nguyên cho các luồng AI khác. Đặt `ODOO_CHAT_PROVIDER=inherit` và tạo lại backend để chat quay về Gemini; không mất lịch sử. Xem [hướng dẫn cấu hình](projects/ai-business-platform/docs/odoo-addon.md#temporary-deepseek-override-for-discuss).
+
+## Trạng thái bàn giao trước khi chuyển provider ngày 02/12/2026
 
 Odoo AI đã được cài vào Odoo local, nhận câu hỏi và trả thông báo qua chat native. Bộ test addon đạt **56 test, 0 lỗi**. Khi thử model thật, backend Gemini trả **HTTP 503 do quá tải**, nên chưa xác nhận được câu trả lời tra cứu thành công trên giao diện. Phần test sử dụng tiếp do người dùng thực hiện sau.
 

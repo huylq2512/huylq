@@ -17,7 +17,7 @@ from app.ai.tools.definitions import build_registry
 from mcp.server.transport_security import TransportSecuritySettings
 
 from app.mcp.server import build_mcp_server
-from app.ai.providers.factory import build_provider
+from app.ai.providers.factory import build_provider, build_odoo_chat_provider
 from app.ai.rag.service import IndexingService, KnowledgeService
 from app.api.routes import (
     agent,
@@ -77,6 +77,10 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.monitor = AIMonitor(
         app.state.session_factory, app.state.provider.name, settings.ai_model_prices
     )
+    app.state.odoo_chat_provider = build_odoo_chat_provider(settings, app.state.provider)
+    app.state.odoo_chat_monitor = AIMonitor(
+        app.state.session_factory, app.state.odoo_chat_provider.name, settings.ai_model_prices
+    )
     allowed_origins = {o.lower() for o in settings.odoo_callback_allowed_origins}
     if settings.odoo_url:
         allowed_origins.add(origin_of(settings.odoo_url))
@@ -126,6 +130,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     finally:
         await app.state.extraction_service.wait_idle()
         await app.state.indexing_service.wait_idle()
+        if app.state.odoo_chat_provider is not app.state.provider and hasattr(app.state.odoo_chat_provider, "aclose"):
+            await app.state.odoo_chat_provider.aclose()
         if hasattr(app.state.provider, "aclose"):
             await app.state.provider.aclose()
         await odoo_http.aclose()
