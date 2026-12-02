@@ -1,0 +1,714 @@
+[
+  {
+    "id": 1,
+    "slug": "runtime",
+    "title": "Môi trường, cú pháp và cách chạy",
+    "level": "Cơ bản",
+    "concept": "Python chạy mã trong một interpreter. Với CPython, mã nguồn được biên dịch thành bytecode rồi được thực thi; vì vậy gọi Python là “chỉ thông dịch từng dòng” là chưa đầy đủ. Thụt lề xác định khối lệnh; dùng bốn dấu cách để thống nhất phong cách.\n\nDùng `python3 -m venv .venv` để tạo môi trường riêng và `python3 -m pip` để cài package vào đúng interpreter. Module là file Python; package tổ chức nhiều module. `if __name__ == \"__main__\":` giúp code chạy trực tiếp mà không tự chạy khi import. REPL phù hợp thử nhanh; script và test phù hợp lưu lại kết quả. Dự án này dùng Python 3.11 trở lên, đã kiểm tra bằng Python 3.12.",
+    "pitfall": "Không đặt tên file là json.py, typing.py hoặc collections.py vì có thể che module chuẩn. Không commit .venv; không dùng assert để xác thực dữ liệu người dùng vì có thể bị loại khi chạy với -O.",
+    "code": "def greet(name: str) -> str:\n    return f\"Xin chào {name}!\"\n\nif __name__ == \"__main__\":\n    print(greet(\"Huy\"))  # Xin chào Huy!\n",
+    "exercise": "Tạo hàm hello trả chuỗi và chỉ in kết quả khi chạy file trực tiếp.",
+    "solution": "def hello():\n    return \"Hello Python\"\n\nif __name__ == \"__main__\":\n    print(hello())\n",
+    "qa": [
+      {
+        "question": "Python có cần biên dịch không?",
+        "answer": "CPython biên dịch nguồn thành bytecode trước khi thực thi. File .pyc có thể lưu bytecode để giảm thời gian nạp module; điều đó không có nghĩa mã nghiệp vụ chạy nhanh hơn như mã máy đã tối ưu."
+      },
+      {
+        "question": "Vì sao dùng môi trường ảo?",
+        "answer": "Mỗi dự án có bộ dependency riêng để tránh xung đột phiên bản. Môi trường ảo không phải sandbox bảo mật và vẫn dùng tài nguyên của máy."
+      },
+      {
+        "question": "python -m khác chạy file ra sao?",
+        "answer": "-m tìm module theo cơ chế import rồi chạy nó như chương trình chính. Cách này giữ ngữ cảnh package; ví dụ python3 -m unittest và python3 -m python_core_lab."
+      },
+      {
+        "question": "PEP 8 là gì?",
+        "answer": "Quy ước viết mã Python: tên hàm snake_case, tên lớp PascalCase, thụt lề bốn dấu cách. Ưu tiên nhất quán với dự án và khả năng đọc, không chỉ đạt định dạng."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "slug": "objects",
+    "title": "Biến, object, mutable và tham chiếu",
+    "level": "Cơ bản",
+    "concept": "Biến là tên liên kết tới object, không phải chiếc hộp tự sao chép giá trị khi gán. `b = a` cho hai tên cùng trỏ tới object. Rebind là cho tên trỏ tới object khác; mutate là sửa object hiện có.\n\nList, dict, set là mutable. int, float, str, tuple là immutable, nhưng tuple có thể chứa list mutable. `==` so sánh giá trị theo giao thức của object; `is` so sánh danh tính. Dùng `is None`. Không dựa vào việc interpreter tái sử dụng số nguyên hoặc chuỗi để so sánh giá trị.",
+    "pitfall": "Gán lại tham số trong hàm không gán lại biến của caller; sửa list mà tham số trỏ tới thì caller thấy thay đổi.",
+    "code": "a = [1]\nb = a\nb.append(2)\nprint(a)  # [1, 2]\nb = [9]\nprint(a, b)  # [1, 2] [9]\nprint(a is b, a == [1, 2])  # False True\n",
+    "exercise": "Viết hàm thêm một phần tử nhưng không sửa list đầu vào.",
+    "solution": "def added(items, value):\n    return [*items, value]\n",
+    "qa": [
+      {
+        "question": "Mutable và immutable khác nhau thế nào?",
+        "answer": "Object mutable thay đổi được nội dung tại chỗ. Object immutable không đổi nội dung sau khi tạo; phép tính tạo object khác rồi có thể gán lại tên."
+      },
+      {
+        "question": "Python truyền tham số theo kiểu gì?",
+        "answer": "Tên tham số được liên kết với cùng object mà caller truyền vào, thường gọi là truyền bằng chia sẻ object. Mutation có thể thấy từ caller; rebind tham số chỉ đổi tên cục bộ."
+      },
+      {
+        "question": "is và == khác nhau ra sao?",
+        "answer": "is kiểm tra cùng một object, == kiểm tra bằng nhau và có thể gọi __eq__. Dùng is None, còn chuỗi và số thường dùng ==."
+      },
+      {
+        "question": "Tuple chứa list có immutable không?",
+        "answer": "Tuple không đổi được các tham chiếu phần tử, nhưng list bên trong vẫn sửa được. Tuple chứa list cũng không hash được, nên không dùng làm khóa dict."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "slug": "numbers",
+    "title": "Số, boolean, None và toán tử",
+    "level": "Cơ bản",
+    "concept": "int có độ lớn tùy bộ nhớ; float biểu diễn nhị phân nên nhiều số thập phân không biểu diễn chính xác. Dùng Decimal tạo từ chuỗi cho tiền, math.isclose cho so sánh số thực theo sai số phù hợp. `/` chia thực, `//` làm tròn xuống âm vô cùng, `%` lấy dư.\n\nGiá trị rỗng như 0, None, chuỗi rỗng và collection rỗng thường là falsy. `and` và `or` trả một toán hạng, không bắt buộc trả bool. None biểu thị thiếu giá trị; đừng đánh đồng None với 0. `bool` là lớp con của int nên cần quyết định có chấp nhận True như số hay không khi validate.",
+    "pitfall": "Không dùng float cho tính tiền cần độ chính xác thập phân. Không dùng value or default nếu 0 là dữ liệu hợp lệ.",
+    "code": "from decimal import Decimal\nimport math\nprint(0.1 + 0.2 == 0.3)  # False\nprint(math.isclose(0.1 + 0.2, 0.3))  # True\nprint(Decimal(\"0.1\") + Decimal(\"0.2\"))  # 0.3\nprint(-7 // 3, -7 % 3)  # -3 2\nvalue = 0\nprint(10 if value is None else value)  # 0\n",
+    "exercise": "Tính tổng giá 19.90 nhân số lượng 3 mà không dùng float.",
+    "solution": "from decimal import Decimal\nprint(Decimal(\"19.90\") * 3)  # 59.70\n",
+    "qa": [
+      {
+        "question": "Tại sao 0.1 + 0.2 không bằng 0.3?",
+        "answer": "Float lưu số nhị phân hữu hạn nên có sai số biểu diễn. So sánh bằng math.isclose khi phù hợp hoặc dùng Decimal từ chuỗi cho nghiệp vụ thập phân."
+      },
+      {
+        "question": "and và or trả gì?",
+        "answer": "Chúng short-circuit và trả toán hạng được chọn. Ví dụ [] or [1] trả [1]; \"a\" and 5 trả 5."
+      },
+      {
+        "question": "None và chuỗi rỗng khác gì?",
+        "answer": "None thường thể hiện không có dữ liệu; chuỗi rỗng là dữ liệu kiểu str có độ dài 0. Quy tắc nghiệp vụ quyết định có coi chúng tương đương hay không."
+      },
+      {
+        "question": "// với số âm hoạt động thế nào?",
+        "answer": "Nó lấy floor, không cắt phần thập phân về 0. Vì thế -7 // 3 bằng -3 và -7 % 3 bằng 2."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "slug": "strings",
+    "title": "Chuỗi, Unicode, bytes và định dạng",
+    "level": "Cơ bản",
+    "concept": "str là văn bản Unicode; bytes là dãy byte dùng khi đọc dữ liệu nhị phân hoặc trao đổi qua mạng. Encode chuyển str thành bytes bằng encoding; decode làm chiều ngược lại. UTF-8 là một encoding phổ biến, không phải đồng nghĩa với Unicode.\n\nChuỗi immutable. Dùng strip để bỏ khoảng trắng đầu cuối, split để tách, join để ghép nhiều mảnh và f-string để định dạng. Slicing dạng [start:stop:step] loại trừ stop. len(str) đếm code point, không luôn bằng số ký tự mà mắt người thấy. casefold phù hợp đối chiếu văn bản không phân biệt hoa thường hơn lower trong nhiều trường hợp Unicode.",
+    "pitfall": "strip(\"abc\") bỏ tập ký tự ở hai đầu, không phải bỏ nguyên tiền tố. Dùng removeprefix khi muốn bỏ tiền tố chính xác.",
+    "code": "text = \"  Xin chào Huy  \".strip()\nraw = text.encode(\"utf-8\")\nprint(raw.decode(\"utf-8\"))  # Xin chào Huy\nprint(\"ERP-001\".removeprefix(\"ERP-\"))  # 001\nprint(\", \".join([\"Python\", \"Odoo\"]))  # Python, Odoo\nprint(f\"{12.345:.2f}\")  # 12.35\n",
+    "exercise": "Chuẩn hóa mã sản phẩm: bỏ khoảng trắng đầu cuối và chuyển sang chữ hoa.",
+    "solution": "def normalize_sku(raw):\n    return raw.strip().upper()\n",
+    "qa": [
+      {
+        "question": "str khác bytes thế nào?",
+        "answer": "str biểu diễn văn bản Unicode, bytes biểu diễn byte. Chọn encoding rõ ràng khi chuyển qua lại; không ghép trực tiếp hai kiểu."
+      },
+      {
+        "question": "Vì sao dùng join thay nối chuỗi trong vòng lặp?",
+        "answer": "join diễn đạt việc ghép một tập chuỗi rõ ràng và thường tránh tạo nhiều chuỗi trung gian. Hiệu năng cụ thể còn phụ thuộc interpreter và dữ liệu."
+      },
+      {
+        "question": "Slicing có sửa list hoặc chuỗi gốc không?",
+        "answer": "Một phép lấy slice thông thường tạo kết quả mới. Với list đó là bản sao nông; chuỗi vẫn immutable. Gán vào slice của list là thao tác sửa list."
+      },
+      {
+        "question": "f-string có dùng để ghép SQL được không?",
+        "answer": "Không ghép dữ liệu người dùng vào câu SQL bằng f-string. Dùng placeholder/parameter của driver để dữ liệu được truyền tách khỏi cú pháp SQL."
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "slug": "collections",
+    "title": "List, tuple, set, dict và độ phức tạp",
+    "level": "Cơ bản",
+    "concept": "List giữ thứ tự, cho phép trùng và truy cập theo chỉ số. Tuple phù hợp biểu diễn nhóm phần tử cố định. Set lưu phần tử hashable duy nhất và hỗ trợ giao, hợp, hiệu. Dict ánh xạ khóa hashable tới giá trị và bảo toàn thứ tự chèn.\n\nVới CPython, truy cập chỉ số list là O(1), tìm bằng in trên list là O(n), append trung bình khấu hao O(1). Lookup dict/set trung bình O(1), trường hợp xấu có thể O(n). Không coi đây là bảo đảm thời gian tuyệt đối; hash, so sánh và kích thước dữ liệu cũng có chi phí. Xóa rồi chèn lại một khóa dict đưa nó về cuối.",
+    "pitfall": "set không có thứ tự sử dụng được như hợp đồng. dict.get không phân biệt khóa không tồn tại với khóa có giá trị None nếu không dùng sentinel.",
+    "code": "items = [\"A\", \"B\", \"A\"]\nprint(list(dict.fromkeys(items)))  # ['A', 'B']\nstock = {\"A\": 3}\nstock[\"B\"] = 5\nprint(stock.get(\"C\", 0))  # 0\nprint(sorted(set(items)))  # ['A', 'B']\n",
+    "exercise": "Đếm số lần xuất hiện của từng mã sản phẩm.",
+    "solution": "from collections import Counter\nprint(dict(Counter([\"A\", \"B\", \"A\"])))  # {'A': 2, 'B': 1}\n",
+    "qa": [
+      {
+        "question": "Khi nào chọn list, tuple, set, dict?",
+        "answer": "List cho chuỗi có thể sửa; tuple cho nhóm cố định; set cho duy nhất và kiểm tra thành viên; dict cho tra cứu theo khóa. Chọn theo thao tác chính và ngữ nghĩa."
+      },
+      {
+        "question": "Khóa dict phải thỏa điều kiện gì?",
+        "answer": "Khóa phải hashable, có hash ổn định suốt vòng đời và các object bằng nhau phải có cùng hash. List không dùng được; tuple chỉ dùng được nếu mọi phần tử đều hashable."
+      },
+      {
+        "question": "Dict giữ thứ tự không?",
+        "answer": "Có, thứ tự chèn là bảo đảm ngôn ngữ từ Python 3.7. Tuy nhiên so sánh bằng nhau giữa hai dict thông thường dựa vào cặp khóa–giá trị, không theo thứ tự."
+      },
+      {
+        "question": "Tra cứu bằng set luôn O(1) không?",
+        "answer": "Trung bình là O(1) với giả định hash và so sánh hợp lý. Va chạm nặng có thể làm suy giảm; không nên phát biểu luôn luôn O(1)."
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "slug": "control",
+    "title": "Điều kiện, vòng lặp và comprehension",
+    "level": "Cơ bản",
+    "concept": "for lặp qua iterable, không bắt buộc dùng chỉ số. enumerate cung cấp số thứ tự và phần tử, zip ghép các iterable. zip mặc định dừng ở iterable ngắn nhất; dùng strict=True nếu lệch độ dài là lỗi.\n\nbreak thoát vòng lặp, continue sang lượt kế tiếp. else của vòng lặp chỉ chạy khi vòng lặp kết thúc mà không qua break. Comprehension phù hợp biến đổi hoặc lọc ngắn; dùng vòng lặp thường khi logic nhiều nhánh hoặc cần xử lý lỗi. match/case là so khớp cấu trúc; tên trần trong pattern thường là biến nhận giá trị, không phải hằng số để so sánh.",
+    "pitfall": "Không xóa phần tử của list đang lặp nếu chưa hiểu việc dịch chỉ số. Không dùng comprehension chỉ để tạo side effect.",
+    "code": "rows = [(\"A\", 3), (\"B\", 0), (\"C\", 2)]\nprint([sku for sku, qty in rows if qty > 0])  # ['A', 'C']\nfor index, sku in enumerate([\"A\", \"B\"], start=1):\n    print(index, sku)\nprint(list(zip([\"A\", \"B\"], [1, 2], strict=True)))\n",
+    "exercise": "Lọc số chẵn và bình phương chúng từ 1 đến 6.",
+    "solution": "print([n * n for n in range(1, 7) if n % 2 == 0])  # [4, 16, 36]\n",
+    "qa": [
+      {
+        "question": "for...else dùng làm gì?",
+        "answer": "Để xử lý trường hợp không có break, chẳng hạn tìm không thấy phần tử. Nó vẫn chạy khi iterable rỗng; không có nghĩa else của điều kiện trong vòng lặp."
+      },
+      {
+        "question": "enumerate tốt hơn range(len(...)) ở đâu?",
+        "answer": "Nó cho cả chỉ số và giá trị trực tiếp, giảm truy cập lặp lại và diễn đạt ý định rõ hơn. Khi chỉ cần phần tử thì lặp trực tiếp."
+      },
+      {
+        "question": "List comprehension khác generator expression thế nào?",
+        "answer": "List comprehension tạo toàn bộ list ngay. Generator expression tạo iterator lười, chỉ tính phần tử khi được yêu cầu và thường dùng một lượt."
+      },
+      {
+        "question": "zip có phát hiện lệch số lượng không?",
+        "answer": "Mặc định không, nó dừng theo iterable ngắn nhất. zip(..., strict=True) phát sinh ValueError khi độ dài lệch, hữu ích khi ghép dữ liệu cần khớp."
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "slug": "functions",
+    "title": "Hàm, tham số và giá trị trả về",
+    "level": "Cơ bản",
+    "concept": "Hàm nên có trách nhiệm rõ và đầu ra dễ kiểm tra. Không có return hoặc return trống thì kết quả là None. Có thể trả nhiều giá trị bằng tuple và unpack ở caller.\n\nTham số trước / là positional-only; sau * là keyword-only. *args thu positional arguments vào tuple; **kwargs thu keyword arguments vào dict. Default được tính lúc định nghĩa hàm, không phải mỗi lần gọi. Vì vậy dùng None rồi tạo list mới bên trong khi cần mặc định mutable. Đừng lạm dụng **kwargs khiến chữ ký hàm mất rõ ràng.",
+    "pitfall": "Không dùng items=[] làm default. Phân biệt return dừng hàm và print chỉ ghi ra output.",
+    "code": "def add_item(value, items=None):\n    if items is None:\n        items = []\n    items.append(value)\n    return items\n\ndef total(price, quantity, *, discount=0):\n    return price * quantity - discount\n\nprint(add_item(\"A\"), add_item(\"B\"))  # ['A'] ['B']\nprint(total(10, 3, discount=2))  # 28\n",
+    "exercise": "Viết hàm chia trả None khi mẫu số bằng 0; còn lại trả kết quả.",
+    "solution": "def safe_divide(a, b):\n    if b == 0:\n        return None\n    return a / b\n",
+    "qa": [
+      {
+        "question": "Vì sao default list gây lỗi khó thấy?",
+        "answer": "Object list default được tạo một lần khi định nghĩa hàm và dùng lại giữa các lần gọi. Dùng None rồi tạo mới để mỗi lần gọi độc lập."
+      },
+      {
+        "question": "Positional-only và keyword-only có ích gì?",
+        "answer": "Positional-only cho phép API không ràng buộc caller vào tên tham số; keyword-only khiến tùy chọn như timeout rõ nghĩa, tránh nhầm thứ tự."
+      },
+      {
+        "question": "*args và **kwargs là gì?",
+        "answer": "Trong định nghĩa hàm chúng gom đối số; ở lời gọi, * và ** mở iterable và mapping thành đối số. Tên args/kwargs là quy ước, dấu * mới quyết định hành vi."
+      },
+      {
+        "question": "Hàm có thể trả nhiều giá trị không?",
+        "answer": "Có, cú pháp return a, b tạo tuple. Caller có thể unpack x, y = function(); cần thỏa số lượng tương ứng hoặc dùng starred target."
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "slug": "scope",
+    "title": "Scope, closure và late binding",
+    "level": "Middle",
+    "concept": "Python tìm tên theo LEGB: Local, Enclosing, Global, Builtins trong các trường hợp hàm thông thường. Có phép gán tên trong hàm thì tên đó thường được xem là local, trừ khi khai báo global hoặc nonlocal. global tham chiếu scope module; nonlocal dùng binding trong hàm bao ngoài.\n\nClosure là hàm giữ truy cập tới biến ở scope bao ngoài. Closure thường giữ binding chứ không đóng băng giá trị tại thời điểm tạo, gây late binding trong vòng lặp. Có thể dùng default argument hoặc hàm factory để lưu giá trị riêng cho mỗi hàm. Hạn chế trạng thái global để code dễ test.",
+    "pitfall": "Đọc một tên rồi gán nó ở sau trong cùng hàm có thể gây UnboundLocalError. Không coi nonlocal là cách mặc định để thiết kế state.",
+    "code": "def make_counter():\n    count = 0\n    def next_value():\n        nonlocal count\n        count += 1\n        return count\n    return next_value\n\ncounter = make_counter()\nprint(counter(), counter())  # 1 2\nfuncs = [lambda i=i: i for i in range(3)]\nprint([f() for f in funcs])  # [0, 1, 2]\n",
+    "exercise": "Tạo hàm factory sinh hàm nhân với hệ số cho trước.",
+    "solution": "def multiplier(factor):\n    def apply(value):\n        return value * factor\n    return apply\nprint(multiplier(3)(4))  # 12\n",
+    "qa": [
+      {
+        "question": "LEGB là gì?",
+        "answer": "Thứ tự tìm tên phổ biến là local, enclosing function scopes, global của module, rồi builtins. Một số scope như class có quy tắc riêng; LEGB là mô hình thực hành cho hàm."
+      },
+      {
+        "question": "global và nonlocal khác nhau?",
+        "answer": "global dùng binding cấp module; nonlocal dùng binding đã tồn tại trong hàm bao ngoài gần nhất phù hợp. Không khai báo để chỉ đọc một biến bên ngoài."
+      },
+      {
+        "question": "Late binding là gì?",
+        "answer": "Closure đọc giá trị của binding khi được gọi. Các lambda trong vòng lặp có thể cùng đọc giá trị cuối; default argument hoặc factory giúp giữ giá trị mỗi lượt."
+      },
+      {
+        "question": "Closure có ứng dụng gì?",
+        "answer": "Tạo hàm có cấu hình, decorator và state nhỏ gọn. Nếu state nhiều hoặc cần nhiều thao tác, một class thường dễ quản lý hơn."
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "slug": "copy",
+    "title": "Copy, hash và quản lý bộ nhớ",
+    "level": "Middle",
+    "concept": "Assignment không copy object. Shallow copy tạo container mới nhưng giữ tham chiếu tới các object con. deepcopy sao chép đệ quy theo giao thức copy và theo dõi object đã gặp để xử lý chu kỳ; không mặc định phù hợp cho file, socket hay tài nguyên ngoài.\n\nCPython chủ yếu dùng reference counting và có garbage collector phát hiện một số chu kỳ. del x xóa binding, không bảo đảm tài nguyên ngoài được đóng ngay. Dùng context manager cho tài nguyên. Hash không phải mã định danh bền vững qua các lần chạy; dùng hashlib cho checksum phù hợp, không dùng hash() lưu chữ ký dữ liệu lâu dài.",
+    "pitfall": "[[0] * 2] * 3 tạo ba tham chiếu tới cùng một list. sys.getsizeof không tự cộng toàn bộ object con.",
+    "code": "from copy import deepcopy\noriginal = [[1], [2]]\nshallow = original.copy()\ndeep = deepcopy(original)\noriginal[0].append(9)\nprint(shallow)  # [[1, 9], [2]]\nprint(deep)  # [[1], [2]]\ngrid = [[0] * 2 for _ in range(3)]\ngrid[0][0] = 1\nprint(grid)  # [[1, 0], [0, 0], [0, 0]]\n",
+    "exercise": "Tạo ma trận 2x2 độc lập và chứng minh sửa một hàng không đổi hàng kia.",
+    "solution": "matrix = [[0 for _ in range(2)] for _ in range(2)]\nmatrix[0][0] = 7\nassert matrix == [[7, 0], [0, 0]]\n",
+    "qa": [
+      {
+        "question": "Shallow copy khác deep copy thế nào?",
+        "answer": "Shallow copy chỉ tạo container ngoài mới; deep copy thường sao chép cả đồ thị object con. Cần chọn theo quyền sở hữu dữ liệu, không dùng deep copy chỉ vì nghĩ an toàn hơn."
+      },
+      {
+        "question": "del có giải phóng bộ nhớ ngay không?",
+        "answer": "del x xóa binding x. Object có thể còn tham chiếu khác; thời điểm thu hồi tùy implementation và chu kỳ. Bộ nhớ được giải phóng cũng không luôn trả ngay cho hệ điều hành."
+      },
+      {
+        "question": "Reference counting có xử lý mọi chu kỳ không?",
+        "answer": "Không tự nó xử lý được chu kỳ còn tham chiếu lẫn nhau. CPython có thêm cyclic GC cho các object được theo dõi."
+      },
+      {
+        "question": "Object hashable có bắt buộc immutable không?",
+        "answer": "Điều kiện là hash ổn định và tương thích với equality. Object người dùng mutable vẫn có thể dùng identity hash mặc định; nhưng thay đổi trường dùng để tính hash khi đang làm khóa là nguy hiểm."
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "slug": "exceptions",
+    "title": "Ngoại lệ và thiết kế thông báo lỗi",
+    "level": "Cơ bản",
+    "concept": "try bao quanh thao tác có thể lỗi; except bắt loại lỗi cụ thể; else chạy khi khối try thành công; finally dùng cho dọn dẹp dù có lỗi hoặc return. Dùng raise để báo thất bại ở tầng có thông tin đúng; xử lý hoặc chuyển thành thông báo ở biên ứng dụng.\n\nTạo exception nghiệp vụ kế thừa Exception để caller phân biệt lỗi dữ liệu với lỗi hệ thống. `raise NewError(...) from exc` giữ nguyên nhân. Không nuốt lỗi bằng except: pass. KeyboardInterrupt và SystemExit không phải Exception thông thường để bắt tùy tiện.",
+    "pitfall": "Return trong finally có thể che mất return hoặc exception trước đó. Chỉ bắt lỗi tại nơi biết cách xử lý.",
+    "code": "class InvalidQuantity(ValueError):\n    pass\n\ndef parse_quantity(raw):\n    try:\n        quantity = int(raw)\n    except ValueError as exc:\n        raise InvalidQuantity(f\"Số lượng không hợp lệ: {raw!r}\") from exc\n    if quantity < 0:\n        raise InvalidQuantity(\"Số lượng không được âm\")\n    return quantity\n\ntry:\n    parse_quantity(\"abc\")\nexcept InvalidQuantity as exc:\n    print(exc)  # Số lượng không hợp lệ: 'abc'\n",
+    "exercise": "Viết hàm lấy khóa bắt buộc từ dict và báo ValueError dễ hiểu khi thiếu.",
+    "solution": "def required(data, key):\n    try:\n        return data[key]\n    except KeyError as exc:\n        raise ValueError(f\"Thiếu trường {key}\") from exc\n",
+    "qa": [
+      {
+        "question": "except Exception có bắt mọi thứ không?",
+        "answer": "Không. Nó không bắt một số BaseException như KeyboardInterrupt và SystemExit. Dù vậy bắt Exception quá rộng trong logic bên trong vẫn dễ che lỗi lập trình."
+      },
+      {
+        "question": "raise và raise exc khác nhau ra sao?",
+        "answer": "Bare raise trong except phát lại exception đang xử lý mà giữ ngữ cảnh traceback phù hợp. raise exc có thể thêm vị trí raise mới; thường dùng bare raise để phát lại."
+      },
+      {
+        "question": "Khi nào tạo custom exception?",
+        "answer": "Khi caller cần nhận diện và xử lý một nhóm thất bại nghiệp vụ, ví dụ InvalidReport. Không cần class riêng cho mọi thông báo nếu ValueError đã đủ rõ."
+      },
+      {
+        "question": "Exception chaining giúp gì?",
+        "answer": "raise ... from exc cho thấy lỗi cấp ứng dụng được gây ra bởi lỗi gốc nào. Nó giúp debug mà vẫn cho caller thông điệp đúng ngữ cảnh."
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "slug": "files",
+    "title": "File, pathlib, CSV, JSON và context manager",
+    "level": "Cơ bản",
+    "concept": "Dùng pathlib.Path cho đường dẫn và with open(...) để đóng file dù đọc lỗi. Chọn encoding utf-8 rõ ràng. CSV cần module csv vì dấu phẩy có thể nằm trong trường được quote; mở với newline=\"\" khi dùng csv.\n\nJSON hỗ trợ số, chuỗi, boolean, null, array và object; Decimal và datetime cần chuyển đổi rõ ràng. Đọc json.load thường nạp toàn bộ tài liệu. Với file lớn, cân nhắc CSV theo dòng hoặc JSON Lines. Context manager định nghĩa __enter__/__exit__ hoặc dùng contextlib.contextmanager với try/finally. __exit__ trả truthy thì suppress exception.",
+    "pitfall": "Không dùng pickle cho dữ liệu không đáng tin vì việc load có thể thực thi mã. Path tương đối tính theo working directory, không tự theo vị trí file Python.",
+    "code": "import csv\nimport json\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\n\nwith TemporaryDirectory() as directory:\n    path = Path(directory) / \"rows.csv\"\n    with path.open(\"w\", encoding=\"utf-8\", newline=\"\") as stream:\n        writer = csv.DictWriter(stream, fieldnames=[\"sku\", \"qty\"])\n        writer.writeheader()\n        writer.writerow({\"sku\": \"A, B\", \"qty\": 2})\n    with path.open(encoding=\"utf-8\", newline=\"\") as stream:\n        rows = list(csv.DictReader(stream))\n    print(json.dumps(rows, ensure_ascii=False))\n    # [{\"sku\": \"A, B\", \"qty\": \"2\"}]\n",
+    "exercise": "Đọc file văn bản UTF-8 và trả số dòng không rỗng.",
+    "solution": "from pathlib import Path\n\ndef count_nonempty(path):\n    with Path(path).open(encoding=\"utf-8\") as stream:\n        return sum(1 for line in stream if line.strip())\n",
+    "qa": [
+      {
+        "question": "Vì sao dùng with thay vì open rồi close?",
+        "answer": "with gom vòng đời tài nguyên vào một khối và bảo đảm gọi cleanup khi rời khối, kể cả khi có exception. Nó thể hiện quyền sở hữu tài nguyên rõ hơn."
+      },
+      {
+        "question": "Tại sao không tách CSV bằng split(\",\")?",
+        "answer": "CSV hỗ trợ quote, delimiter trong dữ liệu và newline trong trường. split không hiểu định dạng này; csv.reader hoặc DictReader xử lý đúng hơn."
+      },
+      {
+        "question": "Generator đọc file có luôn tiết kiệm bộ nhớ không?",
+        "answer": "Có thể xử lý từng dòng nếu file còn mở và downstream không gom toàn bộ. Nếu list(generator) hoặc giữ mọi dòng, lợi ích streaming bị mất."
+      },
+      {
+        "question": "JSON khác pickle thế nào?",
+        "answer": "JSON là định dạng trao đổi dữ liệu giới hạn kiểu và liên ngôn ngữ. Pickle có thể khôi phục object Python phức tạp nhưng không an toàn với nguồn không tin cậy."
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "slug": "modules",
+    "title": "Module, package, import và cấu hình",
+    "level": "Cơ bản",
+    "concept": "Import tìm module, thực thi code cấp module khi nạp lần đầu và lưu module trong sys.modules. Import lại thông thường tái sử dụng module đã cache. Tránh thao tác mạng, ghi file hoặc khởi động chương trình ở cấp module.\n\nPackage thường có __init__.py; namespace package có thể không có. Dùng import tuyệt đối rõ ràng trong ứng dụng; chạy entry point bằng -m để relative import có ngữ cảnh. Tách model, xử lý nghiệp vụ và CLI giúp test logic mà không cần giả lập input. Đọc cấu hình ở biên ứng dụng, truyền vào hàm thay vì phụ thuộc global bí mật.",
+    "pitfall": "Circular import thường cho thấy trách nhiệm module đang đan xen; tách phần dùng chung thay vì chữa bằng import *.",
+    "code": "import importlib\nimport math\nagain = importlib.import_module(\"math\")\nprint(again is math)  # True\nprint(math.sqrt(16))  # 4.0\n# Chạy ứng dụng theo package: python3 -m python_core_lab --help\n",
+    "exercise": "Thiết kế ba module cho ứng dụng đọc báo cáo: model, service và CLI.",
+    "solution": "# models.py: dataclass ProductionRow\n# service.py: load_rows(path), summarize(rows)\n# __main__.py: parse arguments, gọi service, in kết quả\n# service không import __main__; CLI phụ thuộc service.\n",
+    "qa": [
+      {
+        "question": "Code cấp module chạy lúc nào?",
+        "answer": "Nó chạy khi module được nạp lần đầu trong process thông thường. Cache sys.modules giúp import sau tái sử dụng; reload là một thao tác khác và có tác dụng phụ riêng."
+      },
+      {
+        "question": "Circular import gây vấn đề gì?",
+        "answer": "Một module có thể truy cập module còn đang khởi tạo nên tên cần dùng chưa tồn tại. Tách dependency chung hoặc thay đổi hướng phụ thuộc thường giải quyết tận gốc."
+      },
+      {
+        "question": "Module khác package thế nào?",
+        "answer": "Module là đơn vị import, thường là một file .py. Package có đường dẫn tìm module con; package thường dùng thư mục với __init__.py, còn namespace package có thể không có file này."
+      },
+      {
+        "question": "Nên đặt cấu hình ở đâu?",
+        "answer": "Đọc biến môi trường hoặc file cấu hình tại entry point rồi truyền giá trị vào logic. Không hardcode secret, không in secret ra log và không phụ thuộc ngầm vào cwd."
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "slug": "oop",
+    "title": "Class, dataclass và thiết kế object",
+    "level": "Middle",
+    "concept": "Class gom trạng thái và hành vi có liên quan. __init__ khởi tạo instance đã được tạo; self là instance truyền vào method theo cơ chế binding. Instance attribute thuộc từng object; class attribute dùng chung trừ khi bị che bằng instance attribute.\n\nDataclass sinh __init__, __repr__ và equality theo field để giảm mã lặp. Dùng field(default_factory=list) cho field mutable. frozen=True ngăn gán lại field qua cơ chế thông thường, không làm object con bất biến sâu. Composition phù hợp quan hệ “có một”; inheritance phù hợp quan hệ “là một” và khả năng thay thế đúng hành vi.",
+    "pitfall": "Không đặt list trạng thái riêng của người dùng làm class attribute. Type hint trong dataclass không tự validate kiểu.",
+    "code": "from dataclasses import dataclass, field\n\n@dataclass\nclass Order:\n    code: str\n    items: list[str] = field(default_factory=list)\n    def add(self, sku: str) -> None:\n        self.items.append(sku)\n\nfirst, second = Order(\"SO1\"), Order(\"SO2\")\nfirst.add(\"A\")\nprint(first.items, second.items)  # ['A'] []\n",
+    "exercise": "Tạo Product có sku, unit_price và method tính giá theo số lượng.",
+    "solution": "from dataclasses import dataclass\nfrom decimal import Decimal\n\n@dataclass\nclass Product:\n    sku: str\n    unit_price: Decimal\n    def total(self, quantity: int) -> Decimal:\n        return self.unit_price * quantity\n",
+    "qa": [
+      {
+        "question": "Class attribute khác instance attribute thế nào?",
+        "answer": "Class attribute được tra qua lớp và dùng chung; instance attribute nằm ở từng instance. Gán self.x thường tạo hoặc thay thuộc tính instance, có thể che class attribute cùng tên."
+      },
+      {
+        "question": "Dataclass có tự kiểm tra type không?",
+        "answer": "Không. Nó sinh các method theo field; annotation hỗ trợ công cụ kiểm tra tĩnh. Validation runtime cần được viết rõ, ví dụ trong __post_init__ hoặc tại biên input."
+      },
+      {
+        "question": "Khi nào dùng composition thay inheritance?",
+        "answer": "Dùng composition khi object cần cộng tác với thành phần có thể thay thế, như service dùng repository. Dùng inheritance khi subtype giữ được hợp đồng hành vi của base class."
+      },
+      {
+        "question": "frozen=True có immutable hoàn toàn không?",
+        "answer": "Không, nó ngăn gán lại field theo cơ chế thông thường. Field chứa list vẫn có thể bị sửa; hashability cũng phụ thuộc cấu hình và các field."
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "slug": "data-model",
+    "title": "Data model, property, MRO và descriptor",
+    "level": "Middle",
+    "concept": "Magic method kết nối class với cú pháp Python: __len__ cho len, __iter__ cho for, __eq__ cho ==, __repr__ cho biểu diễn debug. Trả NotImplemented trong phép so sánh không hỗ trợ để Python có cơ hội thử phía còn lại.\n\n@property cho giao diện truy cập thuộc tính nhưng có logic; classmethod nhận cls và thường dùng làm constructor thay thế; staticmethod không nhận self/cls tự động. super() đi theo MRO, không đơn giản là “gọi cha trực tiếp”. Descriptor có __get__, __set__ hoặc __delete__; property và cơ chế method binding dựa vào giao thức này. Ở mức middle cần đọc hiểu cơ chế, không nhất thiết tự viết metaclass.",
+    "pitfall": "Nếu tự định nghĩa __eq__, cân nhắc hợp đồng __hash__. Tránh property gây I/O chậm hoặc side effect bất ngờ.",
+    "code": "class Celsius:\n    def __init__(self, value):\n        self.value = value\n    @property\n    def value(self):\n        return self._value\n    @value.setter\n    def value(self, value):\n        if value < -273.15:\n            raise ValueError(\"Dưới độ không tuyệt đối\")\n        self._value = value\n    def __repr__(self):\n        return f\"Celsius({self.value!r})\"\n\nprint(Celsius(25))  # Celsius(25)\n",
+    "exercise": "Thêm classmethod from_text để tạo Celsius từ chuỗi.",
+    "solution": "class Celsius:\n    def __init__(self, value):\n        if value < -273.15:\n            raise ValueError(\"Dưới độ không tuyệt đối\")\n        self.value = value\n\n    @classmethod\n    def from_text(cls, text):\n        return cls(float(text))\n\nprint(Celsius.from_text(\"25\").value)  # 25.0\n",
+    "qa": [
+      {
+        "question": "__str__ và __repr__ khác nhau?",
+        "answer": "__str__ hướng tới người dùng; __repr__ hướng tới debug và nên rõ kiểu/trạng thái. Nếu không có __str__, biểu diễn thường dùng __repr__."
+      },
+      {
+        "question": "classmethod và staticmethod khác nhau?",
+        "answer": "classmethod nhận cls, tôn trọng subclass và hữu ích cho constructor thay thế. staticmethod chỉ nhóm hàm vào namespace lớp; không tự nhận instance hay class."
+      },
+      {
+        "question": "super() gọi lớp nào?",
+        "answer": "Nó tiếp tục tra method theo MRO từ vị trí hiện tại. Với đa kế thừa, các class cần hợp tác về chữ ký và gọi super nhất quán."
+      },
+      {
+        "question": "Descriptor là gì?",
+        "answer": "Object định nghĩa giao thức __get__, __set__ hoặc __delete__ để can thiệp truy cập thuộc tính trên lớp sở hữu. Property và function descriptor là ví dụ có sẵn thường gặp."
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "slug": "iterators",
+    "title": "Iterable, iterator, generator và itertools",
+    "level": "Middle",
+    "concept": "Iterable cung cấp iterator qua iter(). Iterator có __next__ và báo StopIteration khi hết. Generator function chứa yield; gọi nó tạo generator, phần thân chỉ chạy khi lấy phần tử. Generator lưu trạng thái tạm dừng và thường chỉ duyệt được một lần.\n\nDùng yield from để chuyển tiếp việc lặp. itertools hỗ trợ islice, chain, groupby và các công cụ lười; groupby chỉ nhóm phần tử kề nhau có cùng key, nên thường cần sort trước nếu muốn nhóm toàn cục. Dòng xử lý streaming chỉ tiết kiệm bộ nhớ khi các bước không giữ lại toàn bộ dữ liệu.",
+    "pitfall": "Sau khi generator đã cạn, list(generator) lần nữa là rỗng. Sorting toàn bộ vẫn cần bộ nhớ dù đầu vào là generator.",
+    "code": "from itertools import islice\n\ndef batches(items, size):\n    if size <= 0:\n        raise ValueError(\"size phải dương\")\n    iterator = iter(items)\n    while chunk := list(islice(iterator, size)):\n        yield chunk\n\nprint(list(batches(range(5), 2)))  # [[0, 1], [2, 3], [4]]\ngen = (x * 2 for x in range(3))\nprint(list(gen), list(gen))  # [0, 2, 4] []\n",
+    "exercise": "Viết generator yield các dòng có qty > 0 từ iterable dict.",
+    "solution": "def positive_rows(rows):\n    for row in rows:\n        if row[\"qty\"] > 0:\n            yield row\n",
+    "qa": [
+      {
+        "question": "Iterable và iterator khác nhau?",
+        "answer": "Iterable là nguồn có thể lấy iterator. Iterator giữ trạng thái duyệt và cung cấp next; một list tạo được nhiều iterator độc lập, còn generator thường chính là iterator một lượt."
+      },
+      {
+        "question": "yield khác return thế nào?",
+        "answer": "yield trả một giá trị và tạm dừng để tiếp tục sau đó. return kết thúc hàm; trong generator nó kết thúc quá trình sinh."
+      },
+      {
+        "question": "Generator có luôn nhanh hơn list không?",
+        "answer": "Không. Nó thường giảm bộ nhớ và độ trễ phần tử đầu, nhưng có overhead từng lần next. Khi cần truy cập nhiều lần hoặc random access, list có thể phù hợp hơn."
+      },
+      {
+        "question": "groupby có tự gom mọi key giống nhau không?",
+        "answer": "Không, itertools.groupby nhóm các phần tử liên tiếp có cùng key. Muốn gom toàn cục phải sort theo key trước hoặc dùng dict/defaultdict để tích lũy."
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "slug": "decorators",
+    "title": "Hàm bậc cao, decorator và cache",
+    "level": "Middle",
+    "concept": "Hàm là object: có thể gán, truyền vào hàm khác hoặc trả về. Decorator nhận callable và trả callable thay thế; @decorator tương đương gán lại tên hàm sau khi định nghĩa.\n\nWrapper nên dùng functools.wraps để giữ metadata và __wrapped__. Decorator có tham số thường có ba tầng: cấu hình, nhận hàm, wrapper. lru_cache giữ kết quả theo đối số hashable; phù hợp hàm có kết quả ổn định. Cache có thể gây dữ liệu cũ, giữ bộ nhớ hoặc trả lại cùng object mutable. Retry cần giới hạn số lần và chỉ dùng khi thao tác có thể lặp an toàn.",
+    "pitfall": "Decorator chạy lúc định nghĩa/import, wrapper chạy khi gọi. Không cache trực tiếp coroutine object bằng lru_cache.",
+    "code": "from functools import wraps, lru_cache\n\ndef announce(func):\n    @wraps(func)\n    def wrapper(*args, **kwargs):\n        print(f\"Calling {func.__name__}\")\n        return func(*args, **kwargs)\n    return wrapper\n\n@announce\n@lru_cache(maxsize=16)\ndef square(n):\n    return n * n\n\nprint(square(4))  # Calling square rồi 16\nprint(square.__name__)  # square\n",
+    "exercise": "Viết decorator đếm số lần gọi bằng thuộc tính wrapper.calls.",
+    "solution": "from functools import wraps\n\ndef counted(func):\n    @wraps(func)\n    def wrapper(*args, **kwargs):\n        wrapper.calls += 1\n        return func(*args, **kwargs)\n    wrapper.calls = 0\n    return wrapper\n",
+    "qa": [
+      {
+        "question": "Decorator là gì?",
+        "answer": "Một callable biến đổi hoặc bọc callable khác, thường để thêm log, đo thời gian hay kiểm tra quyền. Cần giữ hợp đồng đầu vào, đầu ra và lỗi của hàm gốc."
+      },
+      {
+        "question": "functools.wraps để làm gì?",
+        "answer": "Nó giữ metadata như tên, docstring và liên kết __wrapped__. Nhờ đó debug, introspection và công cụ khác hiểu hàm được bọc tốt hơn."
+      },
+      {
+        "question": "Thứ tự nhiều decorator ra sao?",
+        "answer": "@outer phía trên @inner tương đương outer(inner(function)). Khi gọi, wrapper ngoài được đi vào trước; việc khởi tạo decorator xảy ra khi định nghĩa."
+      },
+      {
+        "question": "Khi nào không nên dùng cache?",
+        "answer": "Khi kết quả phụ thuộc trạng thái thay đổi, dữ liệu nhạy cảm theo người dùng mà key không chứa ngữ cảnh, đối số không hashable hoặc kết quả mutable bị caller sửa. Cần chiến lược invalidation."
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "slug": "typing",
+    "title": "Type hints, union, TypedDict và Protocol",
+    "level": "Middle",
+    "concept": "Type hint mô tả hợp đồng cho người đọc, IDE và công cụ static checking; Python không tự cưỡng chế annotation khi gọi hàm. `str | None` biểu thị có thể thiếu; dùng narrowing bằng if value is None để xử lý an toàn.\n\nTypedDict mô tả shape của dict; dataclass tạo class runtime. Protocol mô tả khả năng cần có theo structural typing, hữu ích để service phụ thuộc giao diện nhỏ thay vì class cụ thể. Generic liên kết kiểu giữa input/output; dùng TypeVar khi cần tương thích Python 3.11. Any làm mất kiểm tra ở vùng dùng nó, không phải thay thế cho thiết kế kiểu.",
+    "pitfall": "Không coi isinstance(value, list[str]) là kiểm tra hợp lệ: kiểu generic có tham số không dùng như vậy. Validate input ngoài tại runtime.",
+    "code": "from typing import Protocol, TypeVar\n\nT = TypeVar(\"T\")\ndef first(items: list[T]) -> T | None:\n    return items[0] if items else None\n\nclass Reporter(Protocol):\n    def send(self, text: str) -> None: ...\n\nclass Console:\n    def send(self, text: str) -> None:\n        print(text)\n\ndef notify(reporter: Reporter) -> None:\n    reporter.send(\"Hoàn tất\")\n\nprint(first([3, 4]))  # 3\nnotify(Console())  # Hoàn tất\n",
+    "exercise": "Viết hàm nhận str | None, trả chuỗi đã strip hoặc chuỗi rỗng.",
+    "solution": "def clean(value: str | None) -> str:\n    return \"\" if value is None else value.strip()\n",
+    "qa": [
+      {
+        "question": "Type hint có chặn sai kiểu lúc chạy không?",
+        "answer": "Không tự động. Cần static checker cho kiểm tra trước khi chạy và validation runtime ở biên dữ liệu. Dự án này không cài checker ngoài nên test không đồng nghĩa đã kiểm tra kiểu tĩnh."
+      },
+      {
+        "question": "Any khác object thế nào?",
+        "answer": "object nhận mọi object nhưng chỉ cho phép thao tác hợp lệ với object cho đến khi narrowing. Any cho phép phần lớn thao tác mà checker không bắt, nên dễ che lỗi."
+      },
+      {
+        "question": "Protocol khác kế thừa base class ra sao?",
+        "answer": "Protocol chủ yếu mô tả structural typing: object đáp ứng các thành viên cần có là phù hợp về mặt tĩnh. Không nhất thiết kế thừa Protocol để sử dụng."
+      },
+      {
+        "question": "TypedDict có validate JSON không?",
+        "answer": "Không, nó chỉ mô tả kiểu dict cho checker. Dữ liệu JSON bên ngoài vẫn cần xác thực khóa, kiểu, miền giá trị và quy tắc nghiệp vụ."
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "slug": "stdlib",
+    "title": "Collections, sorting và công cụ chuẩn",
+    "level": "Middle",
+    "concept": "Counter đếm tần suất; defaultdict tạo giá trị mặc định khi truy cập khóa chưa có qua []; deque phù hợp thêm/xóa hai đầu. sorted tạo list mới, list.sort sửa tại chỗ và trả None. Sort của Python ổn định: phần tử cùng key giữ thứ tự tương đối.\n\nDùng key để chỉ rõ tiêu chí; key tuple cho nhiều tiêu chí. heapq.nsmallest/nlargest phù hợp lấy một số ít phần tử từ tập lớn; bisect tìm vị trí trong dãy đã sắp nhưng việc chèn vào list vẫn O(n). functools.partial cố định một phần tham số; operator.itemgetter có thể thay lambda đơn giản.",
+    "pitfall": "Đừng gán result = items.sort() rồi mong nhận list. defaultdict.get không gọi default_factory như truy cập [].",
+    "code": "from collections import Counter, defaultdict, deque\nrows = [(\"A\", 2), (\"B\", 1), (\"A\", 3)]\ntotals = defaultdict(int)\nfor sku, quantity in rows:\n    totals[sku] += quantity\nprint(dict(totals))  # {'A': 5, 'B': 1}\nprint(Counter(\"ABACA\").most_common(1))  # [('A', 3)]\nqueue = deque([\"A\", \"B\"])\nprint(queue.popleft())  # A\nprint(sorted(rows, key=lambda row: (-row[1], row[0])))\n",
+    "exercise": "Sắp nhân viên theo điểm giảm dần, nếu bằng điểm thì tên tăng dần.",
+    "solution": "rows = [(\"Huy\", 8), (\"An\", 9), (\"Binh\", 8)]\nprint(sorted(rows, key=lambda row: (-row[1], row[0])))\n# [('An', 9), ('Binh', 8), ('Huy', 8)]\n",
+    "qa": [
+      {
+        "question": "sorted khác list.sort như thế nào?",
+        "answer": "sorted nhận iterable và tạo list mới. list.sort chỉ dùng cho list, sửa tại chỗ và trả None. Cả hai hỗ trợ key, reverse và giữ tính ổn định."
+      },
+      {
+        "question": "Khi nào chọn deque thay list?",
+        "answer": "Khi thường xuyên thêm/xóa cả hai đầu như hàng đợi. pop(0) trên list phải dịch phần tử; deque.popleft phù hợp hơn. List tốt hơn cho truy cập chỉ số ngẫu nhiên."
+      },
+      {
+        "question": "Counter có dùng cho lượng tồn kho không?",
+        "answer": "Có thể cộng trừ số đếm, nhưng một số phép toán Counter bỏ count không dương. Nếu số âm có ý nghĩa nghiệp vụ, cần hiểu hành vi và cân nhắc dict rõ ràng."
+      },
+      {
+        "question": "Bisect chèn vào list có O(log n) không?",
+        "answer": "Tìm vị trí bằng bisect là O(log n) lần so sánh. Chèn vào list thường cần dịch phần tử O(n), nên tổng thao tác chèn không thành O(log n)."
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "slug": "dates-regex",
+    "title": "Ngày giờ, regex và chuẩn hóa dữ liệu",
+    "level": "Middle",
+    "concept": "datetime naive không có thông tin múi giờ; aware có tzinfo. Dùng datetime.now(timezone.utc) cho thời điểm UTC và ZoneInfo khi cần quy tắc múi giờ địa phương. date dùng cho ngày nghiệp vụ không có giờ. timedelta biểu diễn khoảng thời gian, không phải tháng lịch.\n\nRegex dùng cho pattern vừa đủ rõ; re.fullmatch kiểm tra toàn chuỗi, re.search tìm ở bất kỳ vị trí. Raw string r\"...\" giảm nhầm escape. Không dùng regex thay parser cho JSON/HTML phức tạp. Chuẩn hóa rồi validate theo quy tắc nghiệp vụ; lỗi phải cho biết dòng và trường gây lỗi.",
+    "pitfall": "Không so sánh thứ tự giữa datetime naive và aware. replace(tzinfo=...) gắn nhãn múi giờ, không phải chuyển đổi thời điểm như astimezone.",
+    "code": "import re\nfrom datetime import datetime, timezone\nfrom zoneinfo import ZoneInfo\n\nprint(bool(re.fullmatch(r\"[A-Z]{2}-\\d{3}\", \"AB-012\")))  # True\nmoment = datetime(2026, 12, 2, 0, 0, tzinfo=timezone.utc)\nprint(moment.astimezone(ZoneInfo(\"Asia/Ho_Chi_Minh\")).isoformat())\n# 2026-12-02T07:00:00+07:00\n",
+    "exercise": "Kiểm tra mã dạng SP- và bốn chữ số ASCII.",
+    "solution": "import re\n\ndef valid_sku(value):\n    return re.fullmatch(r\"SP-[0-9]{4}\", value) is not None\n",
+    "qa": [
+      {
+        "question": "Naive và aware datetime khác nhau?",
+        "answer": "Naive thiếu ngữ cảnh múi giờ; aware có thông tin giúp xác định thời điểm. Nên thống nhất UTC cho timestamp lưu trữ và chuyển múi giờ khi hiển thị."
+      },
+      {
+        "question": "Tại sao dùng date thay datetime cho ngày sản xuất?",
+        "answer": "Nếu nghiệp vụ chỉ cần ngày, date tránh ngụ ý một thời điểm và tránh dịch ngày khi chuyển múi giờ. Chỉ dùng datetime khi giờ và thời điểm có ý nghĩa."
+      },
+      {
+        "question": "re.match, search, fullmatch khác nhau?",
+        "answer": "match khớp từ đầu; search tìm vị trí bất kỳ; fullmatch yêu cầu cả chuỗi khớp. Validation mã thường dùng fullmatch."
+      },
+      {
+        "question": "Có nên parse ngày bằng split không?",
+        "answer": "Nên dùng date.fromisoformat hoặc datetime.strptime theo định dạng đã biết để kiểm tra tính hợp lệ, như ngày 30/02. Sau đó áp dụng thêm quy tắc nghiệp vụ."
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "slug": "testing",
+    "title": "Unit test, mock, logging và debug",
+    "level": "Middle",
+    "concept": "Unit test kiểm tra hành vi có ý nghĩa: input bình thường, biên và thất bại. Tách logic thuần để test trực tiếp; dùng TemporaryDirectory cho file. unittest có sẵn trong standard library, không cần framework ngoài.\n\nMock thay dependency ngoài để kiểm soát thời gian, mạng hoặc lỗi; patch tại nơi tên được tra cứu. Không mock tất cả logic đến mức test chỉ xác nhận mock. Dùng logging thay print trong thư viện, logger theo __name__; logger.exception bên trong except ghi traceback. breakpoint giúp kiểm tra trạng thái; không để debug vô tình dừng chương trình khi bàn giao.",
+    "pitfall": "Không dùng assert cho validation người dùng. Trong test, ưu tiên assertEqual/assertRaises với thông báo giúp chẩn đoán; tránh test phụ thuộc thứ tự hay thời gian chính xác.",
+    "code": "import unittest\nfrom unittest.mock import Mock\n\ndef deliver(sender, message):\n    sender.send(message)\n\nclass DeliveryTests(unittest.TestCase):\n    def test_delivery(self):\n        sender = Mock()\n        deliver(sender, \"ready\")\n        sender.send.assert_called_once_with(\"ready\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n",
+    "exercise": "Viết test cho chia số: trường hợp bình thường và chia cho 0.",
+    "solution": "import unittest\n\nclass DivideTests(unittest.TestCase):\n    def test_normal(self):\n        self.assertEqual(6 / 3, 2)\n    def test_zero(self):\n        with self.assertRaises(ZeroDivisionError):\n            6 / 0\n",
+    "qa": [
+      {
+        "question": "Unit test và integration test khác nhau?",
+        "answer": "Unit test kiểm tra phần logic nhỏ với dependency được kiểm soát. Integration test kiểm tra nhiều phần phối hợp như parser đọc file thật. Cần cả hai theo rủi ro của hành vi."
+      },
+      {
+        "question": "Patch ở đâu cho đúng?",
+        "answer": "Patch tên trong namespace nơi code đang tra cứu. Nếu service đã from module import client thì thường patch service.client, không chỉ module.client."
+      },
+      {
+        "question": "Log exception thế nào?",
+        "answer": "Trong except, dùng logger.exception với thông điệp có ngữ cảnh để kèm traceback. Không log mật khẩu, token hoặc toàn bộ payload nhạy cảm."
+      },
+      {
+        "question": "Test code coverage cao có đủ không?",
+        "answer": "Không. Coverage cho biết mã đã được chạy, không chứng minh assertions đúng hoặc các tình huống nghiệp vụ quan trọng đã được kiểm tra."
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "slug": "concurrency",
+    "title": "Thread, process, GIL và chia sẻ trạng thái",
+    "level": "Middle",
+    "concept": "Concurrency là tổ chức nhiều công việc tiến triển chồng lấp; parallelism là thực thi đồng thời thực sự. ThreadPoolExecutor thường phù hợp I/O blocking; ProcessPoolExecutor phù hợp CPU-bound Python khi chi phí tạo process và truyền dữ liệu hợp lý.\n\nTrong CPython build có GIL, một thread thực thi bytecode Python tại một thời điểm; I/O và một số extension có thể nhả GIL. Python 3.13 trở lên có build free-threaded tùy chọn, nên không khẳng định mọi Python luôn có GIL. GIL không phải cơ chế bảo vệ transaction nghiệp vụ. Dùng Lock hoặc queue cho state dùng chung, và tránh lock lồng nhau không có thứ tự.",
+    "pitfall": "Không dựa vào thao tác có vẻ atomic để bảo vệ chuỗi đọc–sửa–ghi. Process có bộ nhớ riêng; hàm truyền cho process thường cần import/pickle được.",
+    "code": "from concurrent.futures import ThreadPoolExecutor\nfrom threading import Lock\n\nlock = Lock()\ncounts = {\"done\": 0}\ndef work(value):\n    with lock:\n        counts[\"done\"] += 1\n    return value * value\n\nwith ThreadPoolExecutor(max_workers=2) as pool:\n    print(list(pool.map(work, [1, 2, 3])))  # [1, 4, 9]\nprint(counts[\"done\"])  # 3\n",
+    "exercise": "Chọn công cụ cho tải 100 file bằng thư viện blocking và tính CPU nặng.",
+    "solution": "# I/O blocking: ThreadPoolExecutor, giới hạn số worker và đặt timeout I/O.\n# CPU-bound Python: ProcessPoolExecutor, đo chi phí truyền dữ liệu.\n# Không cần thêm worker nếu công việc nhỏ hơn overhead điều phối.\n",
+    "qa": [
+      {
+        "question": "Thread khác process thế nào?",
+        "answer": "Thread trong cùng process chia sẻ bộ nhớ và cần đồng bộ khi cập nhật state. Process có không gian bộ nhớ riêng, thường tốn chi phí truyền dữ liệu và khởi tạo hơn."
+      },
+      {
+        "question": "GIL có ngăn race condition không?",
+        "answer": "Không. Chuỗi thao tác nghiệp vụ vẫn có thể xen kẽ. Trong build có GIL, bytecode Python bị giới hạn nhưng không tạo bảo đảm transaction cho logic ứng dụng."
+      },
+      {
+        "question": "Deadlock là gì?",
+        "answer": "Các tác vụ chờ tài nguyên mà bên khác đang giữ theo vòng chờ, khiến không ai tiến lên. Giảm lock, thống nhất thứ tự lấy lock và tránh chờ Future cần cùng pool đang cạn worker."
+      },
+      {
+        "question": "Tăng worker có luôn nhanh hơn không?",
+        "answer": "Không. Có overhead, giới hạn CPU, rate limit, băng thông và contention. Đo throughput/latency trên dữ liệu thật rồi chọn mức giới hạn phù hợp."
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "slug": "asyncio",
+    "title": "Async, await, timeout và cancellation",
+    "level": "Middle",
+    "concept": "async def tạo coroutine function; gọi nó trả coroutine object chứ chưa chạy thân hàm. await cho phép tác vụ chờ một awaitable. Event loop thường chuyển tác vụ ở điểm await có nhường quyền, không biến mọi lệnh thành song song.\n\nDùng asyncio.run ở entry point. TaskGroup (3.11+) quản lý vòng đời nhóm task: chờ các task hoàn thành, hủy task còn lại khi một task lỗi không phải cancellation, và tổng hợp lỗi phù hợp. asyncio.timeout giới hạn thời gian của một khối. Hạn chế concurrency bằng Semaphore. Dọn dẹp trong finally và thường phát lại CancelledError. Blocking I/O cần đưa sang thread hoặc dùng thư viện async tương ứng.",
+    "pitfall": "time.sleep trong coroutine chặn event loop. await hai coroutine lần lượt là tuần tự; muốn chồng lấp phải lập lịch task hoặc dùng TaskGroup/gather.",
+    "code": "import asyncio\n\nasync def fetch(code):\n    await asyncio.sleep(0.01)  # mô phỏng I/O, không gọi mạng\n    return code.lower()\n\nasync def main():\n    async with asyncio.timeout(2):\n        async with asyncio.TaskGroup() as group:\n            tasks = [group.create_task(fetch(code)) for code in [\"A\", \"B\"]]\n    print([task.result() for task in tasks])  # ['a', 'b']\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n",
+    "exercise": "Giới hạn chỉ hai coroutine được vào vùng I/O cùng lúc.",
+    "solution": "import asyncio\n\nasync def limited(code, semaphore):\n    async with semaphore:\n        await asyncio.sleep(0.01)\n        return code\n# Tạo asyncio.Semaphore(2) bên trong main rồi truyền cho các task.\n",
+    "qa": [
+      {
+        "question": "Async có làm CPU-bound nhanh hơn không?",
+        "answer": "Không tự động. Nó phù hợp nhiều công việc có thời gian chờ I/O và thư viện hỗ trợ await. CPU-bound lâu vẫn chặn event loop nếu không được chuyển ra ngoài."
+      },
+      {
+        "question": "await f(); await g() có chạy đồng thời không?",
+        "answer": "Không, g chỉ bắt đầu sau khi f xong trong cách viết đó. Tạo task cho cả hai bằng TaskGroup hoặc công cụ điều phối phù hợp để chúng tiến triển chồng lấp."
+      },
+      {
+        "question": "TaskGroup khác gather ở điểm nào quan trọng?",
+        "answer": "TaskGroup quản lý vòng đời có cấu trúc và khi một task thất bại thường hủy các task anh em rồi chờ cleanup. gather mặc định truyền lỗi đầu tiên nhưng không tự hủy tất cả task khác chỉ vì lỗi đó."
+      },
+      {
+        "question": "Xử lý cancellation thế nào?",
+        "answer": "Dọn tài nguyên trong finally và để CancelledError tiếp tục lan truyền, trừ khi có chủ đích rất rõ. Nuốt cancellation có thể phá timeout hoặc TaskGroup."
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "slug": "performance",
+    "title": "Hiệu năng, độ phức tạp và chất lượng thiết kế",
+    "level": "Middle",
+    "concept": "Tối ưu bắt đầu từ xác định dữ liệu, tải và nút thắt. Dùng perf_counter đo khoảng thời gian, timeit cho microbenchmark, cProfile để tìm hàm tốn thời gian và tracemalloc để theo dõi cấp phát Python. So sánh trong điều kiện tương đương; một phép đo đơn lẻ chưa phải kết luận.\n\nThay vòng lặp tra cứu lặp lại O(n*m) bằng index dict có thể đổi thuật toán về O(n+m). Streaming giảm bộ nhớ nhưng không thay thế việc giới hạn output hoặc số key nhóm. Dùng function nhỏ, dependency rõ, exception có ngữ cảnh; tối ưu để người sau đọc được. Khi giao tiếp qua mạng, timeout, giới hạn concurrency và idempotency thường quan trọng hơn micro-optimization.",
+    "pitfall": "Không tối ưu theo cảm giác hoặc dùng benchmark quá nhỏ khác thực tế. Big-O mô tả xu hướng tăng, không quyết định tuyệt đối tốc độ trên dữ liệu nhỏ.",
+    "code": "from time import perf_counter\nproducts = [{\"sku\": \"A\", \"name\": \"Motor\"}, {\"sku\": \"B\", \"name\": \"Sensor\"}]\nstart = perf_counter()\nindex = {product[\"sku\"]: product for product in products}\nprint(index[\"B\"][\"name\"])  # Sensor\nelapsed = perf_counter() - start\nprint(elapsed >= 0)  # True; không cố định thời gian cụ thể\n",
+    "exercise": "Tối ưu việc tìm tên theo sku cho hàng nghìn dòng đơn hàng.",
+    "solution": "def attach_names(lines, products):\n    index = {item[\"sku\"]: item[\"name\"] for item in products}\n    return [{**line, \"name\": index.get(line[\"sku\"], \"Unknown\")} for line in lines]\n# Nếu sku sản phẩm phải duy nhất, validate trùng trước khi tạo index.\n",
+    "qa": [
+      {
+        "question": "Tối ưu code chậm theo thứ tự nào?",
+        "answer": "Tái hiện với dữ liệu đại diện, đo và profile, xác định nút thắt, đổi thuật toán/cách I/O, rồi đo lại và chạy regression test. Tránh sửa nhiều yếu tố cùng lúc."
+      },
+      {
+        "question": "O(n) có luôn nhanh hơn O(n log n) không?",
+        "answer": "Không trên mọi kích thước dữ liệu vì còn hằng số, implementation và cấu trúc truy cập. Big-O hữu ích khi đánh giá xu hướng tăng và khả năng mở rộng."
+      },
+      {
+        "question": "Generator giải quyết mọi vấn đề bộ nhớ không?",
+        "answer": "Không. Nếu downstream gom list, sort tất cả hoặc giữ dict với hàng triệu key, bộ nhớ vẫn tăng. Phải đánh giá toàn bộ pipeline."
+      },
+      {
+        "question": "Mức middle cần thể hiện gì ngoài cú pháp?",
+        "answer": "Giải thích lựa chọn cấu trúc dữ liệu, xử lý lỗi và tài nguyên, viết test hành vi, đọc code hiện có, đo hiệu năng và hiểu giới hạn concurrency. Biết nêu tradeoff thay vì chỉ kể tên tính năng."
+      },
+      {
+        "question": "File CSV 5 GB, bạn xử lý thế nào?",
+        "answer": "Đọc theo dòng/generator, validate từng bản ghi, tổng hợp bằng cấu trúc phù hợp và ghi kết quả có giới hạn. Bộ nhớ vẫn tăng theo số key hoặc ID cần giữ; nếu quá lớn thì dùng external sort, SQLite hoặc xử lý theo batch. Đo bộ nhớ thực tế và quyết định chính sách dòng lỗi trước."
+      },
+      {
+        "question": "API tạo lệnh bị timeout, có retry ngay không?",
+        "answer": "Timeout không cho biết server chưa tạo lệnh. Cần idempotency key hoặc kiểm tra trạng thái theo mã duy nhất trước khi retry. Chỉ retry lỗi tạm thời có giới hạn, timeout và backoff; không lặp thao tác gây trùng nghiệp vụ."
+      },
+      {
+        "question": "Tỷ lệ lỗi trung bình của hai lệnh tính thế nào?",
+        "answer": "Lấy tổng sản phẩm lỗi chia tổng sản phẩm sản xuất, không lấy trung bình hai tỷ lệ nếu số lượng khác nhau. Ví dụ 1/10 và 1/100 cho 2/110, khoảng 1.82%, không phải 5.5%."
+      },
+      {
+        "question": "Một bài refactor có thể làm hỏng dữ liệu dù test pass không?",
+        "answer": "Có, nếu test thiếu invariant, dữ liệu biên hoặc tương tác giữa module. Chọn test hồi quy từ lỗi thật, thêm integration test cho pipeline quan trọng và so sánh đầu ra trước/sau trên dữ liệu đại diện, thay vì chỉ kiểm tra số test pass."
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "slug": "safe-input",
+    "title": "Biên dữ liệu, bảo mật và thực hành code an toàn",
+    "level": "Middle",
+    "concept": "Dữ liệu từ file, HTTP, biến môi trường và người dùng đều cần kiểm tra theo hợp đồng: có trường bắt buộc, đúng kiểu, đúng miền giá trị và giới hạn kích thước. Type hint không thay thế việc này. Không tự đổi dữ liệu sai thành 0 vì có thể biến lỗi thành báo cáo có vẻ hợp lệ.\n\nKhông dùng eval/exec để đọc cấu hình. JSON là lựa chọn cho dữ liệu đơn giản; ast.literal_eval chỉ dùng cho literal Python phù hợp và vẫn cần giới hạn tài nguyên với input không tin cậy. Khi gọi subprocess, truyền danh sách đối số và giữ shell=False; kiểm soát cả chương trình lẫn đối số được phép. Dùng secrets cho token, hashlib cho digest; mật khẩu cần thuật toán dẫn xuất mật khẩu chuyên dụng và salt, không chỉ SHA-256.\n\nContext manager cũng hữu ích ngoài file: lock, transaction và cấu hình tạm. Khi tự viết bằng contextlib.contextmanager, đặt phần thu hồi trong finally để vẫn dọn dẹp nếu code trong with phát sinh lỗi.",
+    "pitfall": "Không ghi token vào repository hoặc log. Không xem việc xử lý exception là thay thế cho validation. Đường dẫn do người dùng nhập cần được giới hạn khi ứng dụng chỉ cho phép truy cập một thư mục.",
+    "code": "from contextlib import contextmanager\nimport hashlib\n\n@contextmanager\ndef operation(name):\n    print(f\"Bắt đầu {name}\")\n    try:\n        yield\n    finally:\n        print(f\"Kết thúc {name}\")\n\nwith operation(\"report\"):\n    print(hashlib.sha256(b\"abc\").hexdigest()[:8])  # ba7816bf\n",
+    "exercise": "Viết hàm nhận đường dẫn tương đối trong một thư mục gốc, từ chối đường dẫn thoát ra ngoài.",
+    "solution": "from pathlib import Path\n\ndef within_root(root: Path, relative: str) -> Path:\n    root = root.resolve()\n    candidate = (root / relative).resolve()\n    if not candidate.is_relative_to(root):\n        raise ValueError(\"Đường dẫn nằm ngoài thư mục cho phép\")\n    return candidate\n# Đây là kiểm tra đường dẫn cho bài tập cục bộ; không tự giải quyết\n# cuộc đua symlink khi có bên khác thay filesystem đồng thời.\n",
+    "qa": [
+      {
+        "question": "Vì sao không dùng eval để đọc dữ liệu?",
+        "answer": "eval thực thi biểu thức Python nên input có thể gọi mã tùy ý. Dùng parser theo định dạng dữ liệu như json, rồi kiểm tra schema và miền giá trị."
+      },
+      {
+        "question": "Truyền list cho subprocess đã đủ an toàn chưa?",
+        "answer": "Nó tránh shell interpretation khi shell=False, nhưng chương trình đích vẫn hiểu option của nó. Cần kiểm soát executable, validate đối số và cân nhắc dấu -- nếu chương trình hỗ trợ."
+      },
+      {
+        "question": "Hash checksum có dùng để lưu mật khẩu không?",
+        "answer": "Không dùng hash nhanh thông thường đơn lẻ để lưu mật khẩu. Cần thuật toán password hashing/KDF phù hợp, salt và chi phí tính toán; secrets dùng cho sinh token khó đoán."
+      },
+      {
+        "question": "Validation nên đặt ở đâu?",
+        "answer": "Ở biên nhận dữ liệu để chuyển dữ liệu thô thành model có hợp đồng rõ. Logic nghiệp vụ vẫn cần giữ invariant của nó; tránh mỗi hàm tự đoán và sửa dữ liệu sai theo cách khác nhau."
+      }
+    ]
+  }
+]

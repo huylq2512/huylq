@@ -1,11 +1,12 @@
 # Huylq · Các dự án AI và tài liệu cá nhân
 
-Kho mã chứa các dự án độc lập. Hai dự án AI chính nằm trong `projects/`:
+Kho mã chứa các dự án độc lập trong `projects/`, gồm các dự án AI và tài liệu thực hành Python:
 
 | Dự án | Mục đích | Bắt đầu |
 |---|---|---|
 | AI Business Management Platform | Tích hợp AI với Odoo 18: hóa đơn, tri thức, agent, MCP và chat Odoo AI trong Discuss | [README dự án](projects/ai-business-platform/README.md) |
 | Hermes + DeepSeek | Chạy Hermes Agent với các model DeepSeek qua gateway GWAI | [README Hermes](projects/hermes-deepseek/README.md) |
+| Python Core Lab | Ôn Python từ cơ bản đến middle: 24 bài học, 100 câu hỏi–trả lời, ví dụ và dự án báo cáo sản xuất | [Bắt đầu học Python](projects/python-core-lab/README.md) |
 
 ## AI trên Odoo
 

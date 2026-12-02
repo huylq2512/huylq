@@ -1,0 +1,5 @@
+order_id,production_date,sku,produced,rejected,unit_cost
+MO-001,2026-12-01,SP-A,100,5,12.50
+MO-002,2026-12-01,SP-B,80,2,20.00
+MO-003,2026-12-02,SP-A,50,1,12.50
+MO-004,2026-12-02,SP-C,0,0,7.25
