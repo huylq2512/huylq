@@ -209,3 +209,22 @@ async def test_count_tool_refuses_arbitrary_domain_or_model():
     request = DiscussTurnRequest(items=[{'role': 'user', 'content': 'Đếm sản phẩm'}])
     with pytest.raises(AIBadOutput, match='invalid tool arguments'):
         await discuss_turn(provider, request.items)
+
+
+@pytest.mark.asyncio
+async def test_disallowed_sales_tool_not_offered_and_cannot_be_executed():
+    provider = FakeProvider()
+    provider.turn_queue.extend([
+        ModelTurn(text='ALLOW'),
+        ModelTurn(text=None, tool_calls=[ToolCall(call_id='sale1', name='search_orders', arguments='{}')]),
+    ])
+    request = DiscussTurnRequest(items=[{'role': 'user', 'content': 'Tổng giá trị đơn bán?'}])
+    result, _ = await discuss_turn(provider, request.items, allowed_tools=['search_products', 'count_products'])
+    assert 'search_orders' not in provider.calls[-1]['tools']
+    assert 'get_order' not in provider.calls[-1]['tools']
+    assert result['tool_calls'] == [] and 'không có quyền' in result['reply']
+
+
+def test_signed_capabilities_cannot_include_arbitrary_tools():
+    with pytest.raises(ValidationError):
+        DiscussTurnRequest(items=[{'role': 'user', 'content': 'Hello'}], allowed_tools=['execute_sql'])

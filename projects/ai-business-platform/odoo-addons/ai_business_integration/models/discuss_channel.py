@@ -7,6 +7,7 @@ from markupsafe import Markup, escape
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError
 from odoo.tools import html2plaintext
+from ..services.chat_tools import chat_context_key
 
 
 class DiscussChannel(models.Model):
@@ -77,7 +78,7 @@ class DiscussChannel(models.Model):
             'channel_id': self.id, 'user_id': owner.id, 'request_message_id': message.id,
             'question': text, 'company_ids': [(6, 0, companies)],
             'company_id': self.env.company.id,
-            'company_key': '%s:%s' % (self.env.company.id, ','.join(map(str, sorted(companies)))),
+            'company_key': chat_context_key(self.env),
         })
         self._ai_post_reply(_("Tôi đã nhận câu hỏi, đang tra cứu dữ liệu cho bạn…"))
         cron = self.env.ref('ai_business_integration.cron_ai_discuss_chat', raise_if_not_found=False)

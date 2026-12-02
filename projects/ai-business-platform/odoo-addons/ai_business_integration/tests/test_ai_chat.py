@@ -164,3 +164,38 @@ class TestOdooAiChat(TransactionCase):
         # The newly supported operation must also be recordable in the audit log.
         log = self.env['ai.execution']._create_log({'operation': 'discuss_chat', 'status': 'success'})
         self.assertEqual(log.operation, 'discuss_chat')
+
+    def test_inventory_user_cannot_query_sales_even_if_odoo_acl_allows_read(self):
+        from odoo.addons.ai_business_integration.services.chat_tools import allowed_read_tools
+
+        sender_env = self.env['sale.order'].with_user(self.sender).env
+        self.assertFalse(self.sender.has_group('sales_team.group_sale_salesman'))
+        self.assertTrue(sender_env['sale.order'].check_access_rights('read', raise_exception=False))
+        self.assertNotIn('search_orders', allowed_read_tools(sender_env))
+        self.assertNotIn('get_order', allowed_read_tools(sender_env))
+        for name, params in [('search_orders', {}), ('get_order', {'order_id': 1})]:
+            with self.assertRaises(AccessError):
+                execute_read_tool(sender_env, name, params)
+
+    def test_sales_role_still_uses_sales_record_rules(self):
+        self.sender.write({'groups_id': [Command.link(self.env.ref('sales_team.group_sale_salesman').id)]})
+        own = self.env['sale.order'].create({'partner_id': self.sender.partner_id.id, 'user_id': self.sender.id})
+        other = self.env['sale.order'].create({'partner_id': self.other.partner_id.id, 'user_id': self.other.id})
+        sender_env = self.env['sale.order'].with_user(self.sender).env
+        own_result = execute_read_tool(sender_env, 'get_order', {'order_id': own.id})
+        self.assertEqual(own_result['id'], own.id)
+        self.assertEqual(execute_read_tool(sender_env, 'search_orders', {'query': other.name}), [])
+        with self.assertRaises(AccessError):
+            execute_read_tool(sender_env, 'get_order', {'order_id': other.id})
+
+    def test_history_is_reset_for_legacy_policy_and_group_changes(self):
+        _, _, previous = self._post('Đơn bán của tôi?')
+        previous.write({'state': 'done', 'answer': 'OLD CONFIDENTIAL SALES AMOUNT'})
+        _, _, current = self._post('Tôi đã hỏi gì?')
+        sender_env = current._sender_env()
+        self.assertIn('OLD CONFIDENTIAL SALES AMOUNT', str(current._history(sender_env)))
+        previous.company_key = 'legacy-key'
+        self.assertNotIn('OLD CONFIDENTIAL SALES AMOUNT', str(current._history(sender_env)))
+        previous.company_key = current.company_key
+        self.sender.write({'groups_id': [Command.link(self.env.ref('sales_team.group_sale_salesman').id)]})
+        self.assertNotIn('OLD CONFIDENTIAL SALES AMOUNT', str(current._history(current._sender_env())))

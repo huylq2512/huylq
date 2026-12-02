@@ -214,3 +214,26 @@ call `setup(env)`, store a newly returned password privately, commit and signal
 registry changes/restart Odoo to invalidate other workers' cached permissions.
 The script neither prints nor contains a password by itself. No HR module is
 installed for this demo; the employee is an internal login account.
+
+
+## Discuss permissions: Sales roles versus technical ACLs
+
+Odoo Inventory users can inherit the technical `sale.order stock worker` read ACL
+on sales orders even when the Sales application/menu is absent. Menu visibility
+is not a data-access boundary. Discuss now requires membership of
+`sales_team.group_sale_salesman` (also implied by higher Sales roles) for
+`search_orders` and `get_order`, in addition to normal ORM ACLs and record rules.
+Inventory lookups still require the Inventory role. The stock ACL itself is not
+removed, because Odoo can use it for logistics workflows.
+
+Odoo sends an HMAC-signed `allowed_tools` capability list for every model turn.
+FastAPI offers only those tools and rejects attempts to call a disabled tool;
+Odoo checks the role again before reading any business records. Inventory-only
+users therefore cannot query sales amounts through Discuss despite the technical
+stock ACL. Sales users continue to see only the orders their record rules allow.
+
+The history context key now includes a policy version and effective group
+fingerprint, as well as active/allowed companies. Legacy answers are not resent
+to the model after this change, and group changes invalidate the prior history
+context (including queued work). Existing messages remain visible to their
+original recipients; the fix cannot retract information already read.

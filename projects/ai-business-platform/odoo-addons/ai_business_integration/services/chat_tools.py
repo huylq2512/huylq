@@ -1,5 +1,7 @@
 """Read-only Discuss tools. Never sudo: this environment belongs to the chat sender."""
 
+import hashlib
+
 from odoo import _
 from odoo.exceptions import AccessError, UserError
 
@@ -7,6 +9,23 @@ READ_TOOLS = {
     'search_products', 'get_product_price', 'check_stock', 'search_customers',
     'get_customer', 'search_orders', 'get_order', 'count_products',
 }
+
+
+def allowed_read_tools(env):
+    tools = set(READ_TOOLS)
+    if not env.user.has_group('sales_team.group_sale_salesman'):
+        tools -= {'search_orders', 'get_order'}
+    if not env.user.has_group('stock.group_stock_user'):
+        tools.discard('check_stock')
+    return tools
+
+
+def chat_context_key(env):
+    # Reset old policy/history and segregate answers when effective group membership changes.
+    groups = ','.join(map(str, sorted(env.user.groups_id.ids)))
+    fingerprint = hashlib.sha256(groups.encode()).hexdigest()[:20]
+    companies = ','.join(map(str, sorted(env.companies.ids)))
+    return 'sales-policy-v2:%s:%s:%s' % (env.company.id, companies, fingerprint)
 
 
 def _positive_id(value):
@@ -53,6 +72,10 @@ def execute_read_tool(env, name, params):
         raise UserError(_("This chat only supports approved read-only tools."))
     if env.su:
         raise AccessError(_("AI lookups must run with the sender's own access rights."))
+    if name not in allowed_read_tools(env):
+        if name in ('search_orders', 'get_order'):
+            raise AccessError(_("You need a Sales user role to query sales orders through Odoo AI."))
+        raise AccessError(_("You do not have permission to use this AI lookup."))
     if name == 'count_products':
         query = _query(params)
         domain = ['|', ('name', 'ilike', query), ('default_code', 'ilike', query)] if query else []

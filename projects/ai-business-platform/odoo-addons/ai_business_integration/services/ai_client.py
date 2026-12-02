@@ -312,9 +312,12 @@ class AiClient:
             raise AiResponseError(_("The extraction issues are malformed."))
         return payload
 
-    def chat_turn(self, items, request_id=None):
+    def chat_turn(self, items, request_id=None, allowed_tools=None):
+        turn_data = {'items': items}
+        if allowed_tools is not None:
+            turn_data['allowed_tools'] = allowed_tools
         payload = self.request(
-            'POST', '/chat/turn', fields={'payload': json.dumps({'items': items}, ensure_ascii=False)},
+            'POST', '/chat/turn', fields={'payload': json.dumps(turn_data, ensure_ascii=False)},
             # The model SDK already retries. Do not multiply its calls on a timeout/503.
             operation='discuss_chat', request_id=request_id, expected=(200,), max_attempts=1)
         if not isinstance(payload.get('reply'), str) or not isinstance(payload.get('tool_calls'), list):

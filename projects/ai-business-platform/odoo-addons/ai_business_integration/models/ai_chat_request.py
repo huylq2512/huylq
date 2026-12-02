@@ -7,7 +7,7 @@ from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, MissingError, UserError
 
 from ..services.ai_client import AiClient, AiClientError, AiResponseError, AiServerError, AiTimeoutError
-from ..services.chat_tools import execute_read_tool
+from ..services.chat_tools import execute_read_tool, allowed_read_tools, chat_context_key
 
 _logger = logging.getLogger(__name__)
 MAX_STEPS = 6
@@ -51,7 +51,9 @@ class AiChatRequest(models.Model):
         return self.with_user(user).with_context(
             allowed_company_ids=company_ids, lang=user.lang or 'en_US').env
 
-    def _history(self):
+    def _history(self, sender_env):
+        if self.company_key != chat_context_key(sender_env):
+            return [{'role': 'user', 'content': self.question}]
         previous = self.search([
             ('channel_id', '=', self.channel_id.id), ('user_id', '=', self.user_id.id),
             ('company_key', '=', self.company_key), ('state', '=', 'done'), ('id', '<', self.id),
@@ -64,10 +66,11 @@ class AiChatRequest(models.Model):
         return items
 
     def _answer(self, sender_env):
-        items = self._history()
+        items = self._history(sender_env)
         client = AiClient(sender_env, login=self.user_id.login)
         for step in range(MAX_STEPS):
-            turn = client.chat_turn(items, request_id='chat-%s-%s' % (self.id, step))
+            turn = client.chat_turn(items, request_id='chat-%s-%s' % (self.id, step),
+                                    allowed_tools=sorted(allowed_read_tools(sender_env)))
             calls = turn.get('tool_calls')
             if not calls:
                 answer = turn.get('reply', '').strip()

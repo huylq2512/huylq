@@ -113,9 +113,12 @@ async def test_without_a_configured_secret_everything_is_refused_with_503(api_cl
     assert response.status_code == 503
 
 
-async def post_discuss_turn(client, items, **sign):
+async def post_discuss_turn(client, items, allowed_tools=None, **sign):
+    payload = {'items': items}
+    if allowed_tools is not None:
+        payload['allowed_tools'] = allowed_tools
     request = client.build_request('POST', f'{BASE}/chat/turn', data={
-        'payload': json.dumps({'items': items}),
+        'payload': json.dumps(payload),
     })
     body = request.read()
     headers = signed('POST', f'{BASE}/chat/turn', body, **sign)
@@ -159,6 +162,22 @@ async def test_signed_python_question_returns_scope_help_not_general_answer(api_
     assert response.status_code == 200
     assert response.json() == {'reply': SCOPE_REPLY, 'tool_calls': []}
     assert len(provider.calls) == 1 and not provider.calls[0]['tools']
+
+
+async def test_signed_employee_capabilities_block_sales_tool(api_client, stack):
+    from app.ai.providers.base import ModelTurn, ToolCall
+
+    provider, _ = stack
+    provider.turn_queue.extend([
+        ModelTurn(text='ALLOW'),
+        ModelTurn(text=None, tool_calls=[ToolCall(call_id='sale1', name='search_orders', arguments='{}')]),
+    ])
+    response = await post_discuss_turn(api_client, [{'role': 'user', 'content': 'Tổng giá trị đơn bán?'}],
+                                       allowed_tools=['search_products', 'count_products'])
+    assert response.status_code == 200
+    assert response.json()['tool_calls'] == []
+    assert 'không có quyền' in response.json()['reply']
+    assert 'search_orders' not in provider.calls[-1]['tools']
 
 
 # --- extraction --------------------------------------------------------------------------
