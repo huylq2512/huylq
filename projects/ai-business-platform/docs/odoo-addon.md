@@ -194,3 +194,23 @@ Tests never touch the network: `services.ai_client._send` (single network bounda
 * The webhook needs a single selectable database (see above). `X-Odoo-Login` is informational only.
 * Sync cron reads whole attachments into memory (max 20 MB each, 50 per run).
 * The shared secret is stored in plain text in `ir.config_parameter` (readable by administrators).
+
+
+## Local employee demo: own products only
+
+Account `odoo.ai.employee.test` is an internal test user with five products named
+`AI TEST - Sản phẩm 01` through `05`. The group **Test employee: own products only**
+restricts both product templates and variants to `create_uid = user.id`; the
+existing multi-company rules still apply. The restriction applies to these two
+models, not all Odoo data. Admin is not assigned to the restrictive group.
+
+Login on port 8069 with the private credential file handed over locally, then open
+Inventory → Products or Discuss → Odoo AI. Catalog count should be 5 types and
+5 variants for this account. Direct reading of another creator's product is denied.
+
+Configuration and test data can be recreated with
+`infrastructure/odoo/create_own_products_demo.py`: load it in an Odoo admin shell,
+call `setup(env)`, store a newly returned password privately, commit and signal
+registry changes/restart Odoo to invalidate other workers' cached permissions.
+The script neither prints nor contains a password by itself. No HR module is
+installed for this demo; the employee is an internal login account.
