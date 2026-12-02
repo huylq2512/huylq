@@ -1,0 +1,7 @@
+.env
+.hermes/
+.runtime/
+workspace/*
+!workspace/.gitkeep
+__pycache__/
+*.pyc

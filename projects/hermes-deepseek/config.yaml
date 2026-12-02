@@ -1,0 +1,22 @@
+model:
+  provider: deepseek
+  default: deepseek-v4-pro
+
+terminal:
+  backend: local
+
+agent:
+  max_turns: 20
+
+compression:
+  enabled: true
+
+auxiliary:
+  compression:
+    provider: main
+  title_generation:
+    provider: main
+  session_search:
+    provider: main
+  web_extract:
+    provider: main
