@@ -2,6 +2,8 @@
 
 Dịch vụ AI cho **Odoo 18**, gồm addon Odoo và backend **FastAPI + PostgreSQL/pgvector + Redis**. Odoo giữ dữ liệu nghiệp vụ, phân quyền và quy trình xác nhận. Backend quản lý model AI, tri thức, agent và nhật ký sử dụng.
 
+Phạm vi chat đã được cập nhật lúc **15:00 ngày 02/12/2026 (UTC+07:00)**: từ chối câu hỏi kiến thức chung/lập trình, chỉ hỗ trợ tra cứu nghiệp vụ nêu dưới đây. Đã kiểm tra trên UI: câu Python bị từ chối, Office Chair vẫn tra được. Quy tắc hiện quản lý trong backend, chưa có màn hình chỉnh sửa trên Odoo.
+
 ## Người dùng làm được gì?
 
 | Tính năng | Thao tác | Kết quả |

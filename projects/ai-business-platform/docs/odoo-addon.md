@@ -54,6 +54,29 @@ the workload. Each model turn has a 25-second deadline; Discuss does not retry
 HTTP calls on top of the model SDK's retries. A permission/provider failure is
 posted as a visible reply, so an overloaded provider does not leave chat hanging.
 
+### Discuss topic restriction
+
+The backend restricts this chat to read-only lookups of company products, prices,
+inventory, customers and sales orders. General knowledge, programming lessons,
+write requests and mixed unrelated requests receive fixed scope help.
+
+Before the first business-model turn, an isolated classifier sees the latest
+question plus reference context. Only the exact `ALLOW` verdict permits a lookup;
+malformed verdicts fail closed. Historical off-topic answers cannot authorize a
+new question. The backend also suppresses unrestricted text before a current
+lookup: without a tool call/result, only fixed scope/clarification help is returned.
+Tool output from an earlier question does not satisfy this check.
+
+The classifier and business call share the 25-second deadline; both token usages
+are counted. The classifier is model-based and should not be treated as a formal
+security boundary against every adversarial prompt. ACLs and tool allowlists
+remain the data-access boundary. Scope rules currently live in
+`backend/app/ai/agents/odoo_chat.py`; there is no Odoo admin editor for them yet.
+
+Verified on **2026-12-02 at 15:00 (UTC+07:00)** in native Discuss: the Python
+question was refused, then Office Chair lookup still returned real list prices.
+Old messages stay in conversation history; new replies apply the updated rules.
+
 ### Temporary DeepSeek override for Discuss
 
 Set these in the platform's local `.env` (keep Gemini's existing variables):
