@@ -5,7 +5,7 @@ from odoo.exceptions import AccessError, UserError
 
 READ_TOOLS = {
     'search_products', 'get_product_price', 'check_stock', 'search_customers',
-    'get_customer', 'search_orders', 'get_order',
+    'get_customer', 'search_orders', 'get_order', 'count_products',
 }
 
 
@@ -53,6 +53,15 @@ def execute_read_tool(env, name, params):
         raise UserError(_("This chat only supports approved read-only tools."))
     if env.su:
         raise AccessError(_("AI lookups must run with the sender's own access rights."))
+    if name == 'count_products':
+        query = _query(params)
+        domain = ['|', ('name', 'ilike', query), ('default_code', 'ilike', query)] if query else []
+        return {
+            'product_templates': env['product.template'].with_context(active_test=True).search_count(domain),
+            'product_variants': env['product.product'].with_context(active_test=True).search_count(domain),
+            'query': query, 'active_only': True,
+            'scope': 'Catalog records visible to this user and allowed companies; not stock quantities.',
+        }
     if name == 'search_products':
         query = _query(params)
         products = env['product.product'].search(

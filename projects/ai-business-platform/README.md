@@ -8,7 +8,7 @@ Phạm vi chat đã được cập nhật lúc **15:00 ngày 02/12/2026 (UTC+07:
 
 | Tính năng | Thao tác | Kết quả |
 |---|---|---|
-| Chat **Odoo AI** | Discuss → Direct messages → Odoo AI, hoặc menu chat góc phải | Hỏi sản phẩm, giá, tồn kho, khách hàng, đơn bán; có lịch sử riêng theo người dùng |
+| Chat **Odoo AI** | Discuss → Direct messages → Odoo AI, hoặc menu chat góc phải | Hỏi sản phẩm, tổng số loại/biến thể sản phẩm, giá, tồn kho, khách hàng, đơn bán; có lịch sử riêng theo người dùng |
 | Trích xuất hóa đơn | Đính kèm hóa đơn vào vendor bill → AI Extract → Review AI extraction | Xem/sửa kết quả, xác nhận đã kiểm tra rồi áp dụng vào hóa đơn nháp; không tự hạch toán |
 | Tri thức tài liệu | Upload/đồng bộ tài liệu → index → hỏi qua knowledge API | Trả lời có dẫn nguồn và kiểm tra quyền tài liệu |
 | Agent nghiệp vụ | Agent API/MCP | Tra cứu dữ liệu và đề xuất báo giá; thao tác ghi phải qua luồng duyệt riêng |

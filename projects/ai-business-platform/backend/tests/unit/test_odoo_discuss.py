@@ -182,3 +182,30 @@ async def test_current_lookup_result_can_be_summarized_without_reclassifying():
     ])
     result, _ = await discuss_turn(provider, request.items)
     assert result['reply'] == 'Có Chair, giá 70 USD.' and len(provider.calls) == 1
+
+
+@pytest.mark.asyncio
+async def test_total_product_question_exposes_count_tool_with_empty_default_filter():
+    provider = FakeProvider()
+    provider.turn_queue.extend([
+        ModelTurn(text='ALLOW'),
+        ModelTurn(text=None, tool_calls=[ToolCall(call_id='total1', name='count_products', arguments='{}')]),
+    ])
+    request = DiscussTurnRequest(items=[{'role': 'user', 'content': 'Mình đang có tổng bao nhiêu sản phẩm?'}])
+    result, _ = await discuss_turn(provider, request.items)
+    assert result['tool_calls'][0]['name'] == 'count_products'
+    assert json.loads(result['tool_calls'][0]['arguments']) == {'query': ''}
+    assert 'count_products' in provider.calls[-1]['tools']
+
+
+@pytest.mark.asyncio
+async def test_count_tool_refuses_arbitrary_domain_or_model():
+    provider = FakeProvider()
+    provider.turn_queue.extend([
+        ModelTurn(text='ALLOW'),
+        ModelTurn(text=None, tool_calls=[ToolCall(call_id='total1', name='count_products',
+                                                  arguments='{"model":"res.users","domain":[]}')]),
+    ])
+    request = DiscussTurnRequest(items=[{'role': 'user', 'content': 'Đếm sản phẩm'}])
+    with pytest.raises(AIBadOutput, match='invalid tool arguments'):
+        await discuss_turn(provider, request.items)

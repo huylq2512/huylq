@@ -16,6 +16,7 @@ class AiExecution(models.Model):
     login = fields.Char(readonly=True)
     operation = fields.Selection([
         ('ping', 'Connection test'),
+        ('discuss_chat', 'Odoo AI chat'),
         ('extraction_start', 'Extraction start'),
         ('extraction_fetch', 'Extraction fetch'),
         ('extraction_webhook', 'Extraction webhook'),

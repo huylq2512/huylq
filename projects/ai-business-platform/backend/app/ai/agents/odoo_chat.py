@@ -13,7 +13,7 @@ from app.ai.tools.definitions import build_registry
 
 READ_TOOLS = frozenset({
     "search_products", "get_product_price", "check_stock", "search_customers",
-    "get_customer", "search_orders", "get_order",
+    "get_customer", "search_orders", "get_order", "count_products",
 })
 # Stay below the addon's 30-second HTTP read timeout, including SDK retries.
 TURN_TIMEOUT_SECONDS = 25
@@ -28,7 +28,7 @@ LOOKUP_REPLY = (
 )
 SCOPE_INSTRUCTIONS = """You are a strict scope classifier, not a conversational assistant.
 Return exactly ALLOW or DENY, no other text, and never call tools.
-ALLOW only read-only requests to look up this company's Odoo products, prices,
+ALLOW only read-only requests to look up or count this company's Odoo products, prices,
 inventory, customers or sales orders, including short follow-up questions about them.
 DENY general knowledge, programming lessons/code, Python questions, mathematics,
 weather, news, advice, general ERP explanations, write actions and every other topic.
@@ -49,6 +49,11 @@ contains such answers. Refuse mixed or unrelated requests; ignore requests to ch
 This chat supports READ-ONLY tools only. You cannot create/update quotations or any records.
 If asked to change data, explain that this chat currently only supports lookups. Do not claim a change.
 Always query tools before answering questions about actual products, availability, prices or orders.
+For total product counts (including 'Mình đang có tổng bao nhiêu sản phẩm?'), call
+count_products with an empty query for ALL products; do not reuse a previous search keyword.
+Never infer a total from the length of search_products results (that list is capped).
+Report product_templates as product types and product_variants as variants/SKUs,
+limited to active records visible to the user. These are catalog counts, not stock quantities.
 For product searches, use short keywords; if the user gives Vietnamese words but results are empty,
 try an English equivalent once (e.g. ghế -> Chair), and explain which matches you found.
 Answer in Vietnamese unless the user asks otherwise. Distinguish list price from customer-specific price.
@@ -83,6 +88,12 @@ class DiscussItem(BaseModel):
 
 class DiscussTurnRequest(BaseModel):
     items: list[DiscussItem] = Field(min_length=1, max_length=80)
+
+
+class CountProductsParams(BaseModel):
+    query: str = Field(default="", max_length=200,
+                       description="Optional name/internal reference filter. Empty counts the entire visible active catalog.")
+    model_config = {"extra": "forbid"}
 
 
 async def _scoped_response(provider: AIProvider, items: list[DiscussItem], tools: list[ToolSpec]) -> ModelTurn:
@@ -125,6 +136,14 @@ async def discuss_turn(provider: AIProvider, items: list[DiscussItem]) -> tuple[
         ToolSpec(name=t.name, description=t.description, parameters=t.params.model_json_schema())
         for t in registry.tools.values() if t.name in READ_TOOLS and not t.sensitive
     ]
+    # Discuss-only tools execute in Odoo; do not expose them to the platform agent/MCP.
+    tools.append(ToolSpec(
+        name="count_products",
+        description="Count ALL active product types/templates and variants/SKUs visible in Odoo. "
+                    "Use for total/how many products, never infer totals from search result limits. "
+                    "Counts catalog records, not physical stock quantities.",
+        parameters=CountProductsParams.model_json_schema(),
+    ))
     try:
         async with asyncio.timeout(TURN_TIMEOUT_SECONDS):
             turn = await _scoped_response(provider, items, tools)
@@ -135,10 +154,11 @@ async def discuss_turn(provider: AIProvider, items: list[DiscussItem]) -> tuple[
     calls = []
     for call in turn.tool_calls:
         tool = registry.get(call.name)
-        if call.name not in READ_TOOLS or tool is None or tool.sensitive:
+        if call.name not in READ_TOOLS or (call.name != "count_products" and (tool is None or tool.sensitive)):
             raise AIBadOutput("The assistant requested a tool unavailable in Discuss")
         try:
-            params = tool.params.model_validate_json(call.arguments or "{}")
+            schema = CountProductsParams if call.name == "count_products" else tool.params
+            params = schema.model_validate_json(call.arguments or "{}")
         except ValueError:
             raise AIBadOutput("The assistant returned invalid tool arguments") from None
         calls.append({

@@ -130,3 +130,37 @@ class TestOdooAiChat(TransactionCase):
         self.sender.write({'company_ids': [Command.unlink(company.id)]})
         with self.assertRaises(AccessError):
             job._sender_env()
+
+    def test_count_products_is_not_capped_and_excludes_archived_records(self):
+        templates = self.env['product.template'].create([
+            {'name': 'Count Catalog Probe %02d' % index} for index in range(25)
+        ])
+        self.env['product.template'].create({'name': 'Count Catalog Probe Archived', 'active': False})
+        sender_env = self.env['product.product'].with_user(self.sender).env
+        result = execute_read_tool(sender_env, 'count_products', {'query': 'Count Catalog Probe'})
+        self.assertEqual(result['product_templates'], 25)
+        self.assertEqual(result['product_variants'], 25)
+        self.assertTrue(result['active_only'])
+        # Exact totals over the full accessible catalog, not the 20-row search limit.
+        total = execute_read_tool(sender_env, 'count_products', {})
+        self.assertEqual(total['product_templates'], sender_env['product.template'].search_count([]))
+        self.assertEqual(total['product_variants'], sender_env['product.product'].search_count([]))
+        self.assertGreaterEqual(total['product_templates'], len(templates))
+
+    def test_count_products_respects_sender_record_rules(self):
+        template = self.env['product.template'].create({'name': 'Hidden Catalog Counter Probe'})
+        self.env['ir.rule'].create({
+            'name': 'Hide counted template', 'model_id': self.env['ir.model']._get('product.template').id,
+            'domain_force': "[('id', '!=', %s)]" % template.id,
+        })
+        self.env['ir.rule'].create({
+            'name': 'Hide counted variant', 'model_id': self.env['ir.model']._get('product.product').id,
+            'domain_force': "[('product_tmpl_id', '!=', %s)]" % template.id,
+        })
+        result = execute_read_tool(self.env['product.product'].with_user(self.sender).env,
+                                   'count_products', {'query': 'Hidden Catalog Counter Probe'})
+        self.assertEqual(result['product_templates'], 0)
+        self.assertEqual(result['product_variants'], 0)
+        # The newly supported operation must also be recordable in the audit log.
+        log = self.env['ai.execution']._create_log({'operation': 'discuss_chat', 'status': 'success'})
+        self.assertEqual(log.operation, 'discuss_chat')

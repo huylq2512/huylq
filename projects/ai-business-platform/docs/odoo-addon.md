@@ -44,7 +44,7 @@ the sender's captured active/allowed companies, **without sudo**. Current ACLs
 and record rules apply; inventory lookups also require the Inventory user group.
 The UI receives the final reply through native Discuss message notifications.
 
-Supported tools: product search, customer search/details, product price, stock,
+Supported tools: product search and catalog counts, customer search/details, product price, stock,
 sales order search/details. This first Discuss integration is read-only: creating
 or updating quotations still uses the platform agent's separate approval flow.
 Model text is escaped before rendering. Chat history/job metadata stays in Odoo;
@@ -53,6 +53,19 @@ Five questions per minute per user and six model/tool steps per question bound
 the workload. Each model turn has a 25-second deadline; Discuss does not retry
 HTTP calls on top of the model SDK's retries. A permission/provider failure is
 posted as a visible reply, so an overloaded provider does not leave chat hanging.
+
+### Product totals in Discuss
+
+Questions such as “Mình đang có tổng bao nhiêu sản phẩm?” use the Discuss-only
+`count_products` tool. It calls ORM `search_count` for `product.template` (product
+types) and `product.product` (variants/SKUs), without pagination limits, sudo or raw
+SQL. Counts include active catalog records visible under the sender's record rules
+and company context. An optional name/reference filter supports scoped counts;
+the empty filter counts the whole accessible catalog, regardless of prior searches.
+
+Catalog counts do not represent physical stock quantities. Archived records are
+excluded. Totals include all visible product kinds, including services. Product
+search's 20-row limit must never be presented as the total catalog size.
 
 ### Discuss topic restriction
 
