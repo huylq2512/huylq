@@ -1,0 +1,484 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Bấm AI Extract · Odoo gọi AI như thế nào?",
+    "output": ".archify/sequence-odoo-ai-20261202-114347/ai-extract.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/huylq2512/huylq.git",
+      "revision": "89beff485bfd4c95cad035554789816b902c17f6"
+    },
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "participants": [
+    {
+      "id": "ui",
+      "label": "Trình duyệt",
+      "type": "frontend",
+      "sublabel": "Trang bill / chatter",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/views/account_move_views.xml",
+          "line": 8,
+          "end_line": 15
+        }
+      ],
+      "drilldowns": [
+        {
+          "href": "review-apply.html",
+          "label": "Review và Apply gọi gì?"
+        },
+        {
+          "href": "document-sync.html",
+          "label": "Upload/sửa/xóa tài liệu đồng bộ ra sao?"
+        },
+        {
+          "href": "test-connection.html",
+          "label": "Test connection gọi gì?"
+        },
+        {
+          "href": "agent-odoo.html",
+          "label": "Agent gọi ngược Odoo để tra cứu/tạo báo giá"
+        }
+      ]
+    },
+    {
+      "id": "odoo",
+      "label": "Odoo + addon",
+      "type": "backend",
+      "sublabel": "account.move / AiClient",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/models/account_move.py",
+          "line": 104,
+          "end_line": 176
+        },
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/services/ai_client.py",
+          "line": 203,
+          "end_line": 238
+        },
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/controllers/ai_api.py",
+          "line": 18,
+          "end_line": 72
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "label": "FastAPI",
+      "type": "backend",
+      "sublabel": "API + task nền",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/api/routes/odoo_inbound.py",
+          "line": 114,
+          "end_line": 176
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/extraction/service.py",
+          "line": 147,
+          "end_line": 242
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/integrations/odoo/callbacks.py",
+          "line": 36,
+          "end_line": 57
+        }
+      ]
+    },
+    {
+      "id": "db",
+      "label": "Kho AI",
+      "type": "database",
+      "sublabel": "PostgreSQL + file",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/api/routes/odoo_inbound.py",
+          "line": 141,
+          "end_line": 159
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/extraction/service.py",
+          "line": 147,
+          "end_line": 182
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/extraction/service.py",
+          "line": 210,
+          "end_line": 234
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "label": "Model AI",
+      "type": "cloud",
+      "sublabel": "Adapter được cấu hình",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/providers/factory.py",
+          "line": 67,
+          "end_line": 86
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/providers/gemini_provider.py",
+          "line": 149,
+          "end_line": 188
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "id": "call-1",
+      "from": "ui",
+      "to": "odoo",
+      "y": 180,
+      "label": "POST /mail/attachment/upload",
+      "variant": "default",
+      "note": "Lưu attachment vào bill; chưa gọi model trích xuất.",
+      "payload": {
+        "summary": "POST /mail/attachment/upload",
+        "sample": {
+          "ufile": "invoice.pdf (binary)",
+          "thread_model": "account.move",
+          "thread_id": 123
+        }
+      }
+    },
+    {
+      "id": "call-2",
+      "from": "odoo",
+      "to": "ui",
+      "y": 280,
+      "label": "Attachment hiển thị trong chatter",
+      "variant": "return"
+    },
+    {
+      "id": "call-3",
+      "from": "ui",
+      "to": "odoo",
+      "y": 406,
+      "label": "RPC: action_ai_extract()",
+      "variant": "default",
+      "note": "Button type=object trên model account.move.",
+      "payload": {
+        "summary": "RPC: action_ai_extract()",
+        "sample": {
+          "url": "/web/dataset/call_button",
+          "model": "account.move",
+          "method": "action_ai_extract",
+          "args": [
+            [
+              123
+            ]
+          ],
+          "kwargs": {}
+        }
+      }
+    },
+    {
+      "id": "call-4",
+      "from": "odoo",
+      "to": "api",
+      "y": 506,
+      "label": "POST /…/extractions",
+      "variant": "security",
+      "note": "Odoo kiểm quyền/draft/file; lưu pending + request_id.",
+      "payload": {
+        "summary": "POST /…/extractions",
+        "sample": {
+          "url": "http://backend:8000/api/v1/odoo-integration/extractions",
+          "headers": {
+            "X-Request-Id": "<uuid>",
+            "X-Odoo-Db": "odoo_ai",
+            "X-Odoo-Login": "<login>",
+            "X-Timestamp": "<unix-seconds>",
+            "X-Signature": "<HMAC, không gửi secret>"
+          },
+          "multipart": {
+            "file": "invoice.pdf (binary)",
+            "odoo_model": "account.move",
+            "odoo_res_id": 123,
+            "odoo_attachment_id": 456,
+            "callback_url": "http://odoo:8069/ai_integration/api/v1/extraction_callback"
+          }
+        }
+      }
+    },
+    {
+      "id": "call-5",
+      "from": "api",
+      "to": "db",
+      "y": 606,
+      "label": "Lưu file + extraction pending",
+      "variant": "default",
+      "note": "Kiểm HMAC, MIME/size, callback allowlist và idempotency."
+    },
+    {
+      "id": "call-6",
+      "from": "db",
+      "to": "api",
+      "y": 706,
+      "label": "extraction_id",
+      "variant": "return"
+    },
+    {
+      "id": "call-7",
+      "from": "api",
+      "to": "odoo",
+      "y": 752,
+      "label": "202 · extraction_id + status",
+      "variant": "return",
+      "payload": {
+        "summary": "202 · extraction_id + status",
+        "sample": {
+          "extraction_id": "<uuid>",
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "call-8",
+      "from": "odoo",
+      "to": "ui",
+      "y": 798,
+      "label": "Thông báo đã gửi; tải lại bill",
+      "variant": "return",
+      "note": "Lưu ai_extraction_id; chưa điền các dòng hóa đơn."
+    },
+    {
+      "id": "call-9",
+      "from": "api",
+      "to": "db",
+      "y": 978,
+      "label": "Đọc file; đặt processing",
+      "variant": "default",
+      "note": "asyncio task trong backend, không phải worker Redis."
+    },
+    {
+      "id": "call-10",
+      "from": "db",
+      "to": "api",
+      "y": 1078,
+      "label": "File gốc + MIME",
+      "variant": "return",
+      "note": "Backend trích text từ PDF hoặc render ảnh nếu là scan."
+    },
+    {
+      "id": "call-11",
+      "from": "api",
+      "to": "model",
+      "y": 1178,
+      "label": "extract_structured(schema, content)",
+      "variant": "default",
+      "note": "Nếu provider Gemini: SDK models.generate_content().",
+      "payload": {
+        "summary": "extract_structured(schema, content)",
+        "sample": {
+          "adapter": "GeminiProvider (khi AI_PROVIDER=gemini)",
+          "model": "settings.gemini_model",
+          "contents": "text và/hoặc ảnh các trang",
+          "config": {
+            "system_instruction": "INVOICE_INSTRUCTIONS",
+            "temperature": 0,
+            "response_mime_type": "application/json",
+            "response_schema": "InvoiceExtraction"
+          }
+        }
+      }
+    },
+    {
+      "id": "call-12",
+      "from": "model",
+      "to": "api",
+      "y": 1278,
+      "label": "JSON hóa đơn + token usage",
+      "variant": "return",
+      "payload": {
+        "summary": "JSON hóa đơn + token usage",
+        "sample": {
+          "invoice_number": {
+            "value": "INV_1025",
+            "status": "extracted"
+          },
+          "tax_amount": {
+            "value": null,
+            "status": "missing"
+          },
+          "lines": "[...]",
+          "total_amount": {
+            "value": 30,
+            "status": "extracted"
+          }
+        }
+      }
+    },
+    {
+      "id": "call-13",
+      "from": "api",
+      "to": "db",
+      "y": 1324,
+      "label": "Normalize + validate; needs_review",
+      "variant": "default",
+      "note": "Lưu result + issues; code kiểm phép tính/ngày/trường bắt buộc."
+    },
+    {
+      "id": "call-14",
+      "from": "db",
+      "to": "api",
+      "y": 1424,
+      "label": "Kết quả đã lưu",
+      "variant": "return"
+    },
+    {
+      "id": "call-15",
+      "from": "api",
+      "to": "odoo",
+      "y": 1550,
+      "label": "POST /ai_integration/…/extraction_callback",
+      "variant": "dashed",
+      "note": "HMAC hai chiều; callback chỉ có id/status.",
+      "payload": {
+        "summary": "POST /ai_integration/…/extraction_callback",
+        "sample": {
+          "url": "http://odoo:8069/ai_integration/api/v1/extraction_callback",
+          "body": {
+            "extraction_id": "<uuid>",
+            "status": "needs_review",
+            "request_id": "<request-uuid>"
+          }
+        }
+      }
+    },
+    {
+      "id": "call-16",
+      "from": "odoo",
+      "to": "api",
+      "y": 1650,
+      "label": "GET /…/extractions/{id}",
+      "variant": "security",
+      "note": "Odoo xác minh callback, rồi tự fetch kết quả bằng request HMAC."
+    },
+    {
+      "id": "call-17",
+      "from": "api",
+      "to": "odoo",
+      "y": 1750,
+      "label": "200 · result + issues + status",
+      "variant": "return",
+      "payload": {
+        "summary": "200 · result + issues + status",
+        "sample": {
+          "extraction_id": "<uuid>",
+          "status": "needs_review",
+          "result": "InvoiceExtraction JSON",
+          "issues": [],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "call-18",
+      "from": "odoo",
+      "to": "api",
+      "y": 1796,
+      "label": "200 · callback đã nhận",
+      "variant": "return",
+      "note": "Odoo lưu ai_extraction_result và needs_review."
+    },
+    {
+      "id": "call-19",
+      "from": "ui",
+      "to": "odoo",
+      "y": 1896,
+      "label": "Tải lại / mở bill",
+      "variant": "default"
+    },
+    {
+      "id": "call-20",
+      "from": "odoo",
+      "to": "ui",
+      "y": 1942,
+      "label": "Hiện Needs review và nút Review",
+      "variant": "return"
+    }
+  ],
+  "segments": [
+    {
+      "from": 156,
+      "to": 305,
+      "label": "A · Đính kèm hóa đơn vào bill đã lưu"
+    },
+    {
+      "from": 382,
+      "to": 823,
+      "label": "B · AI Extract gửi request, nhận 202"
+    },
+    {
+      "from": 954,
+      "to": 1449,
+      "label": "C · Task nền gọi model và lưu kết quả"
+    },
+    {
+      "from": 1526,
+      "to": 1967,
+      "label": "D · Nhận kết quả và cho người dùng duyệt"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Cách đọc",
+      "items": [
+        "Đọc mũi tên từ trên xuống; các cột là thành phần tham gia. Đường nét đứt là phản hồi hoặc thông báo nền.",
+        "Bấm mũi tên để xem payload mẫu; ID/file trong payload chỉ minh họa, không chứa key hoặc secret."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Địa chỉ của request",
+      "items": [
+        "POST /…/extractions = POST /api/v1/odoo-integration/extractions. GET /…/extractions/{id} dùng cùng prefix.",
+        "URL nội bộ đã cấu hình: Odoo → http://backend:8000; callback về http://odoo:8069/ai_integration/api/v1/extraction_callback."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Không tự gọi model khi upload",
+      "items": [
+        "Upload chatter chỉ lưu ir.attachment; có thể enqueue đồng bộ tài liệu nếu model được chọn. Nó không tự chạy trích xuất bill.",
+        "Chỉ bấm AI Extract mới gọi action_ai_extract rồi gửi bản sao file tới FastAPI. Nhánh đồng bộ tài liệu có biểu đồ riêng."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Ranh giới bất đồng bộ",
+      "items": [
+        "202 chỉ báo đã tiếp nhận, không chờ model xong. Đoạn task nền bên dưới có thể chạy xen với lúc HTTP 202 được gửi; thứ tự được tách theo trách nhiệm, không phải trace đo thời gian.",
+        "Callback chỉ báo trạng thái/id. Odoo phải GET lại dữ liệu thật, không lấy trường hóa đơn từ body callback."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Lỗi / fallback",
+      "items": [
+        "Sai HMAC → 401. Request ID cũ → trả extraction cũ để tránh trùng. Lỗi model cuối cùng → failed và cũng có thể báo callback.",
+        "Callback thất bại hoặc không được cấu hình → cron Odoo mỗi phút GET tiếp; chờ quá 24 giờ chuyển failed."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Bằng chứng",
+      "items": [
+        "Logic addon/backend dẫn nguồn tại revision đã ghi. Hai route HTTP chuẩn Odoo /mail/attachment/upload và /web/dataset/call_button đã đối chiếu thêm source Odoo 18 đang chạy trong container.",
+        "Nội dung tiếng Việt; nút điều khiển cố định của Archify vẫn bằng tiếng Anh."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Review / Apply · chỉ xử lý trong Odoo",
+    "output": ".archify/sequence-odoo-ai-20261202-114347/review-apply.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/huylq2512/huylq.git",
+      "revision": "89beff485bfd4c95cad035554789816b902c17f6"
+    },
+    "legend": {
+      "mode": "hidden"
+    },
+    "parentHref": "ai-extract.html"
+  },
+  "participants": [
+    {
+      "id": "ui",
+      "label": "Trình duyệt",
+      "type": "frontend",
+      "sublabel": "Modal Review",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/wizard/ai_extraction_wizard_views.xml",
+          "line": 70,
+          "end_line": 76
+        }
+      ]
+    },
+    {
+      "id": "odoo",
+      "label": "Odoo addon",
+      "type": "backend",
+      "sublabel": "action_ai_review / action_apply",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/models/account_move.py",
+          "line": 266,
+          "end_line": 275
+        },
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/wizard/ai_extraction_wizard.py",
+          "line": 97,
+          "end_line": 145
+        },
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/wizard/ai_extraction_wizard.py",
+          "line": 271,
+          "end_line": 325
+        }
+      ]
+    },
+    {
+      "id": "orm",
+      "label": "Odoo ORM",
+      "type": "database",
+      "sublabel": "Wizard / vendor / bill",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/wizard/ai_extraction_wizard.py",
+          "line": 199,
+          "end_line": 210
+        },
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/wizard/ai_extraction_wizard.py",
+          "line": 212,
+          "end_line": 286
+        },
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/wizard/ai_extraction_wizard.py",
+          "line": 288,
+          "end_line": 325
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "id": "call-1",
+      "from": "ui",
+      "to": "odoo",
+      "y": 180,
+      "label": "RPC: action_ai_review()",
+      "variant": "default",
+      "payload": {
+        "summary": "RPC: action_ai_review()",
+        "sample": {
+          "url": "/web/dataset/call_button",
+          "model": "account.move",
+          "method": "action_ai_review",
+          "args": [
+            [
+              123
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "call-2",
+      "from": "odoo",
+      "to": "orm",
+      "y": 226,
+      "label": "Đọc result; tạo review wizard",
+      "variant": "default",
+      "note": "Chỉ mở khi bill có needs_review và result."
+    },
+    {
+      "id": "call-3",
+      "from": "orm",
+      "to": "odoo",
+      "y": 326,
+      "label": "Wizard ID + dữ liệu đã khớp",
+      "variant": "return",
+      "note": "Khớp vendor theo VAT/tên; kiểm tổng, ngày, trùng hóa đơn."
+    },
+    {
+      "id": "call-4",
+      "from": "odoo",
+      "to": "ui",
+      "y": 426,
+      "label": "ir.actions.act_window · modal",
+      "variant": "return"
+    },
+    {
+      "id": "call-5",
+      "from": "ui",
+      "to": "odoo",
+      "y": 552,
+      "label": "Sửa dữ liệu + reviewed=true",
+      "variant": "default",
+      "note": "Đây là giá trị trên wizard, chưa ghi vào bill."
+    },
+    {
+      "id": "call-6",
+      "from": "ui",
+      "to": "odoo",
+      "y": 652,
+      "label": "RPC: action_apply()",
+      "variant": "default",
+      "payload": {
+        "summary": "RPC: action_apply()",
+        "sample": {
+          "url": "/web/dataset/call_button",
+          "model": "ai.extraction.wizard",
+          "method": "action_apply",
+          "args": [
+            [
+              "<wizard-id>"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "call-7",
+      "from": "odoo",
+      "to": "orm",
+      "y": 698,
+      "label": "Đọc bill / vendor / hóa đơn trùng",
+      "variant": "default",
+      "note": "Addon tự kiểm quyền, draft, reviewed và chạy _validate()."
+    },
+    {
+      "id": "call-8",
+      "from": "orm",
+      "to": "odoo",
+      "y": 798,
+      "label": "Dữ liệu đối chiếu",
+      "variant": "return",
+      "note": "Addon chỉ ghi tiếp nếu không có lỗi chặn; sai thì trả lỗi cho modal."
+    },
+    {
+      "id": "call-9",
+      "from": "odoo",
+      "to": "orm",
+      "y": 874,
+      "label": "move.write(fields + line commands)",
+      "variant": "default",
+      "note": "Ghi vendor, ref, ngày, tiền tệ, dòng hàng; đặt applied."
+    },
+    {
+      "id": "call-10",
+      "from": "orm",
+      "to": "odoo",
+      "y": 974,
+      "label": "Bill nháp đã cập nhật",
+      "variant": "return"
+    },
+    {
+      "id": "call-11",
+      "from": "odoo",
+      "to": "ui",
+      "y": 1020,
+      "label": "Mở lại bill DRAFT",
+      "variant": "return",
+      "note": "Không gọi action_post; không tự hạch toán."
+    }
+  ],
+  "segments": [
+    {
+      "from": 156,
+      "to": 451,
+      "label": "A · Bấm Review AI extraction"
+    },
+    {
+      "from": 528,
+      "to": 1045,
+      "label": "B · Tick reviewed và bấm Apply to draft bill"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Không gọi model lần nữa",
+      "items": [
+        "Review đọc JSON đã lưu trên bill; tạo wizard, khớp vendor và hiển thị cảnh báo.",
+        "Apply kiểm lại quyền/trạng thái/số tiền/ngày/trùng bill rồi ghi Odoo; không gọi FastAPI confirm, không gọi model."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Màn hình cảnh báo",
+      "items": [
+        "Missing/uncertain: người dùng cần đối chiếu. Tax amount missing có thể hiển thị 0.00 trong ô Float, không phải AI đã xác nhận thuế bằng 0.",
+        "Checkbox reviewed mới làm hiện Apply. Checkbox không bỏ qua các điều kiện validation."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Điểm kết thúc",
+      "items": [
+        "Replace xóa dòng cũ rồi thêm dòng mới; append giữ dòng cũ. Odoo tính thuế và có thể cảnh báo chênh tổng.",
+        "AI extraction chuyển applied nhưng account.move vẫn draft. Người dùng Confirm/Post sau đó qua quy trình Odoo thông thường."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# Integrated deployment: start the platform first, then attach Odoo to its network.
+# docker compose --env-file .env -f infrastructure/docker-compose.odoo.yml \
+#   -f infrastructure/docker-compose.odoo-ai.yml up -d
+services:
+  odoo:
+    networks:
+      - default
+      - ai-platform
+
+networks:
+  ai-platform:
+    external: true
+    name: ${AI_PLATFORM_NETWORK:-ai-business_default}

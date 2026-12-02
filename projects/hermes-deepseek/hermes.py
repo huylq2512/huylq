@@ -4,15 +4,13 @@
 from __future__ import annotations
 
 import argparse
-import json
 import os
 from pathlib import Path
+import re
 import shlex
 import shutil
 import subprocess
 import sys
-import urllib.error
-import urllib.request
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / ".runtime" / "hermes-agent"
@@ -20,7 +18,7 @@ DATA = ROOT / ".hermes"
 REPOSITORY = "https://github.com/NousResearch/hermes-agent.git"
 VERSION = "v0.23.5"
 COMMIT = "a428f5344f777ccafe389c79d5b09384abef1437"
-API_BASE = "https://api.deepseek.com"
+CONNECTION_MARKER = "HERMES_CONNECTION_OK"
 
 
 def project_env() -> dict[str, str]:
@@ -51,9 +49,6 @@ def initialize() -> None:
 
 def api_key() -> str:
     """Read only the key, without sourcing arbitrary shell code from .env."""
-    inherited = os.environ.get("DEEPSEEK_API_KEY", "").strip()
-    if inherited:
-        return inherited
     for raw in (ROOT / ".env").read_text(encoding="utf-8").splitlines():
         line = raw.strip()
         if line.startswith("export "):
@@ -61,8 +56,10 @@ def api_key() -> str:
         name, separator, value = line.partition("=")
         if separator and name.strip() == "DEEPSEEK_API_KEY":
             parts = shlex.split(value, comments=True)
-            return " ".join(parts).strip()
-    return ""
+            saved = " ".join(parts).strip()
+            if saved:
+                return saved
+    return os.environ.get("DEEPSEEK_API_KEY", "").strip()
 
 
 def require_key() -> str:
@@ -130,23 +127,30 @@ def check(live: bool) -> int:
         return 1
     print("OK: đã có DEEPSEEK_API_KEY (không hiển thị giá trị).")
     if live:
-        key = require_key()
-        request = urllib.request.Request(
-            API_BASE + "/models",
-            headers={"Authorization": "Bearer " + key, "Accept": "application/json"},
-        )
+        env = project_env()
+        env["DEEPSEEK_API_KEY"] = require_key()
+        command = runtime_command([
+            "chat", "-q", f"Reply with exactly {CONNECTION_MARKER} and nothing else.",
+            "--oneshot", "-Q", "-t", "",
+        ])
+        print("Đang gửi một câu chat ngắn tới provider trong config.yaml…", flush=True)
         try:
-            with urllib.request.urlopen(request, timeout=30) as response:
-                models = json.load(response)
-        except urllib.error.HTTPError as exc:
-            descriptions = {401: "API key không hợp lệ", 402: "tài khoản hết số dư",
-                            429: "vượt giới hạn API"}
-            raise RuntimeError(f"DeepSeek HTTP {exc.code}: "
-                               + descriptions.get(exc.code, "không truy cập được API")) from None
-        except urllib.error.URLError:
-            raise RuntimeError("Không kết nối được DeepSeek API; kiểm tra mạng/proxy.") from None
-        available = [item["id"] for item in models.get("data", [])]
-        print("OK: DeepSeek xác thực thành công. Models: " + ", ".join(available))
+            result = subprocess.run(
+                command, env=env, cwd=ROOT / "workspace", capture_output=True,
+                text=True, timeout=120,
+            )
+        except subprocess.TimeoutExpired:
+            raise RuntimeError("Provider chưa trả lời sau 120 giây; kiểm tra mạng/gateway.") from None
+        if result.returncode or CONNECTION_MARKER not in result.stdout:
+            # Print only status codes, never raw provider errors that may contain credentials.
+            codes = re.findall(r"(?:HTTP\s+|status(?: code)?[:= ]+)([45]\d\d)",
+                               result.stdout + result.stderr, flags=re.IGNORECASE)
+            detail = " HTTP " + ", ".join(dict.fromkeys(codes)) + "." if codes else ""
+            raise RuntimeError(
+                "Không nhận được phản hồi kiểm tra từ provider đã cấu hình." + detail
+                + " Kiểm tra key gateway, quyền model và Base URL."
+            )
+        print("OK: Hermes gọi provider/model đã cấu hình và nhận phản hồi thật thành công.")
     return 0
 
 
@@ -155,7 +159,8 @@ def main() -> int:
     sub = parser.add_subparsers(dest="action", required=True)
     sub.add_parser("install", help="Cài phiên bản Hermes đã ghim và runtime riêng")
     check_parser = sub.add_parser("check", help="Kiểm tra CLI, cấu hình và API key")
-    check_parser.add_argument("--live", action="store_true", help="Xác thực key qua GET /models")
+    check_parser.add_argument("--live", action="store_true",
+                              help="Gửi một câu chat ngắn qua provider đã cấu hình (có tính phí API)")
     sub.add_parser("chat", help="Chat với DeepSeek; truyền tiếp các flags của Hermes",
                    add_help=False)
     sub.add_parser("run", help="Chạy lệnh Hermes gốc, ví dụ: run --help", add_help=False)

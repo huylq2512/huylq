@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Upload / sửa / xóa attachment · đồng bộ tài liệu nền",
+    "output": ".archify/sequence-odoo-ai-20261202-114347/document-sync.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/huylq2512/huylq.git",
+      "revision": "89beff485bfd4c95cad035554789816b902c17f6"
+    },
+    "legend": {
+      "mode": "hidden"
+    },
+    "parentHref": "ai-extract.html"
+  },
+  "participants": [
+    {
+      "id": "odoo",
+      "label": "Odoo attachment",
+      "type": "backend",
+      "sublabel": "create / write / unlink",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/models/ir_attachment.py",
+          "line": 13,
+          "end_line": 60
+        }
+      ]
+    },
+    {
+      "id": "cron",
+      "label": "Outbox + cron",
+      "type": "messagebus",
+      "sublabel": "ai.sync.queue",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/models/ai_sync_queue.py",
+          "line": 36,
+          "end_line": 99
+        },
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/data/ir_cron.xml",
+          "line": 12,
+          "end_line": 19
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "label": "FastAPI",
+      "type": "backend",
+      "sublabel": "documents/sync + indexing",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/api/routes/odoo_inbound.py",
+          "line": 183,
+          "end_line": 216
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/rag/service.py",
+          "line": 101,
+          "end_line": 149
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "label": "Embedding AI",
+      "type": "cloud",
+      "sublabel": "Vector tài liệu",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/providers/gemini_provider.py",
+          "line": 190,
+          "end_line": 210
+        }
+      ]
+    },
+    {
+      "id": "db",
+      "label": "Kho tìm kiếm",
+      "type": "database",
+      "sublabel": "PostgreSQL + pgvector",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/rag/service.py",
+          "line": 130,
+          "end_line": 149
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/modules/documents/odoo_sync.py",
+          "line": 1,
+          "end_line": 73
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "id": "call-1",
+      "from": "odoo",
+      "to": "cron",
+      "y": 180,
+      "label": "Enqueue upsert trong transaction",
+      "variant": "default",
+      "note": "Upload/sửa attachment; gộp item còn pending của cùng file."
+    },
+    {
+      "id": "call-2",
+      "from": "cron",
+      "to": "odoo",
+      "y": 280,
+      "label": "Cron đọc nội dung mới nhất",
+      "variant": "default",
+      "note": "Chỉ khi tới lịch; không chặn thao tác upload của người dùng."
+    },
+    {
+      "id": "call-3",
+      "from": "odoo",
+      "to": "cron",
+      "y": 380,
+      "label": "File bytes + metadata",
+      "variant": "return"
+    },
+    {
+      "id": "call-4",
+      "from": "cron",
+      "to": "api",
+      "y": 426,
+      "label": "POST /…/documents/sync",
+      "variant": "security",
+      "payload": {
+        "summary": "POST /…/documents/sync",
+        "sample": {
+          "url": "http://backend:8000/api/v1/odoo-integration/documents/sync",
+          "multipart": {
+            "event": "upsert",
+            "odoo_attachment_id": 456,
+            "name": "invoice.pdf",
+            "checksum": "<checksum>",
+            "write_date": "<timestamp>",
+            "res_model": "account.move",
+            "res_id": 123,
+            "file": "binary"
+          },
+          "auth": "HMAC giống AI Extract"
+        }
+      }
+    },
+    {
+      "id": "call-5",
+      "from": "api",
+      "to": "db",
+      "y": 472,
+      "label": "Upsert bản sao + xử lý checksum",
+      "variant": "default"
+    },
+    {
+      "id": "call-6",
+      "from": "db",
+      "to": "api",
+      "y": 518,
+      "label": "queued / unchanged",
+      "variant": "return"
+    },
+    {
+      "id": "call-7",
+      "from": "api",
+      "to": "cron",
+      "y": 564,
+      "label": "202 · queued hoặc unchanged",
+      "variant": "return",
+      "note": "Outbox chuyển sent sau HTTP thành công; không chờ index hoàn tất."
+    },
+    {
+      "id": "call-8",
+      "from": "api",
+      "to": "db",
+      "y": 744,
+      "label": "Task index đọc file đã lưu",
+      "variant": "default",
+      "note": "Chỉ schedule khi upsert trả queued; đọc text và chunking."
+    },
+    {
+      "id": "call-9",
+      "from": "db",
+      "to": "api",
+      "y": 844,
+      "label": "File tài liệu + MIME",
+      "variant": "return",
+      "note": "Backend trích text rồi chia đoạn trước khi gọi embed."
+    },
+    {
+      "id": "call-10",
+      "from": "api",
+      "to": "model",
+      "y": 920,
+      "label": "embed(chunks) / embed_content()",
+      "variant": "default",
+      "note": "Gửi text theo batch, dùng RETRIEVAL_DOCUMENT."
+    },
+    {
+      "id": "call-11",
+      "from": "model",
+      "to": "api",
+      "y": 1020,
+      "label": "Vectors + usage",
+      "variant": "return"
+    },
+    {
+      "id": "call-12",
+      "from": "api",
+      "to": "db",
+      "y": 1066,
+      "label": "Thay chunks + vectors; ready",
+      "variant": "default",
+      "note": "Tài liệu từ đây có thể được tìm bởi KnowledgeService, còn phải lọc quyền."
+    },
+    {
+      "id": "call-13",
+      "from": "odoo",
+      "to": "cron",
+      "y": 1246,
+      "label": "[Nếu xóa] enqueue delete",
+      "variant": "default"
+    },
+    {
+      "id": "call-14",
+      "from": "cron",
+      "to": "api",
+      "y": 1292,
+      "label": "POST /…/documents/sync: delete",
+      "variant": "security",
+      "payload": {
+        "summary": "POST /…/documents/sync: delete",
+        "sample": {
+          "event": "delete",
+          "odoo_attachment_id": 456
+        }
+      }
+    },
+    {
+      "id": "call-15",
+      "from": "api",
+      "to": "db",
+      "y": 1338,
+      "label": "Soft-delete tài liệu; xóa chunks",
+      "variant": "default"
+    },
+    {
+      "id": "call-16",
+      "from": "api",
+      "to": "cron",
+      "y": 1384,
+      "label": "202 · deleted / not_found",
+      "variant": "return"
+    }
+  ],
+  "segments": [
+    {
+      "from": 156,
+      "to": 589,
+      "label": "A · Thay đổi file → outbox → HTTP đồng bộ"
+    },
+    {
+      "from": 720,
+      "to": 1091,
+      "label": "B · Index chạy nền khi tài liệu thay đổi"
+    },
+    {
+      "from": 1222,
+      "to": 1409,
+      "label": "C · Nhánh thay thế: người dùng xóa attachment"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Khi nào chạy?",
+      "items": [
+        "Hook chỉ enqueue khi attachment thuộc model đã chọn trong sync_models, có res_id, là binary và trong giới hạn dung lượng. Không gọi HTTP trong transaction upload.",
+        "Cron mặc định mỗi 5 phút. Bật cấu hình không tự quét toàn bộ attachment cũ; create/write/unlink mới tạo các sự kiện."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Không phải trích xuất hóa đơn",
+      "items": [
+        "Nhánh này chuẩn bị nguồn cho hỏi đáp RAG; không điền dữ liệu vào bill và không làm ai_extraction_status thành needs_review.",
+        "Index hiện cần text; ảnh/PDF scan không có text bị failed. Bước AI Extract riêng có thể gửi ảnh cho model đọc."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Retry và xóa",
+      "items": [
+        "Sync lỗi tạm thời → backoff, tối đa 6 lần; action_retry chỉ đưa item failed về pending, không gọi AI ngay.",
+        "Phần Delete là nhánh thay thế khi người dùng xóa file, không phải bước luôn chạy sau upsert."
+      ]
+    }
+  ]
+}

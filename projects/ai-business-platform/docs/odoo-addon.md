@@ -19,6 +19,43 @@ Location: `odoo-addons/ai_business_integration`. Depends on `account`, `sale_man
 
 ## Configuration
 
+### Odoo AI in Discuss
+
+After upgrading `ai_business_integration`, refresh the Odoo browser tab. A separate
+**Odoo AI** contact appears in Discuss → Direct Messages and the top-right native
+chat menu. The **Odoo AI** menu under Discuss reopens the chat if it was unpinned.
+OdooBot remains unchanged. Each internal user has their own two-person channel;
+new internal accounts get one automatically.
+
+Examples: `Có sản phẩm ghế văn phòng không?`, `Sản phẩm này còn bao nhiêu hàng?`,
+`Giá sản phẩm này là bao nhiêu?`. Follow-up questions use the last four successful
+question/answer pairs from the same user and company context.
+
+The message hook only enqueues an `ai.chat.request` and acknowledges the question.
+It triggers the native cron immediately; the one-minute schedule is a fallback.
+The worker calls the existing FastAPI provider through the HMAC-signed
+`POST /api/v1/odoo-integration/chat/turn`. The same AI provider setting used by
+the platform applies; there is no model API key in the browser and no extra
+platform login required for Discuss users.
+
+The backend supplies read-only tool schemas from the existing registry. Odoo
+validates the allowlist again and executes lookups with `with_user(sender)` and
+the sender's captured active/allowed companies, **without sudo**. Current ACLs
+and record rules apply; inventory lookups also require the Inventory user group.
+The UI receives the final reply through native Discuss message notifications.
+
+Supported tools: product search, customer search/details, product price, stock,
+sales order search/details. This first Discuss integration is read-only: creating
+or updating quotations still uses the platform agent's separate approval flow.
+Model text is escaped before rendering. Chat history/job metadata stays in Odoo;
+the stateless turn endpoint records usage and integration metadata in FastAPI.
+Five questions per minute per user and six model/tool steps per question bound
+the workload. Each model turn has a 25-second deadline; Discuss does not retry
+HTTP calls on top of the model SDK's retries. A permission/provider failure is
+posted as a visible reply, so an overloaded provider does not leave chat hanging.
+
+### Connection settings
+
 Settings > AI Integration (administrators), or `ir.config_parameter`:
 
 | Key | Meaning |
@@ -29,6 +66,22 @@ Settings > AI Integration (administrators), or `ir.config_parameter`:
 | `ai_business_integration.sync_models` | Comma separated models whose attachments are synchronised. Empty (default) = nothing. |
 
 Set the secret without the UI: `ODOO_INTEGRATION_SHARED_SECRET=... infrastructure\odoo\bootstrap.ps1` (stored on bootstrap, value not printed).
+
+For both stacks on the same Docker host, attach Odoo to the platform's network
+using the integration override (the platform must already be running):
+
+```bash
+docker compose --env-file .env -f infrastructure/docker-compose.odoo.yml \
+  -f infrastructure/docker-compose.odoo-ai.yml up -d
+```
+
+Use `http://backend:8000` as the AI service URL and `http://odoo:8069` as the
+callback URL. In the platform `.env`, set `ODOO_CONTAINER_URL=http://odoo:8069`,
+`ODOO_CALLBACK_ALLOWED_ORIGINS=["http://odoo:8069"]`, and the same
+`ODOO_INTEGRATION_SHARED_SECRET` as the Odoo setting. Apply environment changes
+with `docker compose --env-file .env -f infrastructure/docker-compose.yml up -d backend`.
+Use both Odoo compose files for subsequent recreations to retain this network.
+This avoids routing through host ports bound to `127.0.0.1`.
 
 Groups: `AI Assistant User` (`ai_business_integration.group_ai_user`) implies `account.group_account_invoice` and is implied by `account.group_account_manager`. Only this group can start/review/apply extractions. The audit log is visible per user (own rows) and to accounting managers (all rows).
 

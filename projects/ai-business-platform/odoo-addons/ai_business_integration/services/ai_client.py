@@ -169,7 +169,8 @@ class AiClient:
 
     # -- core ----------------------------------------------------------------
     def request(self, method, endpoint, *, fields=None, file=None, operation='request',
-                request_id=None, res_model=False, res_id=0, expected=(200, 202)):
+                request_id=None, res_model=False, res_id=0, expected=(200, 202),
+                max_attempts=MAX_ATTEMPTS):
         """Send a signed request and return the decoded JSON object.
 
         :param fields: dict of simple form fields (sent as multipart/form-data)
@@ -184,11 +185,11 @@ class AiClient:
             url = base_url + endpoint
             path = urlsplit(url).path
             prepared = self._prepare(method, url, request_id, fields, file)
-            for attempts in range(1, MAX_ATTEMPTS + 1):
+            for attempts in range(1, max_attempts + 1):
                 try:
                     result, http_status = self._attempt(prepared, secret, request_id, method, path, expected)
                 except AiClientError as exc:
-                    if not exc.retryable or attempts >= MAX_ATTEMPTS:
+                    if not exc.retryable or attempts >= max_attempts:
                         raise
                     _sleep(BACKOFF_SECONDS[attempts - 1])
                     continue
@@ -309,6 +310,32 @@ class AiClient:
                 raise AiResponseError(_("The extraction result is malformed."))
         if not isinstance(payload.get('issues') or [], list):
             raise AiResponseError(_("The extraction issues are malformed."))
+        return payload
+
+    def chat_turn(self, items, request_id=None):
+        payload = self.request(
+            'POST', '/chat/turn', fields={'payload': json.dumps({'items': items}, ensure_ascii=False)},
+            # The model SDK already retries. Do not multiply its calls on a timeout/503.
+            operation='discuss_chat', request_id=request_id, expected=(200,), max_attempts=1)
+        if not isinstance(payload.get('reply'), str) or not isinstance(payload.get('tool_calls'), list):
+            raise AiResponseError(_("Invalid AI chat reply."))
+        if len(payload['tool_calls']) > 5:
+            raise AiResponseError(_("Too many AI tool calls."))
+        from .chat_tools import READ_TOOLS
+
+        for call in payload['tool_calls']:
+            if not isinstance(call, dict) or call.get('name') not in READ_TOOLS:
+                raise AiResponseError(_("The AI requested an unsupported tool."))
+            if not isinstance(call.get('call_id'), str) or not isinstance(call.get('arguments'), str):
+                raise AiResponseError(_("Invalid AI tool call."))
+            try:
+                arguments = json.loads(call['arguments'])
+            except (ValueError, TypeError):
+                raise AiResponseError(_("Invalid AI tool arguments.")) from None
+            if not isinstance(arguments, dict):
+                raise AiResponseError(_("Invalid AI tool arguments."))
+            extra = call.get('extra') or {}
+            call['extra'] = {k: v for k, v in extra.items() if k == 'thought_signature' and isinstance(v, str)}
         return payload
 
     def sync_document(self, event, attachment_id, attachment=None, request_id=None):

@@ -1,6 +1,18 @@
 model:
-  provider: deepseek
+  provider: custom:gwai
   default: deepseek-v4-pro
+
+providers:
+  gwai:
+    name: GWAI DeepSeek
+    api: https://1gw.gwai.cloud
+    key_env: DEEPSEEK_API_KEY
+    transport: anthropic_messages
+    default_model: deepseek-v4-pro
+    models:
+      deepseek-v4-pro: {}
+      deepseek-v4.1-flash: {}
+      deepseek-v4.1-flash-1017: {}
 
 terminal:
   backend: local
@@ -20,3 +32,11 @@ auxiliary:
     provider: main
   web_extract:
     provider: main
+telemetry:
+  shared_metrics:
+    enabled: false
+    send: false
+    offer_version: 2
+onboarding:
+  seen:
+    tool_progress_prompt: true

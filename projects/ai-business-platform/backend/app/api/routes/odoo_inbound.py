@@ -15,6 +15,7 @@ from pydantic import BaseModel
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.ai.extraction.models import DocumentExtraction
+from app.ai.agents.odoo_chat import DiscussTurnRequest, discuss_turn
 from app.ai.extraction.service import ExtractionService
 from app.ai.rag.service import IndexingService
 from app.api.dependencies import (
@@ -109,6 +110,28 @@ class ExtractionState(BaseModel):
 @router.get("/ping")
 async def ping(call: OdooCall = Depends(verify_odoo_request)) -> dict[str, str]:
     return {"status": "ok", "contract": "1"}
+
+
+@router.post("/chat/turn")
+async def chat_turn(
+    request: Request,
+    payload: Annotated[str, Form(max_length=200_000)],
+    call: OdooCall = Depends(verify_odoo_request),
+    session: AsyncSession = Depends(get_session),
+):
+    """A signed Discuss turn. Odoo executes the read-only tools under the sender's ACLs."""
+    from pydantic import ValidationError
+
+    try:
+        data = DiscussTurnRequest.model_validate_json(payload)
+    except ValidationError:
+        raise BadRequestError("Invalid Discuss chat payload") from None
+    started = time.perf_counter()
+    async with request.app.state.monitor.execution("odoo_chat", None, call.request_id) as run:
+        result, usage = await discuss_turn(request.app.state.provider, data.items)
+        await run.add_usage(usage)
+    await _log(session, call, "POST chat/turn", started)
+    return result
 
 
 @router.post("/extractions", response_model=ExtractionAccepted, status_code=status.HTTP_202_ACCEPTED)

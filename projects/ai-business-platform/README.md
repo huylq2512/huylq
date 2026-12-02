@@ -1,4 +1,74 @@
-﻿# AI Business Management Platform
+# AI Business Management Platform · Tổng quan
+
+Dịch vụ AI cho **Odoo 18**, gồm addon Odoo và backend **FastAPI + PostgreSQL/pgvector + Redis**. Odoo giữ dữ liệu nghiệp vụ, phân quyền và quy trình xác nhận. Backend quản lý model AI, tri thức, agent và nhật ký sử dụng.
+
+## Người dùng làm được gì?
+
+| Tính năng | Thao tác | Kết quả |
+|---|---|---|
+| Chat **Odoo AI** | Discuss → Direct messages → Odoo AI, hoặc menu chat góc phải | Hỏi sản phẩm, giá, tồn kho, khách hàng, đơn bán; có lịch sử riêng theo người dùng |
+| Trích xuất hóa đơn | Đính kèm hóa đơn vào vendor bill → AI Extract → Review AI extraction | Xem/sửa kết quả, xác nhận đã kiểm tra rồi áp dụng vào hóa đơn nháp; không tự hạch toán |
+| Tri thức tài liệu | Upload/đồng bộ tài liệu → index → hỏi qua knowledge API | Trả lời có dẫn nguồn và kiểm tra quyền tài liệu |
+| Agent nghiệp vụ | Agent API/MCP | Tra cứu dữ liệu và đề xuất báo giá; thao tác ghi phải qua luồng duyệt riêng |
+
+Chat Discuss hiện hỗ trợ **chỉ đọc**; quyền Odoo và công ty đang chọn của người hỏi vẫn được áp dụng. Hỏi đáp tri thức và luồng duyệt báo giá qua API/MCP là các luồng riêng, chưa được đưa toàn bộ vào chat Discuss.
+
+## Luồng Odoo AI
+
+```text
+Người dùng gửi tin nhắn trong Discuss
+  → addon tạo ai.chat.request và báo đã nhận câu hỏi
+  → cron nền gọi POST /api/v1/odoo-integration/chat/turn có chữ ký HMAC
+  → model chọn công cụ tra cứu
+  → Odoo chạy công cụ bằng quyền người hỏi, gửi kết quả cho model
+  → Odoo AI đăng câu trả lời vào cuộc chat native
+```
+
+Tối đa 5 câu hỏi/phút/người, 6 lượt model/công cụ/câu hỏi, 25 giây/lượt model. Khi model quá tải hoặc chậm, Odoo AI đăng thông báo lỗi để người dùng thử lại.
+
+## Chạy local bằng Docker trên Linux
+
+Thực hiện trong thư mục `projects/ai-business-platform`:
+
+```bash
+cp .env.example .env  # Chỉ làm lần đầu; điền secret và key cục bộ.
+docker compose --env-file .env -f infrastructure/docker-compose.yml up -d --build
+docker compose --env-file .env -f infrastructure/docker-compose.odoo.yml \
+  -f infrastructure/docker-compose.odoo-ai.yml up -d
+```
+
+Khởi tạo database/addon theo [hướng dẫn triển khai](docs/04-deployment.md) và [addon](docs/odoo-addon.md). File compose bổ sung nối Odoo vào mạng backend; cần dùng cả hai file Odoo khi tạo lại container.
+
+| Dịch vụ local | Địa chỉ |
+|---|---|
+| Odoo | http://127.0.0.1:8069 |
+| Backend | http://127.0.0.1:8000 |
+| API docs | `/docs` khi backend không chạy production |
+
+Trong **Settings → AI Integration**, URL nội bộ là `http://backend:8000`; shared secret phải khớp `ODOO_INTEGRATION_SHARED_SECRET` ở backend. URL callback nội bộ là `http://odoo:8069` khi hai service cùng mạng. Không dùng API key model làm shared secret.
+
+Backend chọn provider qua `.env`: `AI_PROVIDER`, khóa tương ứng và model. Hermes là [dự án riêng](../hermes-deepseek/README.md); cấu hình GWAI/DeepSeek của Hermes không tự áp dụng cho backend này.
+
+## Cấu trúc và tài liệu
+
+- `backend/app/api/`: API, xác thực và các route Odoo gọi vào.
+- `backend/app/ai/`: provider, extraction, RAG, agent, tools và monitoring.
+- `backend/app/integrations/`: business gateway và Odoo JSON-RPC.
+- `odoo-addons/ai_business_integration/`: addon, chat Discuss, wizard và cron.
+- `infrastructure/`: Docker Compose và công cụ khởi tạo Odoo.
+- [Cấu hình và vận hành addon](docs/odoo-addon.md).
+- [Sơ đồ gọi AI theo từng action Odoo](docs/diagrams/README.md).
+- [Nhật ký công việc và bàn giao theo giờ Việt Nam](docs/worklogs/2026-12-02.md).
+
+## Trạng thái kiểm thử ngày 02/12/2026
+
+Addon đã qua **56 test, 0 failed, 0 errors**. Backend đã qua **16 test integration inbound** và **4 test unit cho Discuss**, cùng bộ unit đã chạy trong phiên làm việc. Đã xác nhận Odoo AI riêng với OdooBot, nhận câu hỏi và hiển thị phản hồi lỗi trên giao diện native.
+
+**Còn chờ test sử dụng:** model Gemini đang cấu hình trả HTTP 503 do quá tải khi gọi thật. Chưa xác nhận được câu trả lời tra cứu thành công trên UI. Người dùng sẽ test tiếp sau; không đổi sang dữ liệu giả để coi như thành công.
+
+Các chi tiết kỹ thuật và hướng dẫn API bên dưới được giữ để phát triển/vận hành.
+
+---
 
 An AI layer for **Odoo 18**: invoice extraction, a permission-aware knowledge base (RAG), a tool-using sales/inventory
 agent with human approval, and an MCP server. **Odoo is the source of truth**; this platform owns the AI side
@@ -11,7 +81,7 @@ agent with human approval, and an MCP server. **Odoo is the source of truth**; t
                                          \--> MCP server (/mcp) for Claude Desktop, Cursor, ...
 ```
 
-## What works (all verified by running it; see docs/05)
+## Capabilities (verification details: docs/05 and dated worklog)
 | Capability | Where |
 |---|---|
 | Auth (JWT, Argon2id, logout revocation), RBAC, user/role admin | `backend/app/modules` |
@@ -23,6 +93,7 @@ agent with human approval, and an MCP server. **Odoo is the source of truth**; t
 | **MCP server** (9 tools, 4 resources) over streamable HTTP with bearer auth | `app/mcp` |
 | AI usage/cost tracking, rate limits, token budgets | `app/ai/monitoring`, `/api/v1/ai/usage` |
 | **Odoo addon** `ai_business_integration` (extract button, review wizard, sync outbox, price API, audit log) | `odoo-addons/` |
+| **Odoo AI in Discuss**: separate private AI contact, products/prices/stock/customers/orders, native chat notifications | `odoo-addons/ai_business_integration/models/discuss_channel.py` |
 
 AI providers: **Gemini** (`AI_PROVIDER=gemini`, default; `GEMINI_API_KEY`), **Claude** (`AI_PROVIDER=claude`; `ANTHROPIC_API_KEY`, optional `ANTHROPIC_BASE_URL`; Claude has no embeddings so search still uses Gemini/OpenAI embeddings), OpenAI (`AI_PROVIDER=openai`) or an offline demo provider (`fake`). Without a key everything except the AI calls themselves keeps working (they answer 503).
 
@@ -55,7 +126,7 @@ Local development (backend on the host): see `backend/` — `py -3.12 -m venv .v
 | Agent | `POST /api/v1/agent/chat`, `POST /api/v1/agent/approvals/{id}/decision`, `GET /approvals`, `/conversations` |
 | Odoo link | `PUT/GET/DELETE /api/v1/integrations/odoo/credentials`, `GET /ping`, `GET /logs` |
 | Monitoring | `GET /api/v1/ai/usage`, `/ai/executions` |
-| From Odoo (HMAC-signed) | `/api/v1/odoo-integration/{ping,extractions,documents/sync}` — contract in `docs/03` |
+| From Odoo (HMAC-signed) | `/api/v1/odoo-integration/{ping,extractions,documents/sync,chat/turn}` — contract in `docs/03` |
 | MCP | `POST /mcp/` with `Authorization: Bearer <access token>` (JSON-RPC: `tools/list`, `tools/call`, `resources/read`) |
 
 Errors are always `{"error": {"code", "message", "request_id", "details"}}`.
@@ -72,7 +143,7 @@ caller's permissions and their own Odoo rights, is rate-limited and is logged. (
 cd backend
 python -m pytest                 # 350+ tests: unit + integration (needs `docker compose up -d db redis`)
 python -m pytest -m odoo         # gateway against a REAL Odoo 18 (needs the Odoo stack running)
-powershell infrastructure\odoo\run-tests.ps1   # the addon's 46 tests, throw-away database
+powershell infrastructure\odoo\run-tests.ps1   # the addon's 56 tests (2026-12-02), throw-away database
 python scripts/perf_check.py --email ... --password ...    # latency/throughput snapshot
 ```
 
@@ -80,9 +151,9 @@ python scripts/perf_check.py --email ... --password ...    # latency/throughput 
 `docs/01` architecture & original schema plan · `docs/02` Odoo integration decisions · `docs/03` Odoo<->FastAPI contract ·
 `docs/04` deployment · `docs/05` security controls, test map, performance, known limitations · `docs/odoo-addon.md` the addon.
 
-## Honest status
+## Earlier verification notes and remaining limitations
 - **Gemini was exercised live** (real key, `gemini-3.5-flash` + `gemini-embedding-001`) together with a real Odoo 18: document indexing, Vietnamese RAG answers with citations, invoice extraction, agent lookups and multi-step stock questions, a quotation created as an Odoo draft after approval, MCP calls. The OpenAI and Claude adapters are tested against stubbed SDK clients only (no live call: no valid key was available).
-- **Free-tier quota:** a free Gemini key allows only ~20 generation requests per model per day (HTTP 429 `RESOURCE_EXHAUSTED`). That is enough for a demo but not for real use: enable billing on the Google project. The agent retries transient errors and still reports an already-executed approval truthfully when the model is rate-limited afterwards.
+- **Earlier quota observation:** a previous live run hit HTTP 429 `RESOURCE_EXHAUSTED`. Limits depend on the configured model and account; check the provider account before further live testing. The agent retries transient errors and still reports an already-executed approval truthfully when the model is rate-limited afterwards.
 - The final live run after the last fix could not be repeated because the daily quota was exhausted; that fix is covered by integration tests (including a simulated quota error).
 - Odoo's review wizard was verified through tests and module install, not clicked through in a browser.
 - Full list of limitations: `docs/05-security-and-quality.md`.

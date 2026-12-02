@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Test connection · kiểm đường truyền và shared secret",
+    "output": ".archify/sequence-odoo-ai-20261202-114347/test-connection.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/huylq2512/huylq.git",
+      "revision": "89beff485bfd4c95cad035554789816b902c17f6"
+    },
+    "legend": {
+      "mode": "hidden"
+    },
+    "parentHref": "ai-extract.html"
+  },
+  "participants": [
+    {
+      "id": "ui",
+      "label": "Trình duyệt",
+      "type": "frontend",
+      "sublabel": "Settings → AI Integration",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/views/res_config_settings_views.xml",
+          "line": 12,
+          "end_line": 29
+        }
+      ]
+    },
+    {
+      "id": "odoo",
+      "label": "Odoo addon",
+      "type": "backend",
+      "sublabel": "action_ai_test_connection",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/models/res_config_settings.py",
+          "line": 20,
+          "end_line": 29
+        },
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/services/ai_client.py",
+          "line": 263,
+          "end_line": 268
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "label": "FastAPI",
+      "type": "backend",
+      "sublabel": "HMAC ping endpoint",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/api/routes/odoo_inbound.py",
+          "line": 48,
+          "end_line": 78
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/api/routes/odoo_inbound.py",
+          "line": 109,
+          "end_line": 111
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "id": "call-1",
+      "from": "ui",
+      "to": "odoo",
+      "y": 180,
+      "label": "RPC: action_ai_test_connection()",
+      "variant": "default",
+      "payload": {
+        "summary": "RPC: action_ai_test_connection()",
+        "sample": {
+          "url": "/web/dataset/call_button",
+          "model": "res.config.settings",
+          "method": "action_ai_test_connection",
+          "args": [
+            [
+              "<settings-id>"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "call-2",
+      "from": "odoo",
+      "to": "api",
+      "y": 226,
+      "label": "GET /…/ping + HMAC",
+      "variant": "security",
+      "note": "Odoo lưu settings bằng execute() trước khi thử kết nối.",
+      "payload": {
+        "summary": "GET /…/ping + HMAC",
+        "sample": {
+          "url": "http://backend:8000/api/v1/odoo-integration/ping",
+          "headers": [
+            "X-Request-Id",
+            "X-Timestamp",
+            "X-Signature",
+            "X-Odoo-Db",
+            "X-Odoo-Login"
+          ]
+        }
+      }
+    },
+    {
+      "id": "call-3",
+      "from": "api",
+      "to": "odoo",
+      "y": 326,
+      "label": "200 · status=ok, contract=1",
+      "variant": "return"
+    },
+    {
+      "id": "call-4",
+      "from": "odoo",
+      "to": "ui",
+      "y": 372,
+      "label": "display_notification: thành công",
+      "variant": "return"
+    }
+  ],
+  "segments": [],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Ý nghĩa thành công",
+      "items": [
+        "Chứng minh Odoo gọi được FastAPI và hai bên chấp nhận chữ ký HMAC.",
+        "Không gọi Gemini/DeepSeek, không kiểm API key model hay chất lượng trích xuất. Ping OK nhưng model hết quota vẫn có thể làm AI Extract thất bại."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Khi thất bại",
+      "items": [
+        "Không có URL/secret: addon báo lỗi cấu hình trước khi gửi. Network lỗi: không gọi được backend.",
+        "Backend chưa cấu hình secret trả 503; sai chữ ký/đồng hồ trả 401. Thông báo lỗi được hiện trong notification."
+      ]
+    }
+  ]
+}

@@ -4,3 +4,4 @@ access_ai_execution_manager,ai.execution manager,model_ai_execution,account.grou
 access_ai_sync_queue_manager,ai.sync.queue manager,model_ai_sync_queue,account.group_account_manager,1,1,0,0
 access_ai_extraction_wizard_user,ai.extraction.wizard user,model_ai_extraction_wizard,group_ai_user,1,1,1,1
 access_ai_extraction_wizard_line_user,ai.extraction.wizard.line user,model_ai_extraction_wizard_line,group_ai_user,1,1,1,1
+access_ai_chat_request_system,ai.chat.request system,model_ai_chat_request,base.group_system,1,1,1,1
