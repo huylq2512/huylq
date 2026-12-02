@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/huylq/bhsoft/huylq/.archify/workflow-odoo-ai-20261202-112854/agent.json",
+    "sha256": "0fd646c693bdbff17f19eeb1085a409f84b8b3a8b77e0e4624139628df6e0ba3",
+    "bytes": 10470
+  },
+  "artifact": {
+    "path": "/home/huylq/bhsoft/huylq/.archify/workflow-odoo-ai-20261202-112854/agent.html",
+    "sha256": "793d8faab06aa655a558c86c83b735488e56f687ea065a570df6c362e35e094e",
+    "bytes": 949907
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/huylq/bhsoft/huylq/.archify/workflow-odoo-ai-20261202-112854/agent.finalize.json",
+    "summaryReceipt": "/home/huylq/bhsoft/huylq/.archify/workflow-odoo-ai-20261202-112854/agent.finalize-summary.json",
+    "browserCheckReceipt": "/home/huylq/bhsoft/huylq/.archify/workflow-odoo-ai-20261202-112854/agent.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "89beff485bfd4c95cad035554789816b902c17f6",
+    "count": 20
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-02T04:29:04.726Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2555,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

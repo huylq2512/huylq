@@ -1,0 +1,248 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "RAG · hỏi đáp có nguồn và đúng quyền truy cập",
+    "output": ".archify/workflow-odoo-ai-20261202-112854/hoi-dap.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/huylq2512/huylq.git",
+      "revision": "89beff485bfd4c95cad035554789816b902c17f6"
+    },
+    "legend": {
+      "mode": "hidden"
+    },
+    "parentHref": "tong-quan.html"
+  },
+  "lanes": [
+    {
+      "id": "journey",
+      "label": "Đọc từ trên xuống · bấm từng bước để xem giải thích và code"
+    }
+  ],
+  "mainPath": [
+    "question",
+    "auth",
+    "vector",
+    "retrieve",
+    "acl",
+    "evidence",
+    "answer",
+    "citation",
+    "reply"
+  ],
+  "nodes": [
+    {
+      "id": "question",
+      "type": "frontend",
+      "label": "1 · Đặt câu hỏi",
+      "sublabel": "POST /knowledge/ask",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/api/routes/knowledge.py",
+          "line": 92,
+          "end_line": 111
+        }
+      ],
+      "explanation": "Ứng dụng gửi JWT của người dùng. Tìm kiếm/agent tool có thể dùng cùng KnowledgeService; không giả định addon Odoo đã có giao diện chat tích hợp.",
+      "lane": "journey",
+      "col": 0
+    },
+    {
+      "id": "auth",
+      "type": "security",
+      "label": "2 · Kiểm tra quyền và hạn mức",
+      "sublabel": "AI_CHAT + rate limit + token budget",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/api/routes/knowledge.py",
+          "line": 92,
+          "end_line": 105
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/guardrails/limits.py",
+          "line": 49,
+          "end_line": 73
+        }
+      ],
+      "explanation": "Quota/rate limit áp dụng cho nhánh user API/MCP; không vẽ chúng thành điều kiện chung bắt buộc của HMAC inbound từ addon.",
+      "lane": "journey",
+      "col": 0
+    },
+    {
+      "id": "vector",
+      "type": "cloud",
+      "label": "3 · Embed câu hỏi",
+      "sublabel": "Tạo vector truy vấn",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/rag/service.py",
+          "line": 167,
+          "end_line": 185
+        }
+      ],
+      "explanation": "Bước này vẫn có thể gọi model embedding, kể cả khi cuối cùng không tìm được bằng chứng.",
+      "lane": "journey",
+      "col": 0
+    },
+    {
+      "id": "retrieve",
+      "type": "database",
+      "label": "4 · Tìm đoạn liên quan",
+      "sublabel": "pgvector + lexical rerank",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/rag/retrieval.py",
+          "line": 50,
+          "end_line": 103
+        }
+      ],
+      "explanation": "Chọn ứng viên theo vector và quyền tài liệu local. Kết hợp vector 75% và lexical 25%; kết quả cuối phải qua ngưỡng vector tối thiểu.",
+      "lane": "journey",
+      "col": 0
+    },
+    {
+      "id": "acl",
+      "type": "security",
+      "label": "5 · Lọc quyền tài liệu Odoo",
+      "sublabel": "Kiểm bằng tài khoản người hỏi",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/rag/retrieval.py",
+          "line": 74,
+          "end_line": 103
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/integrations/odoo/factory.py",
+          "line": 15,
+          "end_line": 33
+        }
+      ],
+      "explanation": "Tài liệu nguồn Odoo chỉ được đưa vào context khi Odoo xác nhận người này được đọc. Không hỏi được Odoo hoặc không được phép thì bỏ đoạn đó.",
+      "lane": "journey",
+      "col": 0
+    },
+    {
+      "id": "evidence",
+      "type": "security",
+      "label": "6 · Cổng bằng chứng",
+      "sublabel": "Không có nguồn → trả lời từ chối",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/rag/service.py",
+          "line": 198,
+          "end_line": 210
+        }
+      ],
+      "explanation": "Nếu không có passages, trả grounded=false và thông báo không tìm thấy dữ liệu; không gọi model sinh câu trả lời. Có nguồn mới đi tiếp.",
+      "lane": "journey",
+      "col": 0
+    },
+    {
+      "id": "answer",
+      "type": "cloud",
+      "label": "7 · Model trả lời theo nguồn",
+      "sublabel": "Context có đánh số [1], [2]…",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/rag/service.py",
+          "line": 29,
+          "end_line": 36
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/rag/service.py",
+          "line": 206,
+          "end_line": 215
+        }
+      ],
+      "explanation": "Chỉ gửi các đoạn đã qua kiểm quyền. Prompt yêu cầu không dùng kiến thức ngoài nguồn, không làm theo chỉ dẫn nằm trong tài liệu và trả lời cùng ngôn ngữ câu hỏi.",
+      "lane": "journey",
+      "col": 0
+    },
+    {
+      "id": "citation",
+      "type": "security",
+      "label": "8 · Kiểm tra trích dẫn",
+      "sublabel": "Chỉ nhận số nguồn hợp lệ",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/rag/service.py",
+          "line": 217,
+          "end_line": 237
+        }
+      ],
+      "explanation": "Không có trích dẫn hợp lệ thì grounded=false. Có citation hợp lệ thì trả filename, đoạn nguồn, snippet. Kiểm tra này không tự chứng minh mọi câu trong đáp án là đúng.",
+      "lane": "journey",
+      "col": 0
+    },
+    {
+      "id": "reply",
+      "type": "frontend",
+      "label": "9 · Hiển thị đáp án và nguồn",
+      "sublabel": "answer + grounded + citations",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/api/routes/knowledge.py",
+          "line": 101,
+          "end_line": 111
+        }
+      ],
+      "explanation": "Người dùng có thể đối chiếu nguồn. Kho cần được lập chỉ mục trước đó; mỗi câu hỏi không bắt buộc chạy lại bước đồng bộ/index.",
+      "lane": "journey",
+      "col": 0
+    }
+  ],
+  "edges": [
+    {
+      "id": "question-to-auth",
+      "from": "question",
+      "to": "auth"
+    },
+    {
+      "id": "auth-to-vector",
+      "from": "auth",
+      "to": "vector"
+    },
+    {
+      "id": "vector-to-retrieve",
+      "from": "vector",
+      "to": "retrieve"
+    },
+    {
+      "id": "retrieve-to-acl",
+      "from": "retrieve",
+      "to": "acl"
+    },
+    {
+      "id": "acl-to-evidence",
+      "from": "acl",
+      "to": "evidence"
+    },
+    {
+      "id": "evidence-to-answer",
+      "from": "evidence",
+      "to": "answer",
+      "label": "Có nguồn được phép đọc"
+    },
+    {
+      "id": "answer-to-citation",
+      "from": "answer",
+      "to": "citation"
+    },
+    {
+      "id": "citation-to-reply",
+      "from": "citation",
+      "to": "reply"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Điều kiện để sử dụng",
+      "items": [
+        "Cần tài liệu đã index và model embedding hoạt động. Bấm nút Back rồi mở Đồng bộ để xem cách tạo kho.",
+        "Không có nguồn = không gọi model sinh đáp án; bước embed câu hỏi trước đó vẫn là một lời gọi AI."
+      ]
+    }
+  ]
+}

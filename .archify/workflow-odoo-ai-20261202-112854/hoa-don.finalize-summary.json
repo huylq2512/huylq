@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/huylq/bhsoft/huylq/.archify/workflow-odoo-ai-20261202-112854/hoa-don.json",
+    "sha256": "f2a898cc087268e527fcfe9f4dcba862817756c2e5514e94d6cc1c589248a835",
+    "bytes": 12052
+  },
+  "artifact": {
+    "path": "/home/huylq/bhsoft/huylq/.archify/workflow-odoo-ai-20261202-112854/hoa-don.html",
+    "sha256": "3ed75729a988171942fcce1d7a9648d71f2b57c59d8f8d8eff53ba10f90cfbe7",
+    "bytes": 954555
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/huylq/bhsoft/huylq/.archify/workflow-odoo-ai-20261202-112854/hoa-don.finalize.json",
+    "summaryReceipt": "/home/huylq/bhsoft/huylq/.archify/workflow-odoo-ai-20261202-112854/hoa-don.finalize-summary.json",
+    "browserCheckReceipt": "/home/huylq/bhsoft/huylq/.archify/workflow-odoo-ai-20261202-112854/hoa-don.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "89beff485bfd4c95cad035554789816b902c17f6",
+    "count": 21
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-02T04:29:04.726Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2520,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

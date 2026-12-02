@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "sequence",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/huylq/bhsoft/huylq/.archify/sequence-odoo-ai-20261202-114347/test-connection.json",
+    "sha256": "ec7311d438f2419165d429a227ffb4a595c6094e4a4c21f41f3089735a64b270",
+    "bytes": 4090
+  },
+  "artifact": {
+    "path": "/home/huylq/bhsoft/huylq/.archify/sequence-odoo-ai-20261202-114347/test-connection.html",
+    "sha256": "653f1eae11927d6d6e612ff6e175c06886c593cd2d9eaef2752b301130ee5441",
+    "bytes": 927463
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/huylq/bhsoft/huylq/.archify/sequence-odoo-ai-20261202-114347/test-connection.finalize.json",
+    "summaryReceipt": "/home/huylq/bhsoft/huylq/.archify/sequence-odoo-ai-20261202-114347/test-connection.finalize-summary.json",
+    "browserCheckReceipt": "/home/huylq/bhsoft/huylq/.archify/sequence-odoo-ai-20261202-114347/test-connection.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "89beff485bfd4c95cad035554789816b902c17f6",
+    "count": 5
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-02T04:29:04.726Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2594,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

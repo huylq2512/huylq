@@ -1,0 +1,334 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Agent / MCP · công cụ và phê duyệt thay đổi",
+    "output": ".archify/workflow-odoo-ai-20261202-112854/agent.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/huylq2512/huylq.git",
+      "revision": "89beff485bfd4c95cad035554789816b902c17f6"
+    },
+    "legend": {
+      "mode": "hidden"
+    },
+    "parentHref": "tong-quan.html"
+  },
+  "lanes": [
+    {
+      "id": "intake",
+      "label": "Tiếp nhận · chọn và kiểm công cụ"
+    },
+    {
+      "id": "action",
+      "label": "Duyệt khi ghi · thực thi"
+    },
+    {
+      "id": "execution",
+      "label": "Gateway và tài khoản Odoo"
+    },
+    {
+      "id": "outcome",
+      "label": "Kết quả và phản hồi"
+    },
+    {
+      "id": "response",
+      "label": "Trả lời cho người dùng"
+    }
+  ],
+  "mainPath": [
+    "request",
+    "limits",
+    "plan",
+    "toolcheck",
+    "approval",
+    "decision",
+    "execute",
+    "draft",
+    "result"
+  ],
+  "nodes": [
+    {
+      "id": "request",
+      "type": "frontend",
+      "label": "1 · Yêu cầu nghiệp vụ",
+      "sublabel": "Chat agent hoặc MCP tool",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/agents/runtime.py",
+          "line": 169,
+          "end_line": 188
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/mcp/tools.py",
+          "line": 50,
+          "end_line": 86
+        }
+      ],
+      "explanation": "Ví dụ hỏi tồn kho, giá, khách hàng hoặc đề nghị tạo báo giá. MCP nhận tool từ client bên ngoài và dùng cùng registry; không bắt buộc chạy vòng model của AgentService.",
+      "lane": "intake",
+      "col": 0
+    },
+    {
+      "id": "limits",
+      "type": "security",
+      "label": "2 · Xác thực và kiểm quyền",
+      "sublabel": "JWT, user, hạn mức, Odoo link",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/mcp/tools.py",
+          "line": 40,
+          "end_line": 68
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/agents/runtime.py",
+          "line": 169,
+          "end_line": 188
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/integrations/odoo/factory.py",
+          "line": 15,
+          "end_line": 33
+        }
+      ],
+      "explanation": "Mỗi user có tài khoản Odoo liên kết riêng. Thiếu quyền hoặc chưa link thì không có gateway để thao tác Odoo. Hội thoại thuộc user khác bị ẩn.",
+      "lane": "intake",
+      "col": 1
+    },
+    {
+      "id": "plan",
+      "type": "cloud",
+      "label": "3 · Model chọn tool (chat)",
+      "sublabel": "Không có tool → trả lời luôn",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/agents/runtime.py",
+          "line": 330,
+          "end_line": 378
+        }
+      ],
+      "explanation": "Nhánh chat lặp có giới hạn số bước, gửi memory và tool được phép. MCP có sẵn tool name nên bỏ qua bước chọn tool bằng model tại backend.",
+      "lane": "intake",
+      "col": 2
+    },
+    {
+      "id": "toolcheck",
+      "type": "security",
+      "label": "4 · Kiểm tool và tham số",
+      "sublabel": "Whitelist + schema + permissions",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/tools/registry.py",
+          "line": 38,
+          "end_line": 69
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/agents/runtime.py",
+          "line": 420,
+          "end_line": 444
+        }
+      ],
+      "explanation": "Không chạy tool do model tự định nghĩa hoặc SQL tùy ý. Sai tham số/quyền thành tool error; model có thể nhận lỗi để giải thích hoặc sửa trong giới hạn vòng lặp.",
+      "lane": "intake",
+      "col": 3
+    },
+    {
+      "id": "approval",
+      "type": "security",
+      "label": "5 · Gate cho tool ghi",
+      "sublabel": "Tạo / sửa báo giá phải duyệt",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/agents/runtime.py",
+          "line": 438,
+          "end_line": 444
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/agents/runtime.py",
+          "line": 463,
+          "end_line": 475
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/mcp/tools.py",
+          "line": 75,
+          "end_line": 102
+        }
+      ],
+      "explanation": "Tool đọc bỏ qua bước chờ. Tool sensitive chỉ tạo pending_approval, chưa ghi Odoo. Proposal hash ràng buộc user + tool + arguments; người dùng từ chối/hết hạn thì không chạy.",
+      "lane": "action",
+      "col": 3
+    },
+    {
+      "id": "decision",
+      "type": "security",
+      "label": "6 · Kiểm quyết định duyệt",
+      "sublabel": "Hash, TTL, quyền, trạng thái",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/agents/runtime.py",
+          "line": 200,
+          "end_line": 242
+        }
+      ],
+      "explanation": "Chỉ áp dụng cho tool sensitive: khóa hàng DB, kiểm đúng user, còn pending, chưa hết hạn, hash khớp và quyền hiện tại. Commit approved trước khi gọi hệ thống ngoài.",
+      "lane": "action",
+      "col": 4
+    },
+    {
+      "id": "execute",
+      "type": "backend",
+      "label": "7 · Thực thi qua Gateway",
+      "sublabel": "JSON-RPC theo đúng user Odoo",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/integrations/odoo/factory.py",
+          "line": 15,
+          "end_line": 33
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/agents/runtime.py",
+          "line": 281,
+          "end_line": 319
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/integrations/odoo/gateway.py",
+          "line": 72,
+          "end_line": 78
+        }
+      ],
+      "explanation": "Tool chỉ đọc có thể chạy ngay sau bước 4. Tool ghi chỉ đi tới đây sau khi được duyệt hợp lệ. Odoo tiếp tục áp ACL và record rules của tài khoản đã link.",
+      "lane": "execution",
+      "col": 4
+    },
+    {
+      "id": "draft",
+      "type": "backend",
+      "label": "8 · Odoo trả dữ liệu thật",
+      "sublabel": "Tra cứu hoặc báo giá DRAFT",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/integrations/odoo/gateway.py",
+          "line": 385,
+          "end_line": 424
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/tools/definitions.py",
+          "line": 211,
+          "end_line": 222
+        }
+      ],
+      "explanation": "Khi tạo báo giá: chỉ gửi product và quantity để Odoo tính giá/thuế. Approval ID dùng làm idempotency reference để kiểm bản ghi cũ trước tạo mới. Không tự confirm báo giá.",
+      "lane": "outcome",
+      "col": 4
+    },
+    {
+      "id": "result",
+      "type": "frontend",
+      "label": "9 · Lưu kết quả, trả lời",
+      "sublabel": "Audit + usage + tool output",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/agents/runtime.py",
+          "line": 250,
+          "end_line": 273
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/agents/runtime.py",
+          "line": 305,
+          "end_line": 319
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/mcp/tools.py",
+          "line": 115,
+          "end_line": 124
+        }
+      ],
+      "explanation": "Chat đưa output thật trở lại model để tiếp tục hoặc tóm tắt, vẫn có giới hạn bước. MCP trả JSON. Nếu model lỗi sau khi đã thực thi, backend vẫn báo outcome đã ghi; timeout thực thi có thể chưa biết thao tác bên Odoo đã xảy ra hay chưa.",
+      "lane": "response",
+      "col": 4
+    }
+  ],
+  "edges": [
+    {
+      "id": "request-to-limits",
+      "from": "request",
+      "to": "limits"
+    },
+    {
+      "id": "limits-to-plan",
+      "from": "limits",
+      "to": "plan"
+    },
+    {
+      "id": "plan-to-toolcheck",
+      "from": "plan",
+      "to": "toolcheck"
+    },
+    {
+      "id": "toolcheck-to-approval",
+      "from": "toolcheck",
+      "to": "approval",
+      "label": "Nếu tool sensitive"
+    },
+    {
+      "id": "approval-to-decision",
+      "from": "approval",
+      "to": "decision",
+      "label": "Người dùng chọn duyệt"
+    },
+    {
+      "id": "decision-to-execute",
+      "from": "decision",
+      "to": "execute",
+      "label": "Chỉ khi hợp lệ"
+    },
+    {
+      "id": "execute-to-draft",
+      "from": "execute",
+      "to": "draft"
+    },
+    {
+      "id": "draft-to-result",
+      "from": "draft",
+      "to": "result"
+    },
+    {
+      "id": "readonly-bypass",
+      "from": "toolcheck",
+      "to": "execute",
+      "label": "Tool chỉ đọc",
+      "role": "branch",
+      "variant": "dashed"
+    },
+    {
+      "id": "mcp-skip-model",
+      "from": "limits",
+      "to": "toolcheck",
+      "label": "MCP gọi tool trực tiếp",
+      "role": "branch",
+      "variant": "dashed",
+      "route": "up-channel",
+      "fromSide": "top",
+      "toSide": "top",
+      "labelSegment": 1
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Ba nhánh cần đọc đúng",
+      "items": [
+        "Chat không chọn tool: trả lời ngay ở bước 3. MCP đã có tool name: không cần model chọn tool ở bước 3.",
+        "Tool đọc: bước 4 → bước 7. Tool ghi: bước 4 → pending approval → bước 6 → bước 7 khi được duyệt."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Khi không thể tiếp tục",
+      "items": [
+        "Từ chối/hết hạn/hash sai/quyền bị thu hồi: không thực thi. Lỗi tool trở về vòng chat trong giới hạn.",
+        "Tạo hoặc sửa báo giá kết thúc ở DRAFT; thao tác xác nhận đơn hàng thuộc quy trình Odoo thông thường."
+      ]
+    }
+  ]
+}

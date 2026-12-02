@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "AI trong Odoo · toàn bộ luồng sử dụng",
+    "output": ".archify/workflow-odoo-ai-20261202-112854/tong-quan.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/huylq2512/huylq.git",
+      "revision": "89beff485bfd4c95cad035554789816b902c17f6"
+    },
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "odoo",
+      "type": "frontend",
+      "label": "Odoo 18",
+      "sublabel": "Hóa đơn, bán hàng, quyền truy cập",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/models/account_move.py",
+          "line": 104,
+          "end_line": 176
+        },
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/wizard/ai_extraction_wizard.py",
+          "line": 271,
+          "end_line": 325
+        }
+      ],
+      "explanation": "Người dùng đính kèm hóa đơn, bấm AI Extract, duyệt và áp dụng vào hóa đơn nháp. Odoo giữ dữ liệu nghiệp vụ và tự tính giá, thuế.",
+      "href": "hoa-don.html"
+    },
+    {
+      "id": "platform",
+      "type": "backend",
+      "label": "FastAPI · lớp AI",
+      "sublabel": "Trích xuất · tài liệu · agent",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/main.py",
+          "line": 76,
+          "end_line": 117
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/api/routes/odoo_inbound.py",
+          "line": 114,
+          "end_line": 159
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/extraction/service.py",
+          "line": 147,
+          "end_line": 182
+        }
+      ],
+      "drilldowns": [
+        {
+          "href": "hoa-don.html",
+          "label": "1 · Đọc và duyệt hóa đơn"
+        },
+        {
+          "href": "dong-bo.html",
+          "label": "2 · Đồng bộ tài liệu"
+        },
+        {
+          "href": "hoi-dap.html",
+          "label": "3 · Hỏi đáp RAG"
+        },
+        {
+          "href": "agent.html",
+          "label": "4 · Agent và phê duyệt"
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "type": "cloud",
+      "label": "Model được cấu hình",
+      "sublabel": "AI_PROVIDER chọn adapter",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/providers/factory.py",
+          "line": 55,
+          "end_line": 86
+        }
+      ],
+      "explanation": "Factory chọn Gemini, OpenAI, Claude hoặc fake. Adapter Claude hỗ trợ Base URL tùy chỉnh; model sinh nội dung và model embedding có thể khác nhau. Không mặc định dùng Hermes."
+    },
+    {
+      "id": "ai-state",
+      "type": "database",
+      "label": "Dữ liệu của lớp AI",
+      "sublabel": "PostgreSQL / pgvector + file",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/api/routes/odoo_inbound.py",
+          "line": 141,
+          "end_line": 159
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/rag/service.py",
+          "line": 122,
+          "end_line": 149
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/agents/runtime.py",
+          "line": 123,
+          "end_line": 158
+        }
+      ],
+      "explanation": "Backend lưu bản sao tài liệu, vector, kết quả trích xuất và hội thoại. Các dữ liệu này tách khỏi dữ liệu nghiệp vụ Odoo.",
+      "drilldowns": [
+        {
+          "href": "dong-bo.html",
+          "label": "Đưa tài liệu vào kho"
+        },
+        {
+          "href": "hoi-dap.html",
+          "label": "Tìm và trả lời theo nguồn"
+        }
+      ]
+    },
+    {
+      "id": "gateway",
+      "type": "backend",
+      "label": "Business Gateway",
+      "sublabel": "Tài khoản Odoo của từng người",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/integrations/odoo/factory.py",
+          "line": 15,
+          "end_line": 33
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/integrations/odoo/gateway.py",
+          "line": 72,
+          "end_line": 86
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/integrations/odoo/gateway.py",
+          "line": 385,
+          "end_line": 409
+        }
+      ],
+      "href": "agent.html"
+    },
+    {
+      "id": "apps",
+      "type": "external",
+      "label": "Ứng dụng / MCP client",
+      "sublabel": "JWT của nền tảng",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/mcp/server.py",
+          "line": 1,
+          "end_line": 5
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/mcp/tools.py",
+          "line": 50,
+          "end_line": 102
+        }
+      ]
+    },
+    {
+      "id": "redis",
+      "type": "database",
+      "label": "Redis",
+      "sublabel": "Rate limit / thu hồi JWT",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/guardrails/limits.py",
+          "line": 21,
+          "end_line": 46
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/mcp/server.py",
+          "line": 31,
+          "end_line": 48
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "odoo-inbound",
+      "from": "odoo",
+      "to": "platform",
+      "label": "File / GET ký HMAC",
+      "variant": "security"
+    },
+    {
+      "id": "model-call",
+      "from": "platform",
+      "to": "model",
+      "label": "Trích xuất / chat / embed"
+    },
+    {
+      "id": "store-ai",
+      "from": "platform",
+      "to": "ai-state",
+      "label": "Đọc / ghi dữ liệu AI"
+    },
+    {
+      "id": "callback",
+      "from": "platform",
+      "to": "odoo",
+      "label": "Callback HMAC",
+      "variant": "dashed"
+    },
+    {
+      "id": "api-client",
+      "from": "apps",
+      "to": "platform",
+      "label": "REST / MCP + JWT",
+      "variant": "security"
+    },
+    {
+      "id": "business-tool",
+      "from": "platform",
+      "to": "gateway",
+      "label": "Tool đã kiểm quyền"
+    },
+    {
+      "id": "odoo-rpc",
+      "from": "gateway",
+      "to": "odoo",
+      "label": "JSON-RPC theo user"
+    },
+    {
+      "id": "rate-limit",
+      "from": "platform",
+      "to": "redis",
+      "label": "Rate limit / JWT"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Cách đọc bản đồ",
+      "items": [
+        "Bấm vào lớp FastAPI để mở bốn luồng chi tiết. Các sơ đồ có nút Back về tổng quan.",
+        "Mũi tên biểu diễn bên khởi tạo lời gọi; dữ liệu phản hồi đi theo request tương ứng."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Ai quyết định ghi dữ liệu?",
+      "items": [
+        "Hóa đơn: người dùng duyệt trong Odoo; wizard chỉ ghi bản nháp, không gọi action_post.",
+        "Agent/MCP: tool tạo hoặc sửa báo giá cần approval; Odoo giữ ACL và tính giá, thuế."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Hai loại thông tin xác thực",
+      "items": [
+        "Shared secret ký kết nối Odoo ↔ backend. API key xác thực backend ↔ nhà cung cấp AI.",
+        "JWT của nền tảng và tài khoản Odoo liên kết phục vụ agent/MCP; đây là cơ chế khác HMAC addon."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Phạm vi bản đồ",
+      "items": [
+        "Luồng phần mềm được đối chiếu với code tại revision đã ghi; đây không phải diff của một PR.",
+        "Hermes là project CLI riêng. Cài Hermes không tự đổi AI_PROVIDER hoặc tự nối MCP vào ứng dụng này."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "0e985234-4f29-42c0-8da7-6184053167aa",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/home/huylq/bhsoft/huylq/.archify/workflow-odoo-ai-20261202-112854/dong-bo.json",
+  "output": "/home/huylq/bhsoft/huylq/.archify/workflow-odoo-ai-20261202-112854/dong-bo.html",
+  "specification": {
+    "sha256": "413e61b4fd80a0d084a9870bdc290418f8f7f82b8ea5362d79c93cf3cbd19bae",
+    "bytes": 6045
+  },
+  "artifact": {
+    "sha256": "19ad1d0de3188c9e3b32090078b1dc3a08c6a951f3cc2fe3f762960545f48282",
+    "bytes": 938809
+  }
+}

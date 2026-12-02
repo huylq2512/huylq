@@ -1,0 +1,198 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Kho tài liệu · đồng bộ và lập chỉ mục",
+    "output": ".archify/workflow-odoo-ai-20261202-112854/dong-bo.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/huylq2512/huylq.git",
+      "revision": "89beff485bfd4c95cad035554789816b902c17f6"
+    },
+    "legend": {
+      "mode": "hidden"
+    },
+    "parentHref": "tong-quan.html"
+  },
+  "lanes": [
+    {
+      "id": "journey",
+      "label": "Đọc từ trên xuống · bấm từng bước để xem giải thích và code"
+    }
+  ],
+  "mainPath": [
+    "source",
+    "outbox",
+    "cron",
+    "mirror",
+    "text",
+    "embed",
+    "ready"
+  ],
+  "nodes": [
+    {
+      "id": "source",
+      "type": "frontend",
+      "label": "1 · Tài liệu thay đổi",
+      "sublabel": "Attachment thuộc model được chọn",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/models/ir_attachment.py",
+          "line": 13,
+          "end_line": 60
+        }
+      ],
+      "explanation": "Chỉ theo dõi các model trong sync_models, ví dụ account.move,sale.order. Bật cấu hình không tự quét toàn bộ attachment lịch sử. Hook create/write/unlink chỉ ghi outbox, không gọi HTTP ngay.",
+      "lane": "journey",
+      "col": 0
+    },
+    {
+      "id": "outbox",
+      "type": "database",
+      "label": "2 · Ghi outbox",
+      "sublabel": "ai.sync.queue pending",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/models/ai_sync_queue.py",
+          "line": 36,
+          "end_line": 55
+        }
+      ],
+      "explanation": "Các upsert còn pending của một attachment được gộp. Xóa file sẽ bỏ upsert đang chờ và gửi delete.",
+      "lane": "journey",
+      "col": 0
+    },
+    {
+      "id": "cron",
+      "type": "messagebus",
+      "label": "3 · Cron gửi đồng bộ",
+      "sublabel": "Mỗi 5 phút; HTTP ký HMAC",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/data/ir_cron.xml",
+          "line": 12,
+          "end_line": 19
+        },
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/models/ai_sync_queue.py",
+          "line": 58,
+          "end_line": 99
+        }
+      ],
+      "explanation": "Gửi attachment mới nhất; HTTP lỗi tạm thời retry với backoff, tối đa 6 lần. Có thể retry thủ công item failed.",
+      "lane": "journey",
+      "col": 0
+    },
+    {
+      "id": "mirror",
+      "type": "backend",
+      "label": "4 · Backend cập nhật bản sao",
+      "sublabel": "POST /documents/sync",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/api/routes/odoo_inbound.py",
+          "line": 183,
+          "end_line": 216
+        }
+      ],
+      "explanation": "Delete xóa bản sao. Upsert cập nhật theo attachment/checksum/write_date; nếu queued thì lên lịch index. Đây là nhánh khác với AI Extract trên bill.",
+      "lane": "journey",
+      "col": 0
+    },
+    {
+      "id": "text",
+      "type": "backend",
+      "label": "5 · Đọc text và chia đoạn",
+      "sublabel": "Không OCR trong bước index",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/rag/service.py",
+          "line": 101,
+          "end_line": 120
+        }
+      ],
+      "explanation": "Nếu scan/ảnh không có text, indexing failed. Khả năng đọc ảnh của extraction không đồng nghĩa RAG có thể index mọi ảnh.",
+      "lane": "journey",
+      "col": 0
+    },
+    {
+      "id": "embed",
+      "type": "cloud",
+      "label": "6 · Tạo embeddings",
+      "sublabel": "Chia batch gọi model embedding",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/rag/service.py",
+          "line": 122,
+          "end_line": 128
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/providers/factory.py",
+          "line": 55,
+          "end_line": 85
+        }
+      ],
+      "explanation": "Vector dùng cho tìm kiếm ngữ nghĩa. Nếu chat/extraction dùng Claude, cần Gemini/OpenAI hoặc embedder khác đã được factory hỗ trợ; Claude không cung cấp embedding ở adapter này.",
+      "lane": "journey",
+      "col": 0
+    },
+    {
+      "id": "ready",
+      "type": "database",
+      "label": "7 · Lưu kho tìm kiếm",
+      "sublabel": "Chunks + vector → ready",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/rag/service.py",
+          "line": 130,
+          "end_line": 149
+        }
+      ],
+      "explanation": "Thay chunks trong một transaction. Backend lưu tên file, nguồn, metadata; câu hỏi sau đó tìm trong kho đã index chứ không gọi AI Extract lại.",
+      "lane": "journey",
+      "col": 0
+    }
+  ],
+  "edges": [
+    {
+      "id": "source-to-outbox",
+      "from": "source",
+      "to": "outbox"
+    },
+    {
+      "id": "outbox-to-cron",
+      "from": "outbox",
+      "to": "cron"
+    },
+    {
+      "id": "cron-to-mirror",
+      "from": "cron",
+      "to": "mirror"
+    },
+    {
+      "id": "mirror-to-text",
+      "from": "mirror",
+      "to": "text"
+    },
+    {
+      "id": "text-to-embed",
+      "from": "text",
+      "to": "embed"
+    },
+    {
+      "id": "embed-to-ready",
+      "from": "embed",
+      "to": "ready"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Tách hai mục đích",
+      "items": [
+        "AI Extract: đọc hóa đơn để điền bill nháp. Document synchronisation: chuẩn bị tài liệu để hỏi đáp RAG.",
+        "Một attachment có thể đi qua cả hai nhánh nếu vừa bấm AI Extract vừa thuộc model được đồng bộ."
+      ]
+    }
+  ]
+}

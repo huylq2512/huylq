@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "87900e96-26aa-41c8-a1c4-d24da530e75e",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/home/huylq/bhsoft/huylq/.archify/workflow-odoo-ai-20261202-112854/agent.json",
+  "output": "/home/huylq/bhsoft/huylq/.archify/workflow-odoo-ai-20261202-112854/agent.html",
+  "specification": {
+    "sha256": "0fd646c693bdbff17f19eeb1085a409f84b8b3a8b77e0e4624139628df6e0ba3",
+    "bytes": 10470
+  },
+  "artifact": {
+    "sha256": "793d8faab06aa655a558c86c83b735488e56f687ea065a570df6c362e35e094e",
+    "bytes": 949907
+  }
+}

@@ -1,0 +1,359 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Hóa đơn · từ file gốc đến bản nháp đã duyệt",
+    "output": ".archify/workflow-odoo-ai-20261202-112854/hoa-don.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/huylq2512/huylq.git",
+      "revision": "89beff485bfd4c95cad035554789816b902c17f6"
+    },
+    "legend": {
+      "mode": "hidden"
+    },
+    "parentHref": "tong-quan.html"
+  },
+  "lanes": [
+    {
+      "id": "journey",
+      "label": "Đọc từ trên xuống · bấm từng bước để xem giải thích và code"
+    }
+  ],
+  "mainPath": [
+    "attach",
+    "send",
+    "accept",
+    "background",
+    "content",
+    "extract",
+    "validate",
+    "notify",
+    "review",
+    "approve",
+    "apply",
+    "post"
+  ],
+  "nodes": [
+    {
+      "id": "attach",
+      "type": "frontend",
+      "label": "1 · Tạo bill nháp",
+      "sublabel": "Đính kèm PDF / PNG / JPEG ≤ 20 MB",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/models/account_move.py",
+          "line": 104,
+          "end_line": 119
+        }
+      ],
+      "explanation": "Cần quyền AI và quyền ghi. Chỉ nhận vendor bill ở trạng thái draft; đang xử lý thì không tạo job mới.",
+      "lane": "journey",
+      "col": 0
+    },
+    {
+      "id": "send",
+      "type": "backend",
+      "label": "2 · Bấm AI Extract",
+      "sublabel": "Odoo lưu pending + request ID",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/models/account_move.py",
+          "line": 120,
+          "end_line": 176
+        },
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/services/ai_client.py",
+          "line": 36,
+          "end_line": 49
+        }
+      ],
+      "explanation": "Odoo gửi file và thông tin bản ghi, callback URL bằng HTTP ký HMAC. Retry cùng file đang chờ dùng lại request ID để tránh tạo trùng.",
+      "lane": "journey",
+      "col": 0
+    },
+    {
+      "id": "accept",
+      "type": "security",
+      "label": "3 · Backend nhận file",
+      "sublabel": "Kiểm chữ ký, file, callback URL",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/api/routes/odoo_inbound.py",
+          "line": 48,
+          "end_line": 78
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/api/routes/odoo_inbound.py",
+          "line": 128,
+          "end_line": 159
+        }
+      ],
+      "explanation": "Sai chữ ký bị từ chối. Request ID đã tồn tại thì trả lại extraction cũ. File được lưu riêng; trả HTTP 202 với extraction_id, chưa có kết quả ngay.",
+      "lane": "journey",
+      "col": 0
+    },
+    {
+      "id": "background",
+      "type": "backend",
+      "label": "4 · Chạy nền",
+      "sublabel": "pending → processing",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/extraction/service.py",
+          "line": 117,
+          "end_line": 135
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/extraction/service.py",
+          "line": 147,
+          "end_line": 171
+        }
+      ],
+      "explanation": "Dùng asyncio task với DB session riêng, không có hàng đợi worker Redis cho extraction. Job pending/processing được requeue khi backend khởi động lại.",
+      "lane": "journey",
+      "col": 0
+    },
+    {
+      "id": "content",
+      "type": "backend",
+      "label": "5 · Chuẩn bị đầu vào",
+      "sublabel": "PDF có text → text; scan → ảnh",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/extraction/content.py",
+          "line": 33,
+          "end_line": 50
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/extraction/content.py",
+          "line": 64,
+          "end_line": 74
+        }
+      ],
+      "explanation": "PDF text đọc tối đa 30 trang, text bị chặn ở 60.000 ký tự. PDF scan render tối đa 4 trang; ảnh cần model đọc ảnh. File không đọc được thì failed.",
+      "lane": "journey",
+      "col": 0
+    },
+    {
+      "id": "extract",
+      "type": "cloud",
+      "label": "6 · Gọi model",
+      "sublabel": "Trả JSON theo schema hóa đơn",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/extraction/service.py",
+          "line": 173,
+          "end_line": 208
+        }
+      ],
+      "explanation": "Model đề xuất giá trị, trạng thái extracted/uncertain/missing và độ tin cậy. Lỗi tạm thời có retry/backoff; đầu ra sai schema có một lần thử sửa. Lỗi cuối cùng → failed.",
+      "lane": "journey",
+      "col": 0
+    },
+    {
+      "id": "validate",
+      "type": "security",
+      "label": "7 · Kiểm tra bằng code",
+      "sublabel": "Ngày, trường bắt buộc, phép tính",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/extraction/validation.py",
+          "line": 40,
+          "end_line": 101
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/extraction/service.py",
+          "line": 210,
+          "end_line": 234
+        }
+      ],
+      "explanation": "Không tự đoán để lấp dữ liệu thiếu. Kết quả đọc được lưu needs_review kèm issues, kể cả còn lỗi cần con người sửa. Không đọc được/model lỗi thì failed.",
+      "lane": "journey",
+      "col": 0
+    },
+    {
+      "id": "notify",
+      "type": "messagebus",
+      "label": "8 · Báo đã xử lý",
+      "sublabel": "Callback hoặc cron polling",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/integrations/odoo/callbacks.py",
+          "line": 36,
+          "end_line": 57
+        },
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/controllers/ai_api.py",
+          "line": 18,
+          "end_line": 72
+        },
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/models/account_move.py",
+          "line": 199,
+          "end_line": 255
+        }
+      ],
+      "explanation": "Callback chỉ báo extraction_id và trạng thái. Odoo kiểm HMAC rồi GET kết quả đã ký. Callback mất hoặc lỗi: cron mỗi phút tiếp tục hỏi; chờ quá 24 giờ thì failed.",
+      "lane": "journey",
+      "col": 0
+    },
+    {
+      "id": "review",
+      "type": "frontend",
+      "label": "9 · Review AI extraction",
+      "sublabel": "Đối chiếu dữ liệu với file gốc",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/models/account_move.py",
+          "line": 266,
+          "end_line": 275
+        },
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/wizard/ai_extraction_wizard.py",
+          "line": 97,
+          "end_line": 145
+        }
+      ],
+      "explanation": "Wizard khớp nhà cung cấp theo mã số thuế hoặc tên chính xác. Missing và uncertain hiển thị cảnh báo. Tax amount bị thiếu có thể hiện 0.00 trong ô số; không có nghĩa model đã xác nhận thuế bằng 0.",
+      "lane": "journey",
+      "col": 0
+    },
+    {
+      "id": "approve",
+      "type": "security",
+      "label": "10 · Người dùng xác nhận",
+      "sublabel": "Tick đã kiểm tra + dữ liệu hợp lệ",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/wizard/ai_extraction_wizard_views.xml",
+          "line": 70,
+          "end_line": 76
+        },
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/wizard/ai_extraction_wizard.py",
+          "line": 212,
+          "end_line": 286
+        }
+      ],
+      "explanation": "Tick checkbox mới hiện Apply to draft bill. Action vẫn kiểm tra lại quyền, bill draft, needs_review, số hóa đơn, vendor, dòng hàng, tổng tiền, ngày và trùng hóa đơn. Sai điều kiện thì dừng để sửa, không ghi bill.",
+      "lane": "journey",
+      "col": 0
+    },
+    {
+      "id": "apply",
+      "type": "backend",
+      "label": "11 · Apply to draft bill",
+      "sublabel": "Ghi trường và dòng hàng → applied",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/wizard/ai_extraction_wizard.py",
+          "line": 288,
+          "end_line": 325
+        }
+      ],
+      "explanation": "Replace xóa các dòng cũ rồi thêm dòng mới; append giữ dòng cũ. Thuế thực tế do Odoo tính, có thể chênh tổng và phát cảnh báo. Trạng thái applied được lưu ở Odoo.",
+      "lane": "journey",
+      "col": 0
+    },
+    {
+      "id": "post",
+      "type": "frontend",
+      "label": "12 · Kiểm tra bản nháp",
+      "sublabel": "Kế toán tự quyết định Confirm",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/odoo-addons/ai_business_integration/wizard/ai_extraction_wizard.py",
+          "line": 315,
+          "end_line": 325
+        }
+      ],
+      "explanation": "AI kết thúc ở bản nháp. Wizard không gọi action_post và không tự hạch toán. Người dùng kiểm tra tổng, tài khoản, thuế và xác nhận bằng quy trình Odoo thông thường.",
+      "lane": "journey",
+      "col": 0
+    }
+  ],
+  "edges": [
+    {
+      "id": "attach-to-send",
+      "from": "attach",
+      "to": "send"
+    },
+    {
+      "id": "send-to-accept",
+      "from": "send",
+      "to": "accept"
+    },
+    {
+      "id": "accept-to-background",
+      "from": "accept",
+      "to": "background"
+    },
+    {
+      "id": "background-to-content",
+      "from": "background",
+      "to": "content"
+    },
+    {
+      "id": "content-to-extract",
+      "from": "content",
+      "to": "extract"
+    },
+    {
+      "id": "extract-to-validate",
+      "from": "extract",
+      "to": "validate"
+    },
+    {
+      "id": "validate-to-notify",
+      "from": "validate",
+      "to": "notify"
+    },
+    {
+      "id": "notify-to-review",
+      "from": "notify",
+      "to": "review"
+    },
+    {
+      "id": "review-to-approve",
+      "from": "review",
+      "to": "approve"
+    },
+    {
+      "id": "approve-to-apply",
+      "from": "approve",
+      "to": "apply"
+    },
+    {
+      "id": "apply-to-post",
+      "from": "apply",
+      "to": "post"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Màn hình bạn vừa thấy",
+      "items": [
+        "Needs review = AI đã đọc xong, chờ con người kiểm tra. Missing tax code/tax amount là thông tin cần đối chiếu, không phải lỗi kết nối.",
+        "Checkbox reviewed chỉ xác nhận bạn đã xem; code vẫn kiểm tra các điều kiện chặn trước khi áp dụng."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Khi có lỗi",
+      "items": [
+        "401: kiểm tra shared secret/đồng hồ; lỗi gửi tạm thời được retry; quá số lần gửi hoặc quá 24h thì failed.",
+        "202 là tiếp nhận job, không phải đã hoàn thành trích xuất. Callback chỉ là thông báo; dữ liệu thật được GET lại."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Hai trạng thái khác nhau",
+      "items": [
+        "Applied là trạng thái AI extraction trên bill Odoo. Không đồng nghĩa bill đã posted.",
+        "Nhánh API trích xuất trực tiếp của nền tảng có confirm/reject riêng; wizard addon này không gọi endpoint confirm đó."
+      ]
+    }
+  ]
+}

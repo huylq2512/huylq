@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "4136349d-26bf-49fd-8af4-173ed3021394",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/home/huylq/bhsoft/huylq/.archify/workflow-odoo-ai-20261202-112854/hoa-don.json",
+  "output": "/home/huylq/bhsoft/huylq/.archify/workflow-odoo-ai-20261202-112854/hoa-don.html",
+  "specification": {
+    "sha256": "f2a898cc087268e527fcfe9f4dcba862817756c2e5514e94d6cc1c589248a835",
+    "bytes": 12052
+  },
+  "artifact": {
+    "sha256": "3ed75729a988171942fcce1d7a9648d71f2b57c59d8f8d8eff53ba10f90cfbe7",
+    "bytes": 954555
+  }
+}

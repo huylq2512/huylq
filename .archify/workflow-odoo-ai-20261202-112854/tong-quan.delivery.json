@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "dd702b3f-6857-43c8-9b5b-143cc74cec28",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/huylq/bhsoft/huylq/.archify/workflow-odoo-ai-20261202-112854/tong-quan.json",
+  "output": "/home/huylq/bhsoft/huylq/.archify/workflow-odoo-ai-20261202-112854/tong-quan.html",
+  "specification": {
+    "sha256": "dd8acdc626f5e91c7f64fbc438863910451b081e89462fac4eacf249cc9cf510",
+    "bytes": 8101
+  },
+  "artifact": {
+    "sha256": "23c29b9e8f2efa0dc77d763784b2d94c02effdbf6cdc9a313d99681beb06e465",
+    "bytes": 954765
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "7cb9b64c-6b3e-4634-94d1-7151d91ddf73",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "/home/huylq/bhsoft/huylq/.archify/sequence-odoo-ai-20261202-114347/review-apply.json",
+  "output": "/home/huylq/bhsoft/huylq/.archify/sequence-odoo-ai-20261202-114347/review-apply.html",
+  "specification": {
+    "sha256": "1b697f4d531a7bccadde3caf258d22fdb58d984492e3aaa487022fbb6dfe9825",
+    "bytes": 6705
+  },
+  "artifact": {
+    "sha256": "efaa2a62c54b14272728330c4e85f5ac92191526e6e3a0c958754f2dd112b3f6",
+    "bytes": 936297
+  }
+}

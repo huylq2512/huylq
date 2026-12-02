@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Tra cứu / tạo báo giá · backend AI gọi ngược Odoo",
+    "output": ".archify/sequence-odoo-ai-20261202-114347/agent-odoo.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/huylq2512/huylq.git",
+      "revision": "89beff485bfd4c95cad035554789816b902c17f6"
+    },
+    "legend": {
+      "mode": "hidden"
+    },
+    "parentHref": "ai-extract.html"
+  },
+  "participants": [
+    {
+      "id": "client",
+      "label": "Client agent",
+      "type": "frontend",
+      "sublabel": "API / MCP; không phải nút bill",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/api/routes/agent.py",
+          "line": 66,
+          "end_line": 96
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/mcp/tools.py",
+          "line": 75,
+          "end_line": 102
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "label": "Backend agent",
+      "type": "backend",
+      "sublabel": "AgentService + Gateway",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/agents/runtime.py",
+          "line": 330,
+          "end_line": 378
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/agents/runtime.py",
+          "line": 190,
+          "end_line": 258
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/integrations/odoo/gateway.py",
+          "line": 390,
+          "end_line": 409
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "label": "Model AI",
+      "type": "cloud",
+      "sublabel": "Chọn tool / tóm tắt",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/ai/agents/runtime.py",
+          "line": 330,
+          "end_line": 390
+        }
+      ]
+    },
+    {
+      "id": "odoo",
+      "label": "Odoo JSON-RPC",
+      "type": "backend",
+      "sublabel": "Quyền user đã liên kết",
+      "sources": [
+        {
+          "path": "projects/ai-business-platform/backend/app/integrations/odoo/client.py",
+          "line": 139,
+          "end_line": 164
+        },
+        {
+          "path": "projects/ai-business-platform/backend/app/integrations/odoo/gateway.py",
+          "line": 385,
+          "end_line": 409
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "id": "call-1",
+      "from": "client",
+      "to": "api",
+      "y": 180,
+      "label": "POST /api/v1/agent/chat + JWT",
+      "variant": "default",
+      "payload": {
+        "summary": "POST /api/v1/agent/chat + JWT",
+        "sample": {
+          "message": "Kiểm tra tồn kho sản phẩm X",
+          "conversation_id": null
+        }
+      }
+    },
+    {
+      "id": "call-2",
+      "from": "api",
+      "to": "model",
+      "y": 226,
+      "label": "respond(history, allowed_tools)",
+      "variant": "default"
+    },
+    {
+      "id": "call-3",
+      "from": "model",
+      "to": "api",
+      "y": 272,
+      "label": "tool_call: check_stock(...)",
+      "variant": "return"
+    },
+    {
+      "id": "call-4",
+      "from": "api",
+      "to": "odoo",
+      "y": 318,
+      "label": "JSON-RPC execute_kw(...)",
+      "variant": "security",
+      "note": "Gateway đọc stock qua tài khoản Odoo của user; không truy cập DB Odoo trực tiếp.",
+      "payload": {
+        "summary": "JSON-RPC execute_kw(...)",
+        "sample": {
+          "transport": "POST /jsonrpc",
+          "service": "object",
+          "method": "execute_kw",
+          "args": [
+            "<db>",
+            "<uid>",
+            "<credential không hiển thị>",
+            "<stock/product model>",
+            "<read/search_read>",
+            "<args>",
+            "<kwargs>"
+          ]
+        }
+      }
+    },
+    {
+      "id": "call-5",
+      "from": "odoo",
+      "to": "api",
+      "y": 418,
+      "label": "Dữ liệu tồn kho thật",
+      "variant": "return"
+    },
+    {
+      "id": "call-6",
+      "from": "api",
+      "to": "model",
+      "y": 464,
+      "label": "Tool output → tiếp tục respond()",
+      "variant": "default"
+    },
+    {
+      "id": "call-7",
+      "from": "model",
+      "to": "api",
+      "y": 510,
+      "label": "Câu trả lời dựa trên kết quả tool",
+      "variant": "return"
+    },
+    {
+      "id": "call-8",
+      "from": "api",
+      "to": "client",
+      "y": 556,
+      "label": "200 · reply + tools_used",
+      "variant": "return"
+    },
+    {
+      "id": "call-9",
+      "from": "client",
+      "to": "api",
+      "y": 682,
+      "label": "POST /agent/chat: tạo báo giá",
+      "variant": "default"
+    },
+    {
+      "id": "call-10",
+      "from": "api",
+      "to": "model",
+      "y": 728,
+      "label": "respond(..., allowed_tools)",
+      "variant": "default"
+    },
+    {
+      "id": "call-11",
+      "from": "model",
+      "to": "api",
+      "y": 774,
+      "label": "tool_call: create_draft_quotation",
+      "variant": "return"
+    },
+    {
+      "id": "call-12",
+      "from": "api",
+      "to": "client",
+      "y": 820,
+      "label": "pending_approval + hash",
+      "variant": "return",
+      "note": "Chưa gọi sale.order.create; chưa tạo báo giá."
+    },
+    {
+      "id": "call-13",
+      "from": "client",
+      "to": "api",
+      "y": 920,
+      "label": "POST /approvals/{id}/decision",
+      "variant": "security",
+      "note": "Chỉ tiếp tục khi approve=true và hash/quyền/TTL khớp.",
+      "payload": {
+        "summary": "POST /approvals/{id}/decision",
+        "sample": {
+          "url": "/api/v1/agent/approvals/<id>/decision",
+          "body": {
+            "approve": true,
+            "action_hash": "<64-hex-hash>"
+          }
+        }
+      }
+    },
+    {
+      "id": "call-14",
+      "from": "api",
+      "to": "odoo",
+      "y": 1020,
+      "label": "execute_kw: tìm reference AI-{id}",
+      "variant": "default",
+      "note": "Kiểm idempotency: nếu đã có thì trả lại báo giá cũ."
+    },
+    {
+      "id": "call-15",
+      "from": "odoo",
+      "to": "api",
+      "y": 1120,
+      "label": "Chưa có reference (nhánh tạo mới)",
+      "variant": "return"
+    },
+    {
+      "id": "call-16",
+      "from": "api",
+      "to": "odoo",
+      "y": 1166,
+      "label": "execute_kw: sale.order.create",
+      "variant": "security",
+      "payload": {
+        "summary": "execute_kw: sale.order.create",
+        "sample": {
+          "partner_id": 42,
+          "client_order_ref": "AI-<approval-id>",
+          "order_line": [
+            [
+              0,
+              0,
+              {
+                "product_id": 10,
+                "product_uom_qty": 2
+              }
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "call-17",
+      "from": "odoo",
+      "to": "api",
+      "y": 1212,
+      "label": "Báo giá nháp + giá/thuế Odoo",
+      "variant": "return"
+    },
+    {
+      "id": "call-18",
+      "from": "api",
+      "to": "model",
+      "y": 1258,
+      "label": "Tool output thật → respond()",
+      "variant": "default"
+    },
+    {
+      "id": "call-19",
+      "from": "model",
+      "to": "api",
+      "y": 1304,
+      "label": "Tóm tắt kết quả",
+      "variant": "return"
+    },
+    {
+      "id": "call-20",
+      "from": "api",
+      "to": "client",
+      "y": 1350,
+      "label": "200 · kết quả đã thực thi",
+      "variant": "return"
+    }
+  ],
+  "segments": [
+    {
+      "from": 156,
+      "to": 581,
+      "label": "A · Ví dụ chỉ đọc: hỏi tồn kho / giá / khách hàng"
+    },
+    {
+      "from": 658,
+      "to": 1375,
+      "label": "B · Ví dụ ghi: tạo báo giá sau phê duyệt"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Phân biệt với nút trên Odoo",
+      "items": [
+        "Đây là capability của REST agent/MCP, không phải một nút AI chat đã có trên form Sales/Inventory.",
+        "Model chỉ đề xuất tool; code kiểm whitelist/schema/quyền rồi mới gọi Odoo bằng credentials của user đã liên kết."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "MCP và quyền duyệt",
+      "items": [
+        "MCP tool bỏ qua bước backend model tự chọn tool; dùng chung registry và approval gate.",
+        "Nếu reject, hết hạn, hash sai hoặc không có quyền thì không chạy ghi Odoo. Phần tạo báo giá bên dưới chỉ là nhánh có approve hợp lệ."
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Kết quả",
+      "items": [
+        "Đọc dữ liệu không cần approval ghi. Tạo/sửa báo giá phải được duyệt trước, giữ trạng thái draft.",
+        "Odoo tự tính giá/thuế; model không được gửi SQL hoặc tự xác nhận đơn hàng. Dữ liệu phản hồi thật trở lại model/client."
+      ]
+    }
+  ]
+}

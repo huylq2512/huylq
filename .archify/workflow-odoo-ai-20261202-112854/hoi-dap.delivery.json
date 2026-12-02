@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "df312a65-c312-4fcc-bcd3-4920696ba216",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/home/huylq/bhsoft/huylq/.archify/workflow-odoo-ai-20261202-112854/hoi-dap.json",
+  "output": "/home/huylq/bhsoft/huylq/.archify/workflow-odoo-ai-20261202-112854/hoi-dap.html",
+  "specification": {
+    "sha256": "a64e47f80d9bb17789351ceda3e7c3100306a09cd5b220054aaef44ab23e20a7",
+    "bytes": 7695
+  },
+  "artifact": {
+    "sha256": "1586500a6af53269a05d0d009485243b1fb0b69a37b729c0d9370ce07341fa22",
+    "bytes": 944490
+  }
+}

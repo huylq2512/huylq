@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/huylq/bhsoft/huylq/.archify/workflow-odoo-ai-20261202-112854/dong-bo.json",
+    "sha256": "413e61b4fd80a0d084a9870bdc290418f8f7f82b8ea5362d79c93cf3cbd19bae",
+    "bytes": 6045
+  },
+  "artifact": {
+    "path": "/home/huylq/bhsoft/huylq/.archify/workflow-odoo-ai-20261202-112854/dong-bo.html",
+    "sha256": "19ad1d0de3188c9e3b32090078b1dc3a08c6a951f3cc2fe3f762960545f48282",
+    "bytes": 938809
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/huylq/bhsoft/huylq/.archify/workflow-odoo-ai-20261202-112854/dong-bo.finalize.json",
+    "summaryReceipt": "/home/huylq/bhsoft/huylq/.archify/workflow-odoo-ai-20261202-112854/dong-bo.finalize-summary.json",
+    "browserCheckReceipt": "/home/huylq/bhsoft/huylq/.archify/workflow-odoo-ai-20261202-112854/dong-bo.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "89beff485bfd4c95cad035554789816b902c17f6",
+    "count": 9
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-02T04:29:04.726Z",
+    "source": "network",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3165,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}
